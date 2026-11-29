@@ -314,7 +314,7 @@ function ficheHTML(p) {
     '<header class="affiche-tete">' + eclatSVG(p.palette, graineDe(p.id), { reserve: [0.8, 0.22, 0.8] }) + titreAffiche(p) + compteur(p) + '</header>' +
     '<div class="affiche-corps"><figure class="photo"><img src="' + p.grande + '" alt="' + esc(p.libelle) + '" style="aspect-ratio:' + p.ratio + '">' +
     '<figcaption><span class="photo-nom">' + esc(p.libelle) + '</span><span class="credit">' + credit(p) + '</span><span class="trajet">' + phraseTrajet(p) + '</span></figcaption></figure>' +
-    '<section class="regards" aria-label="' + regardsTitre(p) + '"><h2 class="regards-titre">' + regardsTitre(p) + '<small>Retrouvées par recherche d’images</small></h2>' +
+    '<section class="regards" aria-label="' + regardsTitre(p) + '"><h2 class="regards-titre">' + regardsTitre(p) + '</h2>' +
     p.usages.map((u, k) => regardHTML(u, k, signe)).join('') + '</section></div>' +
     '<nav class="suite" aria-label="Autres photos"><a rel="prev" href="#monde/photo-' + prec.id + '"><small>← Photo précédente</small>' + esc(prec.libelle) + '</a>' +
     '<a rel="next" href="#monde/photo-' + suiv.id + '"><small>Photo suivante →</small>' + esc(suiv.libelle) + '</a></nav></article>';
