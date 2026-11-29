@@ -7,11 +7,13 @@ function boutonRetour(v) {
     '<svg class="sortie-fleche" viewBox="0 0 36 12" aria-hidden="true" focusable="false"><path class="tige" pathLength="1" d="M2 6h33"/><path d="M7 1 2 6l5 5"/></svg>' +
     '<span class="sortie-texte"><span class="sortie-sur">Retour</span> <span class="sortie-nom">à l’ensemble des photos</span></span></button>';
   const photos = (window.MONDE && window.MONDE.photos) || [];
-  const points = Array.from({ length: 14 }, (_, i) => '<i style="--i:' + i + ';--x:' + (i % 5) + ';--y:' + ((i / 5) | 0) +
+  const FL = [[-12,0],[-8.5,0],[-5,0],[-1.5,0],[2,0],[5.5,0],[9,0],[12.5,0],[-8,-4],[-4,-8],[0,-12],[-8,4],[-4,8],[0,12]];
+  const points = Array.from({ length: 14 }, (_, i) => '<i style="--i:' + i + ';--x:' + (i % 5) + ';--y:' + ((i / 5) | 0) + ';--ax:' + FL[i][0] + 'px;--ay:' + FL[i][1] + 'px' +
     (photos[i] && photos[i].palette ? ';--k:' + photos[i].palette[0].c : '') + '"></i>').join('');
-  return '<button type="button" id="fermer" class="sortie sortie--planche" aria-label="' + nom + '"><span class="planche" aria-hidden="true">' + points + '</span><span class="sortie-long">' + nom + '</span><span class="sortie-court">Galeries</span></button>';
+  return '<button type="button" id="fermer" class="sortie sortie--planche survol--' + SURVOL + '" aria-label="' + nom + '"><span class="planche" aria-hidden="true">' + points + '</span><span class="sortie-long">' + nom + '</span><span class="sortie-court">Galeries</span></button>';
 }
 const TON = (document.getElementById('entree') || { dataset: {} }).dataset.ton || '';
+const SURVOL = (document.getElementById('entree') || { dataset: {} }).dataset.survol || 'fleche';
 const variante = (document.getElementById('entree') || { dataset: {} }).dataset.retour || 'planche';
 if (!document.getElementById('monde')) {
   document.body.insertAdjacentHTML('beforeend',
