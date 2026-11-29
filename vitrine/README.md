@@ -291,6 +291,20 @@ leviers pour les assistants IA : [referencement/README.md](../referencement/READ
   suivi, d'après la liste `CORRECTIONS_MOTS` de `build.py` (« backgroud » →
   « background », etc.). Ajouter une ligne à cette liste pour en corriger une autre.
 
+### Pages de photo proposées aux moteurs
+
+Depuis le 29 novembre 2026 (décision de Karl), seules les photos qui ont quelque chose en
+propre sont proposées aux moteurs de recherche : celles qui sont dans Wikipédia
+(`wikipedia.csv`), reprises par des tiers (`usages.csv`), de la sélection (`selection.txt`)
+ou d'une série (`series.ini`). Les autres pages de photo restent en ligne pour les
+visiteurs, mais portent `noindex, follow` et sortent de `sitemap.xml`. Raison : près de
+3 000 pages d'une soixantaine de mots, toutes sur le même modèle, ont fait disparaître le
+site de Google à la mise à jour de novembre 2026.
+
+Faire entrer une photo dans les moteurs : lui donner une histoire (une série, la sélection,
+un article de Wikipédia). Revenir en arrière : `photos_indexees = toutes` dans la rubrique
+`[moteurs]` de `site.ini`.
+
 ## Usages par des tiers
 
 `usages.csv` liste les sites qui ont utilisé vos photos, tels que Pexels les signale par
