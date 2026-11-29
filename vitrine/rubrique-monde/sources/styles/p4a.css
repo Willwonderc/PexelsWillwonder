@@ -146,3 +146,5 @@
 #monde .chapo--petit{margin-top:16px;font-size:16px;color:var(--doux)}
 /* Bouton « planche » en noir et blanc */
 #monde[data-ton="nb"] .planche i{background:currentColor!important}
+/* Ordinateur : pas de bouton « Toutes les photos » sur la fiche (demande de Karl) ; le titre de la barre ramène à la liste */
+@media (min-width:900px){.affiche .tout{display:none}.affiche .retour{grid-template-columns:1fr}.affiche .pas{justify-self:end}}
