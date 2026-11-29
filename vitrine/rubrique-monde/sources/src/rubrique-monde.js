@@ -136,6 +136,7 @@ function construire3D() {
   // Glisser pour tourner le globe (souris, doigt) ; la molette reste au défilement.
   renderer.domElement.addEventListener('pointerdown', (e) => {
     if (etroit.matches) return; // téléphone : pas de glisser, la démonstration tourne seule
+    if (demo) { arreterDemo(); surbrillance = null; lots.forEach((m) => { m.montre = true; }); } // ordinateur : la main reprend le globe
     glisse = { x: e.clientX, y: e.clientY, lat: vise.lat, lon: vise.lon, id: e.pointerId }; ambiance = false;
     renderer.domElement.setPointerCapture(e.pointerId);
   });
@@ -296,7 +297,11 @@ function noticeHTML(u) {
 function ficheHTML(p) {
   const n = D.photos.length, i = D.photos.indexOf(p), prec = D.photos[(i - 1 + n) % n], suiv = D.photos[(i + 1) % n];
   return '<article class="panneau affiche" data-cle="' + p.id + '" style="' + couleurs(p) + '">' +
-    '<nav class="retour" aria-label="Rubrique"><a href="#monde" class="pilule pilule--douce">← Toutes les photos</a><span class="pas"><a class="pas-lien" href="#monde/photo-' + prec.id + '" aria-label="Photo précédente : ' + esc(prec.libelle) + '">←</a><span>Photo ' + (i + 1) + ' sur ' + n + '</span><a class="pas-lien" href="#monde/photo-' + suiv.id + '" aria-label="Photo suivante : ' + esc(suiv.libelle) + '">→</a></span></nav>' +
+    '<nav class="retour" aria-label="Rubrique"><a href="#monde" class="tout"><span class="tout-grille" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tout-texte"><small>Retour</small>Toutes les photos</span></a>' +
+    '<span class="pas"><a class="pas-lien pas-lien--prec" href="#monde/photo-' + prec.id + '" aria-label="Photo précédente : ' + esc(prec.libelle) + '"><span class="pas-tri" aria-hidden="true"></span></a>' +
+    '<span class="pas-compte" aria-label="Photo ' + (i + 1) + ' sur ' + n + '"><b>' + String(i + 1).padStart(2, '0') + '</b><span aria-hidden="true">/</span><small>' + n + '</small></span>' +
+    '<a class="pas-lien pas-lien--suiv" href="#monde/photo-' + suiv.id + '" aria-label="Photo suivante : ' + esc(suiv.libelle) + '"><span class="pas-tri" aria-hidden="true"></span></a></span>' +
+    '<span class="pas-fil" aria-hidden="true">' + D.photos.map((q, k) => '<i' + (k === i ? ' class="ici"' : '') + '></i>').join('') + '</span></nav>' +
     '<header class="affiche-tete">' + eclatSVG(p.palette, graineDe(p.id), { reserve: [0.8, 0.22, 0.8] }) + titreAffiche(p) + compteur(p) + '</header>' +
     '<div class="affiche-corps"><figure class="photo"><img src="' + p.grande + '" alt="' + esc(p.libelle) + '" style="aspect-ratio:' + p.ratio + '">' +
     '<figcaption><span class="photo-nom">' + esc(p.libelle) + '</span><span class="credit">' + credit(p) + '</span><span class="trajet">' + phraseTrajet(p) + '</span></figcaption></figure>' +
@@ -365,6 +370,39 @@ function lancerDemo() {
 }
 etroit.addEventListener('change', () => { if (vueCourante === 'index') { if (etroit.matches) lancerDemo(); else { arreterDemo(); zoom = 1; ambiance = true; surbrillance = null; lots.forEach((m) => { m.montre = true; }); cadrer(); } } });
 
+/* Fiche : le voyage de la photo, en boucle. On reste sur le lieu de prise de vue, on recule pour voir
+   le trajet, puis on s'approche du lieu de parution, d'aussi près ; et ainsi pour chaque parution. */
+function lancerVoyage(p) {
+  arreterDemo();
+  if (!ok3d || calme.matches || lots.length < 2) return;
+  const o = lots[0], dests = lots.slice(1).filter((l) => l.type !== 'raconte');
+  if (!dests.length) return;
+  const viser = (v, z) => { const n = v.clone().normalize(); vise.lat = Math.max(-60, Math.min(75, Math.asin(n.y) / RAD)); vise.lon = Math.atan2(n.x, n.z) / RAD; zoom = z; cadrer(); };
+  const vers = (d) => (d.usage ? (x) => x.u.id === d.usage : (x) => x.p === p && (x.sat ? 'En ligne' : (pays(x.u) || x.u.lieu.nom)) === d.nom);
+  const avec = (d) => (m) => m === d || (!!d.usage && m.type === 'raconte' && m.usage === d.usage);
+  const etapes = [{ duree: 3600, f() { viser(o.v, 3.2); surbrillance = null; lots.forEach((m) => { m.montre = m === o; }); } }];
+  dests.forEach((d) => {
+    const recul = { duree: 2300, f() {
+      const a = o.v.clone().normalize(), b = d.v.clone().normalize(), demi = a.angleTo(b) / 2;
+      viser(a.add(b), Math.max(1, Math.min(2.2, (d.type === 'couronne' ? 0.55 : 0.7) / Math.max(0.05, Math.sin(demi)))));
+      surbrillance = vers(d); const ok = avec(d); lots.forEach((m) => { m.montre = m === o || ok(m); });
+    } };
+    etapes.push(recul, { duree: 3600, f() {
+      viser(d.v, d.type === 'couronne' ? 1.9 : 3.2);
+      surbrillance = vers(d); const ok = avec(d); lots.forEach((m) => { m.montre = ok(m); });
+      const t = horloge.getElapsed();
+      usages.filter(vers(d)).forEach((x) => { [x.mb, x.mc].forEach((m) => { if (m) { m.allume = 1; m.t0 = t + 0.6; } }); });
+    } }, recul);
+  });
+  demo = { k: 0, t: 0 };
+  const pas = () => {
+    if (!demo || vueCourante !== 'fiche') { arreterDemo(); return; }
+    const e = etapes[demo.k % etapes.length]; demo.k++;
+    e.f(); demo.t = setTimeout(pas, e.duree);
+  };
+  pas();
+}
+
 function montrerArcs(filtre, cascade) {
   // Cascade par groupe de destination (6 groupes au plus) : pas de 80 ms, total ≤ 600 ms (référentiel, § 5).
   arcs.forEach((a) => {
@@ -394,6 +432,7 @@ const vue = {
         poserEtiquettes(etiquettesFiche(p));
         arcs.forEach((a) => { a.mesh.material.color.set(a.x.p === p ? p.palette[p.usages.indexOf(a.x.u) % 4].c : '#ffffff'); });
         montrerArcs((x) => x.p === p, { delai: o.premier ? 120 : 200 });
+        lancerVoyage(p);
         if (o.premier) { cur.cx = vise.cx; cur.cy = vise.cy; cur.rpx = vise.rpx * 1.4; }
       }
       if (!calme.matches) {
