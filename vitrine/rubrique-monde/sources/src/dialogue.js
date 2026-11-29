@@ -18,7 +18,7 @@ if (!document.getElementById('monde')) {
     '<div id="voile" hidden aria-hidden="true"></div>' +
     '<div id="monde"' + (TON ? ' data-ton="' + TON + '"' : '') + ' role="dialog" aria-modal="true" aria-label="Mes photos utilisées dans le monde" hidden>' +
     '<div id="decor" aria-hidden="true"></div>' +
-    '<div class="barre"><a class="barre-titre" href="#monde">Mes photos utilisées dans le monde</a><div class="barre-actions">' +
+    '<div class="barre"><a class="barre-titre" href="#monde">Les usages au travers du monde</a><div class="barre-actions">' +
     '<button type="button" id="passer" class="pilule pilule--douce" hidden>Passer l’ouverture</button>' +
     boutonRetour(variante) +
     '</div></div><main id="scene"></main><p id="annonce" class="vh" aria-live="polite"></p></div>');
