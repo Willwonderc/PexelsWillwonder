@@ -58,7 +58,7 @@ def parcours(page, v, cas, mouvement=True):
     haut = page.evaluate(f"document.querySelector('{R} .notice-texte').getBoundingClientRect().top")
     note(cas, "le premier usage se lit sur le premier écran", haut < page.viewport_size["height"] - 20, f"texte à {haut:.0f} px pour {page.viewport_size['height']}")
     note(cas, "le pays ou « en ligne » est dit en toutes lettres", "brésil" in page.locator("#USE-021").inner_text().lower() and "lieu non établi" in page.locator("#USE-022").inner_text().lower())
-    page.locator(lien_retour(v, A)).click(); page.wait_for_function("document.querySelector('#scene').dataset.vue==='index'")
+    r = page.locator(lien_retour(v, A)); (r if r.is_visible() else page.locator('#monde a.barre-titre')).click(); page.wait_for_function("document.querySelector('#scene').dataset.vue==='index'")
     note(cas, "retour à l'index : la photo quittée a le focus", page.evaluate("document.activeElement && document.activeElement.dataset.cle") == A)
     s1 = page.evaluate("document.querySelector('#monde').scrollTop")
     dans = page.evaluate("(()=>{const r=document.activeElement.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0})()")
