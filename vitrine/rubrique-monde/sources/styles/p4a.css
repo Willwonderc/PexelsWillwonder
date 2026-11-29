@@ -140,3 +140,9 @@
 @media (max-width:899px){.affiche .retour{gap:12px 8px}.tout{min-height:46px;padding:5px 14px 5px 5px;gap:9px}.tout-grille{width:36px;height:36px;padding:9px}.tout-texte{font-size:13px}.pas{gap:10px}.pas-lien{width:44px;height:44px;box-shadow:3px 3px 0 var(--encre)}.pas-compte{min-width:0}.pas-compte b{font-size:25px}.pas-compte small{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.tout,.tout-grille,.pas-lien,.pas-tri{transition:none}}
 @media (max-width:899px){.source-geste{display:none}}
+/* Tête « phrase » : les nombres dans une seule phrase, en grand, à empattement */
+.phrase{margin:24px 0 0;padding:20px 0 0;border-top:1px solid var(--filet);max-width:36rem;font-family:"Newsreader",Georgia,serif;font-size:clamp(25px,2.3vw,33px);font-weight:400;line-height:1.22;color:var(--doux)}
+.phrase b{font-weight:400;color:var(--encre);font-variant-numeric:lining-nums;border-bottom:1px solid var(--filet-fort)}
+#monde .chapo--petit{margin-top:16px;font-size:16px;color:var(--doux)}
+/* Bouton « planche » en noir et blanc */
+#monde[data-ton="nb"] .planche i{background:currentColor!important}

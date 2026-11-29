@@ -11,11 +11,12 @@ function boutonRetour(v) {
     (photos[i] && photos[i].palette ? ';--k:' + photos[i].palette[0].c : '') + '"></i>').join('');
   return '<button type="button" id="fermer" class="sortie sortie--planche" aria-label="' + nom + '"><span class="planche" aria-hidden="true">' + points + '</span><span class="sortie-long">' + nom + '</span><span class="sortie-court">Galeries</span></button>';
 }
+const TON = (document.getElementById('entree') || { dataset: {} }).dataset.ton || '';
 const variante = (document.getElementById('entree') || { dataset: {} }).dataset.retour || 'planche';
 if (!document.getElementById('monde')) {
   document.body.insertAdjacentHTML('beforeend',
     '<div id="voile" hidden aria-hidden="true"></div>' +
-    '<div id="monde" role="dialog" aria-modal="true" aria-label="Mes photos utilisées dans le monde" hidden>' +
+    '<div id="monde"' + (TON ? ' data-ton="' + TON + '"' : '') + ' role="dialog" aria-modal="true" aria-label="Mes photos utilisées dans le monde" hidden>' +
     '<div id="decor" aria-hidden="true"></div>' +
     '<div class="barre"><a class="barre-titre" href="#monde">Mes photos utilisées dans le monde</a><div class="barre-actions">' +
     '<button type="button" id="passer" class="pilule pilule--douce" hidden>Passer l’ouverture</button>' +

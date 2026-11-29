@@ -262,6 +262,8 @@ function placerEtiquettes(W, H) {
 /* ---------- Interface ---------- */
 const parId = {}; D.photos.forEach((p) => { parId[p.id] = p; });
 const nbPays = D.pays.length;
+// Tête de l'index : « chiffres » (par défaut) ou « phrase », par data-tete sur #entree.
+const TETE = (document.getElementById('entree') || { dataset: {} }).dataset.tete || 'chiffres';
 let repere = null, posIndex = 0, posPour = null;
 
 function signe(t) { return '<i class="sg sg--' + t + '" aria-hidden="true"></i>'; }
@@ -274,8 +276,11 @@ function chiffre(v, mot, i) { return '<li style="--v:' + v + ';--i:' + i + '"><b
 function indexHTML() {
   const html = '<div class="colonne"><header class="tete">' +
     '<h1 tabindex="-1"><span class="ligne">Mes photos</span> <span class="ligne">utilisées</span> <span class="ligne">dans le monde</span></h1>' +
-    '<p class="chapo">Des photographies publiées sur Pexels, reprises par des médias, des guides et des entreprises. Chaque arc part du lieu de la prise de vue et va jusqu’au média qui a choisi l’image.</p>' +
-    '<ul class="chiffres' + (chiffresJoues ? '' : ' joue') + '" aria-label="En chiffres">' + chiffre(D.photos.length, 'photos', 0) + chiffre(D.total, 'reprises', 1) + chiffre(D.repertoire.length, 'médias', 2) + '</ul>' +
+    (TETE === 'phrase'
+      ? '<p class="phrase"><b>' + D.photos.length + '</b> photographies publiées sur Pexels, reprises <b>' + D.total + '</b> fois par <b>' + D.repertoire.length + '</b> médias, guides et entreprises, dans <b>' + nbPays + '</b> pays.</p>' +
+        '<p class="chapo chapo--petit">Chaque arc part du lieu de la prise de vue et va jusqu’au média qui a choisi l’image.</p>'
+      : '<p class="chapo">Des photographies publiées sur Pexels, reprises par des médias, des guides et des entreprises. Chaque arc part du lieu de la prise de vue et va jusqu’au média qui a choisi l’image.</p>' +
+        '<ul class="chiffres' + (chiffresJoues ? '' : ' joue') + '" aria-label="En chiffres">' + chiffre(D.photos.length, 'photos', 0) + chiffre(D.total, 'reprises', 1) + chiffre(D.repertoire.length, 'médias', 2) + '</ul>') +
     '<p class="source">Retrouvées par recherche d’images · parutions vérifiées au ' + esc(D.date) + '.<span class="source-geste"> Faites tourner le globe à la souris.</span></p></header>' +
     '<h2 class="liste-titre">Les ' + D.photos.length + ' photos</h2><ol class="liste">' + D.photos.map((p) =>
       '<li><a class="vue" href="#monde/photo-' + p.id + '" data-cle="' + p.id + '"><img src="' + p.vignette + '" alt="" loading="lazy">' +
@@ -475,7 +480,7 @@ const vue = {
     cur.rpx = vise.rpx * 3.4; cur.lat = 47; cur.lon = -24; cur.cx = vise.cx; cur.cy = vise.cy;
     arcs.forEach((a) => { a.cible = 0; a.prog = 0; });
     Object.values(marques).forEach((m) => { m.allume = 0; });
-    const textes = $$('.tete .ligne, .tete .chapo, .tete .chiffres, .tete .source, .liste-titre, .liste', scene);
+    const textes = $$('.tete .ligne, .tete .chapo, .tete .phrase, .tete .chiffres, .tete .source, .liste-titre, .liste', scene);
     textes.forEach((e) => { e.style.opacity = '0'; });
     let t0 = performance.now(), fini = false, raf = 0, resoudre;
     const DUREE = 800;
