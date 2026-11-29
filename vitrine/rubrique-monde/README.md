@@ -46,3 +46,6 @@ est aussi déclarée, servie par le site.
 - Corps de texte en Newsreader, à empattement.
 - Bouton « Son » retiré : le son synthétisé reste coupé.
 - Téléphone, index : le globe ne se fait plus glisser ; une démonstration continue va d’un lieu à l’autre (3,6 s chacun), s’en approche, n’allume que ses arcs et ne nomme que lui.
+
+- Fiche (29 novembre) : le globe fait le voyage de la photo en boucle : lieu de prise de vue, recul pour voir le trajet, puis lieu de parution vu d'aussi près, pour chaque parution. Sur ordinateur, un glisser l'arrête.
+- Tête de fiche redessinée : bouton « Toutes les photos » plein, flèches rondes aux couleurs de la photo, compteur « 01 / 14 » et fil des 14 photos.
