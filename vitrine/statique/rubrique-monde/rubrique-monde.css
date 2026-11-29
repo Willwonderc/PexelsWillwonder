@@ -87,7 +87,6 @@
 .sortie--planche:is(:hover,:focus-visible) .planche{border-radius:9px}
 .sortie--planche:is(:hover,:focus-visible) .planche i{transform:translate(calc((var(--x) - 2)*7px),calc((var(--y) - 1)*7px));border-radius:1px;background:var(--k,currentColor)}
 .sortie--planche:active .planche{transform:scale(.92)}
-@media (hover:none){.planche{border-radius:9px}.planche i{transform:translate(calc((var(--x) - 2)*7px),calc((var(--y) - 1)*7px));border-radius:1px;background:var(--k,currentColor)}}
 @media (max-width:899px){.sortie--planche{min-height:52px;margin-top:2px;font-size:16px;white-space:normal}.planche{width:40px;height:40px}}
 
 @media (prefers-reduced-motion:reduce){#monde,#monde *,.entree{transition:none!important;animation:none!important}}
