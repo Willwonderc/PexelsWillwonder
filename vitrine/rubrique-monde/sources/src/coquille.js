@@ -25,7 +25,8 @@ export function credit(p) {
   return 'Photo : Karl Forterre · <a href="' + p.site + '" target="_blank" rel="noopener noreferrer">Voir la photo dans les galeries</a> · <a href="' + p.pexels + '" target="_blank" rel="noopener noreferrer">L’original sur Pexels</a>';
 }
 // La flèche « L'arc » : un arc du globe en miniature (anneau = prise de vue, courbe, pointe à 45°).
-const ARC = '<svg viewBox="0 0 40 20" focusable="false"><circle class="anneau" cx="5" cy="15" r="3"/><path class="arc" pathLength="1" d="M9 14.5C17 14 27 11 34 4"/><path class="pointe" d="M27 4h7v7"/></svg>';
+// La flèche : une pastille sombre, une flèche oblique (« vers un autre site ») qui file et revient au survol.
+const ARC = '<span class="fl-rond"><svg viewBox="0 0 24 24" focusable="false"><g class="fl-a"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></g><g class="fl-b"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></g></svg></span>';
 export function lienNotice(u) {
   return '<a class="notice-lien" href="' + esc(u.url) + '" target="_blank" rel="noopener noreferrer" title="S’ouvre dans un nouvel onglet">' +
     '<span class="lien-libelle">' + esc(u.lien) + '<span class="vh"> (nouvel onglet)</span></span><span class="lien-hote">' + esc(u.hote) + '</span><span class="fleche" aria-hidden="true">' + ARC + '</span></a>';

@@ -29,21 +29,6 @@
 .lien-libelle{flex:1 1 auto}
 .lien-hote{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400;font-stretch:100%;font-size:13px;color:var(--doux)}
 .notice-lien:hover .lien-libelle,.notice-lien:focus-visible .lien-libelle{text-decoration:underline;text-underline-offset:.22em}
-.fleche{flex:none;width:40px;height:20px}
-.fleche svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fleche .arc{stroke-dasharray:1}
-.fleche .anneau{transform-box:fill-box;transform-origin:center}
-.fleche .pointe{transform-box:fill-box;transform-origin:100% 0}
-.regard .notice-lien{transition:transform 80ms}
-.regard .notice-lien:active{transform:scale(.98)}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .notice-lien:is(:hover,:focus-visible) .anneau{animation:arc-anneau .3s var(--c-sortie)}
-  .notice-lien:is(:hover,:focus-visible) .arc{animation:arc-trace .46s var(--c-sortie) both}
-  .notice-lien:is(:hover,:focus-visible) .pointe{animation:arc-pointe .26s cubic-bezier(.34,1.56,.64,1) .3s both}
-}
-@keyframes arc-anneau{40%{transform:scale(1.4)}}
-@keyframes arc-trace{from{stroke-dashoffset:1}}
-@keyframes arc-pointe{from{transform:scale(0);opacity:0}}
 .credit{margin:10px 0 0;font-size:13px;color:var(--doux)}
 .credit a{color:var(--encre);text-underline-offset:.2em}
 .suite{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;padding-top:18px;border-top:1px solid var(--filet)}
@@ -110,3 +95,16 @@
   .sortie-court{display:inline}
   .barre-titre{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+
+/* Flèche des parutions : pastille sombre, flèche oblique de la couleur de la carte */
+.fleche{flex:none;display:grid;place-items:center}
+.fl-rond{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--s,var(--encre));color:var(--c,var(--fond));overflow:hidden;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.fl-rond svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;overflow:hidden}
+.fl-a,.fl-b{transition:transform .38s var(--c-sortie)}
+.fl-b{transform:translate(-24px,24px)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .notice-lien:is(:hover,:focus-visible) .fl-rond{transform:scale(1.12)}
+  .notice-lien:is(:hover,:focus-visible) .fl-a{transform:translate(24px,-24px)}
+  .notice-lien:is(:hover,:focus-visible) .fl-b{transform:translate(0,0)}
+}
+.notice-lien:active .fl-rond{transform:scale(.92)}
