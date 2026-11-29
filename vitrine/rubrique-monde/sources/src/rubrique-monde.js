@@ -307,9 +307,9 @@ function ficheHTML(p) {
   const n = D.photos.length, i = D.photos.indexOf(p), prec = D.photos[(i - 1 + n) % n], suiv = D.photos[(i + 1) % n];
   return '<article class="panneau affiche" data-cle="' + p.id + '" style="' + couleurs(p) + '">' +
     '<nav class="retour" aria-label="Rubrique"><a href="#monde" class="tout"><span class="tout-grille" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tout-texte"><small>Retour</small>Toutes les photos</span></a>' +
-    '<span class="pas"><a class="pas-lien pas-lien--prec" href="#monde/photo-' + prec.id + '" aria-label="Photo précédente : ' + esc(prec.libelle) + '"><span class="pas-tri" aria-hidden="true"></span></a>' +
+    '<span class="pas"><a class="pas-lien pas-lien--prec" href="#monde/photo-' + prec.id + '" aria-label="Photo précédente : ' + esc(prec.libelle) + '"><span class="pas-tri" aria-hidden="true"></span><span class="pas-texte" aria-hidden="true"><small>Précédente</small>' + esc(prec.titre || prec.libelle) + '</span></a>' +
     '<span class="pas-compte" aria-label="Photo ' + (i + 1) + ' sur ' + n + '"><b>' + String(i + 1).padStart(2, '0') + '</b><span aria-hidden="true">/</span><small>' + n + '</small></span>' +
-    '<a class="pas-lien pas-lien--suiv" href="#monde/photo-' + suiv.id + '" aria-label="Photo suivante : ' + esc(suiv.libelle) + '"><span class="pas-tri" aria-hidden="true"></span></a></span>' +
+    '<a class="pas-lien pas-lien--suiv" href="#monde/photo-' + suiv.id + '" aria-label="Photo suivante : ' + esc(suiv.libelle) + '"><span class="pas-texte" aria-hidden="true"><small>Suivante</small>' + esc(suiv.titre || suiv.libelle) + '</span><span class="pas-tri" aria-hidden="true"></span></a></span>' +
     '<span class="pas-fil" aria-hidden="true">' + D.photos.map((q, k) => '<i' + (k === i ? ' class="ici"' : '') + '></i>').join('') + '</span></nav>' +
     '<header class="affiche-tete">' + eclatSVG(p.palette, graineDe(p.id), { reserve: [0.8, 0.22, 0.8] }) + titreAffiche(p) + compteur(p) + '</header>' +
     '<div class="affiche-corps"><figure class="photo"><img src="' + p.grande + '" alt="' + esc(p.libelle) + '" style="aspect-ratio:' + p.ratio + '">' +

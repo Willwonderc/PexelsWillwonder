@@ -291,3 +291,22 @@
 #monde[data-ton="nb"] .planche i{background:currentColor!important}
 /* Ordinateur : pas de bouton « Toutes les photos » sur la fiche (demande de Karl) ; le titre de la barre ramène à la liste */
 @media (min-width:900px){.affiche .tout{display:none}.affiche .retour{grid-template-columns:1fr}.affiche .pas{justify-self:end}}
+/* Ordinateur : navigation large, en bandeau. Deux grandes pilules aux couleurs de la photo, le nom de la photo voisine, et le compteur au centre */
+.pas-texte{display:none}
+@media (min-width:900px){
+  .affiche .pas{justify-self:stretch;display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center}
+  .affiche .pas-lien{width:auto;height:auto;min-height:76px;border-radius:999px;display:flex;align-items:center;gap:18px;padding:12px 30px;box-shadow:6px 6px 0 var(--encre);color:var(--s0)}
+  .affiche .pas-lien--suiv{justify-content:flex-end;text-align:right;color:var(--s1)}
+  .affiche .pas-lien:hover,.affiche .pas-lien:focus-visible{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--encre)}
+  .affiche .pas-lien:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--encre)}
+  .affiche .pas-tri{flex:none;width:22px;height:26px}
+  .affiche .pas-texte{display:flex;flex-direction:column;gap:3px;min-width:0;font-family:"Newsreader",Georgia,serif;font-size:21px;line-height:1.05}
+  .affiche .pas-texte small{font-family:inherit;font-family:var(--police,inherit);font-size:10.5px;font-weight:700;font-stretch:122%;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+  .affiche .pas-compte{flex-direction:column;align-items:center;gap:0;min-width:0}
+  .affiche .pas-compte b{font-size:68px;letter-spacing:-.02em}
+  .affiche .pas-compte > span{display:none}
+  .affiche .pas-compte small{margin-top:6px;padding-top:6px;border-top:1.5px solid var(--encre);font-size:11px;letter-spacing:.2em}
+  .affiche .pas-compte small::before{content:"sur "}
+  .affiche .pas-fil{margin-top:6px}
+  .affiche .pas-fil i{height:4px}.affiche .pas-fil i.ici{height:7px;margin-top:-1.5px}
+}
