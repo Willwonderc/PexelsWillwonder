@@ -104,11 +104,11 @@
 /* Téléphone, fiche : la fiche a déjà son retour (« Toutes les photos ») ; celui de la barre se fait compact, sur une seule rangée */
 .sortie-court{display:none}
 @media (max-width:899px){
-  #monde:has(#scene[data-vue="fiche"]) .sortie--planche{order:0;flex:none;min-height:44px;margin-top:0;padding:4px 16px 4px 4px;gap:10px;font-size:14px}
-  #monde:has(#scene[data-vue="fiche"]) .sortie--planche .planche{width:36px;height:36px}
-  #monde:has(#scene[data-vue="fiche"]) .sortie-long{display:none}
-  #monde:has(#scene[data-vue="fiche"]) .sortie-court{display:inline}
-  #monde:has(#scene[data-vue="fiche"]) .barre-titre{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sortie--planche{order:0;flex:none;min-height:44px;margin-top:0;padding:4px 16px 4px 4px;gap:10px;font-size:14px}
+  .sortie--planche .planche{width:36px;height:36px}
+  .sortie-long{display:none}
+  .sortie-court{display:inline}
+  .barre-titre{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 
 /* Affiche « <lieu>, une photographie qui voyage » (version 4), inspirée de la maquette de Karl, sans la recopier.
