@@ -1592,6 +1592,7 @@ class Gabarit:
         self.reseaux = lire_reseaux()
         self.usages = {}
         self.wikipedia = []
+        self.photos_indexees = set()
         # Image de partage des pages qui n'ont pas la leur (À propos, questions, pages légales) :
         # la première photo de la sélection de l'accueil.
         self.image_partage = None
@@ -1625,7 +1626,8 @@ class Gabarit:
         )
 
     def page(self, langue, *, titre, description, chemins, contenu, image=None, donnees=None,
-             flux=None, classe="", titre_complet=False, series=True, prive=(), pied_haut=""):
+             flux=None, classe="", titre_complet=False, series=True, prive=(), pied_haut="",
+             indexer=True):
         """« prive » : feuilles de style et scripts d'une page non référencée (le tableau de
         bord), qui n'a ni indexation, ni traductions, ni compteur GoatCounter. « pied_haut » :
         paragraphe placé en tête du pied de page (les usages, sur l'accueil)."""
@@ -1640,6 +1642,9 @@ class Gabarit:
             tete = self.tete_privee(titre_page, prive)
         else:
             tete = self.tete(langue, titre, titre_page, description, chemins, url, image, donnees, flux)
+            if not indexer:
+                # Page gardée pour les visiteurs, mais tenue hors des moteurs (photos_indexees).
+                tete.insert(2, '<meta name="robots" content="noindex, follow">')
 
         def lien_menu(genre, texte):
             chemin = adr.chemin(langue, genre)
@@ -2551,7 +2556,8 @@ def page_photo(g, photo, langue, precedente, suivante, galeries_photo, series_ph
            if parente and parente["type"] == "lieu" else {}),
     }, donnees_ariane]
     texte = g.page(langue, titre=titre, description=description, chemins=chemins, contenu=contenu,
-                   image=photo, donnees=donnees, classe="page-photo", series=avec_series)
+                   image=photo, donnees=donnees, classe="page-photo", series=avec_series,
+                   indexer=photo["id"] in g.photos_indexees)
     ecrire(adr.fichier(chemins[langue]), texte)
 
 
@@ -3204,6 +3210,21 @@ def ecrire_apercu(g, photos, galeries, series, selection, libelles, par_photo, p
                    for p in photos if p["id"] in g.usages],
     }
     ecrire(adr.fichier(f"{adr.base}/apercu.json"), json.dumps(apercu, ensure_ascii=False, indent=1) + "\n")
+
+
+def photos_a_indexer(reglages, photos, g, selection, par_serie):
+    """Photos dont la page est proposée aux moteurs de recherche (réglage photos_indexees de la
+    rubrique [moteurs] de site.ini). « histoire », par défaut : celles qui ont quelque chose en
+    propre, que Pexels n'a pas (dans Wikipédia, reprises par des tiers, de la sélection ou d'une
+    série). Les autres pages restent en ligne pour les visiteurs, avec « noindex », et sortent du
+    plan du site : près de 3 000 pages d'une soixantaine de mots, sur le même modèle, ont fait
+    disparaître le site de Google en novembre 2026. « toutes » : comme avant."""
+    moteurs = reglages["moteurs"] if "moteurs" in reglages else {}
+    if (moteurs.get("photos_indexees") or "histoire").strip() == "toutes":
+        return {p["id"] for p in photos}
+    return ({p["id"] for p in selection} | set(g.usages)
+            | {w["photo"] for w in g.wikipedia if w.get("photo") is not None}
+            | {i for i, liste in par_serie.items() if liste})
 
 
 def pages_du_plan(adr, photos, galeries, series, couleurs, avec_faq, usages=False):
@@ -5054,6 +5075,7 @@ def main():
     par_photo = {p["id"]: [gal for gal in galeries if p in gal["photos"]] for p in photos}
     par_serie = {p["id"]: [s for s in series if p in s["photos"]] for p in photos}
     par_couleur = {p["id"]: [c for c in couleurs if p in c["photos"]] for p in photos}
+    g.photos_indexees = photos_a_indexer(reglages, photos, g, selection, par_serie)
     proches = photos_proches(photos, par_photo)
     avec_series = bool(series)
     g.descriptions_photos = descriptions_photos(photos)
@@ -5096,7 +5118,8 @@ def main():
     page_introuvable(g, series)
     for langue in LANGUES:
         ecrire_llms(g, photos, galeries, series, couleurs, selection, par_photo, langue)
-    entrees = pages_du_plan(adr, photos, galeries, series, couleurs, avec_faq, usages=bool(g.usages))
+    entrees = pages_du_plan(adr, [p for p in photos if p["id"] in g.photos_indexees], galeries, series,
+                            couleurs, avec_faq, usages=bool(g.usages))
     journal_pages, signaler = suivre_pages(adr, entrees, AUJOURDHUI)
     ecrire_plan(adr, entrees, journal_pages)
     ecrire_apercu(g, photos, galeries, series, selection, lire_libelles("selection.txt"), par_photo, par_serie)
