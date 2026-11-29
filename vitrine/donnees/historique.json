@@ -53,7 +53,7 @@
     "clics_photos": 1,
     "clics_suivre": 0,
     "complete": false,
-    "visites": 454
+    "visites": 455
    }
   }
  },
@@ -298,8 +298,8 @@
      "2026-11-23": {
       "clics": 0,
       "complete": false,
-      "impressions": 5,
-      "position": 54.2
+      "impressions": 4,
+      "position": 37.0
      }
     },
     "web": {
@@ -426,8 +426,8 @@
      "2026-11-23": {
       "clics": 1,
       "complete": false,
-      "impressions": 10,
-      "position": 31.9
+      "impressions": 11,
+      "position": 30.0
      }
     }
    },
