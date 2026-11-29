@@ -53,7 +53,7 @@ def parcours(page, v, cas, mouvement=True):
     note(cas, "fiche du premier cliché : les deux guides sont nommés", any("Torre Eiffel" in x for x in noms) and any("Off We Gooo" in x for x in noms), str(noms))
     lien = page.locator('#USE-021 .notice-lien')
     note(cas, "lien « Lire le guide de Torre Eiffel », vers le guide, nouvel onglet",
-         lien.locator(".lien-libelle").inner_text() == "Lire le guide de Torre Eiffel" and lien.get_attribute("href") == "https://torreeiffel.com.br/fr/chateaux-de-la-loire/" and lien.get_attribute("target") == "_blank")
+         lien.locator(".lien-libelle").inner_text().replace("(nouvel onglet)", "").strip() == "Lire le guide de Torre Eiffel" and lien.get_attribute("href") == "https://torreeiffel.com.br/fr/chateaux-de-la-loire/" and lien.get_attribute("target") == "_blank")
     note(cas, "crédit « Karl Forterre », liens vers la photo du site et vers Pexels", "Karl Forterre" in page.locator(f"{R} .credit").first.inner_text() and page.locator(f'{R} a[href="https://www.pexels.com/photo/{A}/"]').count() == 1 and page.locator(f'{R} a[href="https://photos.karlforterre.fr/photo/{A}/"]').count() == 1)
     haut = page.evaluate(f"document.querySelector('{R} .notice-texte').getBoundingClientRect().top")
     note(cas, "le premier usage se lit sur le premier écran", haut < page.viewport_size["height"] - 20, f"texte à {haut:.0f} px pour {page.viewport_size['height']}")
@@ -80,7 +80,7 @@ def parcours(page, v, cas, mouvement=True):
 def lien_direct(page, v, cas):
     page.goto("about:blank"); page.goto(url(v, f"#monde/photo-{B}")); attendre_ouvert(page); attendre_fiche(page); page.wait_for_timeout(400)
     note(cas, "lien direct : la seconde fiche s'ouvre", "Nipuni Dissanayake" in page.locator(racine(v, B)).inner_text())
-    note(cas, "lien direct : la sortie dit sa destination", page.locator("#fermer-texte").inner_text() == "Fermer, vers les galeries")
+    note(cas, "lien direct : la sortie porte le libellé de retour", page.locator("#fermer").get_attribute("aria-label") == "Retour à l’ensemble des photos")
     page.locator("#fermer").click(); page.wait_for_function("(document.querySelector('#monde')?.hidden ?? true)")
     vu = page.evaluate("(()=>{const r=document.querySelector('#entree').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})()")
     note(cas, "lien direct : la sortie mène au bouton de la page Galeries", vu and page.evaluate("document.activeElement.id") == "entree")

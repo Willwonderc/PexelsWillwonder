@@ -24,9 +24,11 @@ export function lieuMedia(u) { return u.lieu ? u.lieu.nom : 'En ligne · lieu no
 export function credit(p) {
   return 'Photo : Karl Forterre · <a href="' + p.site + '" target="_blank" rel="noopener noreferrer">Voir la photo dans les galeries</a> · <a href="' + p.pexels + '" target="_blank" rel="noopener noreferrer">L’original sur Pexels</a>';
 }
+// La flèche « L'arc » : un arc du globe en miniature (anneau = prise de vue, courbe, pointe à 45°).
+const ARC = '<svg viewBox="0 0 40 20" focusable="false"><circle class="anneau" cx="5" cy="15" r="3"/><path class="arc" pathLength="1" d="M9 14.5C17 14 27 11 34 4"/><path class="pointe" d="M27 4h7v7"/></svg>';
 export function lienNotice(u) {
   return '<a class="notice-lien" href="' + esc(u.url) + '" target="_blank" rel="noopener noreferrer" title="S’ouvre dans un nouvel onglet">' +
-    '<span class="lien-libelle">' + esc(u.lien) + '</span><span class="lien-hote">' + esc(u.hote) + '</span><span class="fleche" aria-hidden="true"></span></a>';
+    '<span class="lien-libelle">' + esc(u.lien) + '<span class="vh"> (nouvel onglet)</span></span><span class="lien-hote">' + esc(u.hote) + '</span><span class="fleche" aria-hidden="true">' + ARC + '</span></a>';
 }
 
 /* Son synthétisé : bouton retiré à la demande de Karl (28 novembre 2026), le son reste donc coupé */
@@ -65,7 +67,7 @@ export function son(type) {
 export function demarrer(vue) {
   const D = window.MONDE;
   const monde = $('#monde'), scene = $('#scene'), entree = $('#entree'), fermer = $('#fermer'),
-    fermerTexte = $('#fermer-texte'), voile = $('#voile'), bande = $('.entree-bande'), passer = $('#passer'), annonce = $('#annonce');
+    voile = $('#voile'), bande = $('.entree-bande'), passer = $('#passer'), annonce = $('#annonce');
   const parId = {}; D.photos.forEach((p) => { parId[p.id] = p; });
   const RUBRIQUE = 'Mes photos utilisées dans le monde', titreHote = document.title;
   // Tout le reste de la page devient inerte pendant que la rubrique est ouverte (dialogue modal).
@@ -82,7 +84,6 @@ export function demarrer(vue) {
     monde.hidden = false;
     reste(true);
     document.documentElement.classList.add('verrou');
-    fermerTexte.textContent = direct ? 'Fermer, vers les galeries' : 'Fermer';
     if (!prepare) { vue.preparer(ctx); prepare = true; }
     requestAnimationFrame(() => monde.classList.add('visible'));
   }

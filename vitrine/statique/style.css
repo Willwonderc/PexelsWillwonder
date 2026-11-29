@@ -1260,7 +1260,7 @@ html:not(.wp-js) .wp-photo { display: block; }
 .h-entree { --h-fond: #fff; --h-encre: #121212; --h-doux: #6b6b70; margin: 48px 0; }
 .entree:focus-visible { outline: 2px solid var(--h-encre); outline-offset: 3px; }
 /* Ce que la page d'essai du paquet donnait à la rubrique : police héritée par les boutons, largeurs d'Archivo */
-#entree, #monde button { font: inherit; color: inherit; }
+#entree, :where(#monde) button { font: inherit; color: inherit; }
 #monde { font-family: var(--police); }
 .entree-titre, #monde .barre-titre, #monde #scene h1, #monde .notice-nom, #monde .suite a, #monde .vue-nom, #monde .rep-nom { font-stretch: 68%; letter-spacing: -.012em; }
 #monde .surtitre, #monde .notice-support, #monde .suite small, #monde .fiche-texte h2, #monde .aussi h2, #monde .legende, #monde .vitrine small { font-stretch: 125%; }

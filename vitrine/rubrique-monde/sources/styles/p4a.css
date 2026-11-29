@@ -19,7 +19,7 @@
 .etq--origine b{font-size:24px}
 .etq--raconte b,.etq--couronne b{font-size:18px}
 .etq--raconte span,.etq--couronne span{letter-spacing:.06em}
-/* Signes (légende, notices) : anneau = lieu de prise ; rond = média situé ; couronne = en ligne ; carré = lieu raconté */
+/* Signes (notices) : anneau = lieu de prise ; rond = média situé ; couronne = en ligne ; carré = lieu raconté */
 .sg{flex:none;display:inline-block;width:11px;height:11px;margin-right:10px;vertical-align:-1px}
 .sg--plein{border-radius:50%;background:var(--encre)}
 .sg--anneau{border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--encre)}
@@ -30,8 +30,19 @@
 .tete h1{margin:0;font-size:clamp(46px,5.6vw,92px);font-weight:400;font-stretch:68%;letter-spacing:-.015em;line-height:.94;color:var(--encre)}
 .tete .ligne{display:inline-block}
 .chapo{margin:22px 0 0;max-width:34rem;font-size:17px;line-height:1.5}
-.legende{display:grid;gap:8px;margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--filet);list-style:none;font-size:14px;color:var(--doux)}
-.legende li{display:flex;align-items:center}
+/* Compteurs : trois chiffres en tête de l'index, à la place de la légende */
+@property --n{syntax:"<integer>";initial-value:0;inherits:false}
+.tete{--halo:#0b0b0b}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--filet);list-style:none}
+.chiffres li{display:flex;flex-direction:column;gap:8px;padding:0 14px;border-left:1px solid var(--filet);font-size:12px;font-weight:600;font-stretch:118%;letter-spacing:.1em;text-transform:uppercase;color:var(--doux)}
+.chiffres li:first-child{padding-left:0;border-left:0}
+.chiffres b{display:block;--n:var(--v);counter-reset:n var(--n);font-size:clamp(52px,6vw,88px);font-weight:400;font-stretch:68%;letter-spacing:-.02em;line-height:.9;font-variant-numeric:tabular-nums;color:var(--encre);text-shadow:0 0 14px var(--halo,transparent)}
+.chiffres b::before{content:counter(n)}
+@media (prefers-reduced-motion:no-preference){
+  .chiffres.joue b{animation:compte .8s cubic-bezier(.16,1,.3,1) calc(var(--i)*110ms) backwards}
+  #monde.en-ouverture .chiffres.joue b{animation-delay:calc(1.5s + var(--i)*110ms)}
+}
+@keyframes compte{from{--n:0;opacity:.2;transform:translateY(8px)}}
 .source{margin:14px 0 0;font-size:13px;color:var(--doux)}
 .liste-titre{margin:40px 0 10px;font-size:24px;font-weight:450;font-stretch:68%;color:var(--encre)}
 .liste{list-style:none;margin:0;padding:0;border-top:1px solid var(--filet)}
@@ -60,6 +71,7 @@
   #scene{padding-bottom:48px}
   .colonne,.panneau{width:auto;padding-top:8px}
   .tete h1{font-size:clamp(40px,11vw,64px)}
+  .chiffres b{font-size:clamp(44px,13vw,64px)}.chiffres li{padding:0 10px;font-size:11px}
   .etq b{font-size:17px}.etq--pays b{font-size:21px}.etq span{font-size:10px}
 }
 
@@ -127,3 +139,4 @@
 .pas-fil i.ici{flex:2.4;height:5px;margin-top:-1px;background:var(--p0)}
 @media (max-width:899px){.affiche .retour{gap:12px 8px}.tout{min-height:46px;padding:5px 14px 5px 5px;gap:9px}.tout-grille{width:36px;height:36px;padding:9px}.tout-texte{font-size:13px}.pas{gap:10px}.pas-lien{width:44px;height:44px;box-shadow:3px 3px 0 var(--encre)}.pas-compte{min-width:0}.pas-compte b{font-size:25px}.pas-compte small{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.tout,.tout-grille,.pas-lien,.pas-tri{transition:none}}
+@media (max-width:899px){.source-geste{display:none}}

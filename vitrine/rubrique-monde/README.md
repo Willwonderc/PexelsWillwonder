@@ -49,3 +49,12 @@ est aussi déclarée, servie par le site.
 
 - Fiche (29 novembre) : le globe fait le voyage de la photo en boucle : lieu de prise de vue, recul pour voir le trajet, puis lieu de parution vu d'aussi près, pour chaque parution. Sur ordinateur, un glisser l'arrête.
 - Tête de fiche redessinée : bouton « Toutes les photos » plein, flèches rondes aux couleurs de la photo, compteur « 01 / 14 » et fil des 14 photos.
+
+## Paquet d'inspiration « Retour à la galerie » (29 novembre 2026)
+
+Idées reprises du paquet envoyé par Karl :
+
+- Trois grands chiffres (photos, reprises, médias) à la place de la légende des symboles ; chapô raccourci pour ne pas répéter les nombres.
+- Flèche « L'arc » sur les liens des parutions.
+- Bouton « Retour à l'ensemble des photos » à la place de « Fermer » (il ferme la rubrique et revient à la page Galeries). Deux dessins : « planche » (par défaut) et « manchette », au choix par `data-retour="manchette"` sur `#entree` dans `fragment-galeries.html`. Sur les fiches du téléphone, le dessin « planche » se réduit à « Galeries », la fiche ayant déjà « Toutes les photos ».
+- `../statique/style.css` : la règle qui donne la police du site aux boutons de la rubrique est passée en `:where(#monde)`, pour ne plus écraser leurs propres styles.
