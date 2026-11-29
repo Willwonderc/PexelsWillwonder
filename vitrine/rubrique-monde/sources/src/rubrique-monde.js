@@ -156,7 +156,8 @@ function cadrer() {
   const W = decor.clientWidth, H = decor.clientHeight;
   renderer.setSize(W, H, false); camera.aspect = W / H;
   const large = innerWidth >= 900, barre = $('.barre').offsetHeight;
-  if (!large) { vise.cx = W / 2; vise.cy = H / 2 + 6; vise.rpx = Math.min(W, H) * 0.3; }
+  const sous = large ? 0 : Math.max(0, barre - decor.offsetTop); // téléphone : part du décor cachée par la barre
+  if (!large) { vise.cx = W / 2; vise.cy = sous + (H - sous) / 2; vise.rpx = Math.min(W * 0.3, (H - sous) * 0.37); }
   else if (vueCourante === 'fiche') { const pan = $('.panneau') ? $('.panneau').offsetWidth + 48 : W * 0.42; vise.cx = (W - pan) / 2 + 12; vise.cy = barre + (H - barre) / 2; vise.rpx = Math.min(W - pan, H - barre) * 0.33; }
   else { const col = $('.colonne') ? $('.colonne').getBoundingClientRect().right : W * 0.42; vise.cx = col + (W - col) / 2; vise.cy = barre + (H - barre) / 2; vise.rpx = Math.min(W - col, H - barre) * 0.33; }
   if (vueCourante === 'fiche' || (!large && demo)) vise.rpx *= zoom;
@@ -164,7 +165,7 @@ function cadrer() {
   vise.rpx = Math.min(vise.rpx, 0.7 * (H / 2) / Math.tan(camera.fov * RAD / 2));
   etat.echelle.value = H;
   // Zone permise aux étiquettes : jamais sous la colonne de texte, jamais hors de l'écran.
-  if (!large) zone = { x0: 6, x1: W - 6, y0: 6, y1: H - 6 };
+  if (!large) zone = { x0: 6, x1: W - 6, y0: sous + 6, y1: H - 6 };
   else if (vueCourante === 'fiche') zone = { x0: 8, x1: ($('.panneau') ? $('.panneau').getBoundingClientRect().left : W * 0.58) - 18, y0: barre + 8, y1: H - 8 };
   else zone = { x0: ($('.colonne') ? $('.colonne').getBoundingClientRect().right : W * 0.42) + 18, x1: W - 8, y0: barre + 8, y1: H - 8 };
 }
@@ -261,24 +262,32 @@ function placerEtiquettes(W, H) {
 /* ---------- Interface ---------- */
 const parId = {}; D.photos.forEach((p) => { parId[p.id] = p; });
 const nbPays = D.pays.length;
+// Tête de l'index : « chiffres » (par défaut) ou « phrase », par data-tete sur #entree.
+const TETE = (document.getElementById('entree') || { dataset: {} }).dataset.tete || 'chiffres';
 let repere = null, posIndex = 0, posPour = null;
 
 function signe(t) { return '<i class="sg sg--' + t + '" aria-hidden="true"></i>'; }
 function destinations(p) {
   const l = []; p.usages.forEach((u) => { const n = pays(u) || 'en ligne'; if (!l.includes(n)) l.push(n); }); return l.join(', ');
 }
+// Compteurs : le décompte (CSS seul) ne se joue qu'au premier affichage de l'index ; la vraie valeur reste dans le texte.
+let chiffresJoues = false;
+function chiffre(v, mot, i) { return '<li style="--v:' + v + ';--i:' + i + '"><b aria-hidden="true"></b><span><span class="vh">' + v + ' </span>' + mot + '</span></li>'; }
 function indexHTML() {
-  return '<div class="colonne"><header class="tete">' +
+  const html = '<div class="colonne"><header class="tete">' +
     '<h1 tabindex="-1"><span class="ligne">Mes photos</span> <span class="ligne">utilisées</span> <span class="ligne">dans le monde</span></h1>' +
-    '<p class="chapo">' + D.photos.length + ' photographies publiées sur Pexels ont été reprises ' + D.total + ' fois, par ' + D.repertoire.length + ' médias, guides et entreprises. Chaque arc part du lieu de la prise de vue et va jusqu’au média qui a choisi l’image.</p>' +
-    '<ul class="legende" aria-label="Les signes du globe">' +
-    '<li>' + signe('anneau') + 'Lieu de la prise de vue</li><li>' + signe('plein') + 'Média, dans son pays (' + nbPays + ' pays)</li>' +
-    '<li>' + signe('couronne') + 'Couronne : site en ligne dont le lieu n’est pas établi (' + D.en_ligne + ')</li><li>' + signe('carre') + 'Lieu dont parle l’article, s’il est ailleurs</li></ul>' +
-    '<p class="source">Retrouvées par recherche d’images · parutions vérifiées au ' + esc(D.date) + '. Faites tourner le globe du doigt ou de la souris.</p></header>' +
+    (TETE === 'phrase'
+      ? '<p class="phrase"><b>' + D.photos.length + '</b> photographies publiées sur Pexels, reprises <b>' + D.total + '</b> fois par <b>' + D.repertoire.length + '</b> médias, guides et entreprises, dans <b>' + nbPays + '</b> pays.</p>' +
+        '<p class="chapo chapo--petit">Chaque arc part du lieu de la prise de vue et va jusqu’au média qui a choisi l’image.</p>'
+      : '<p class="chapo">Des photographies publiées sur Pexels, reprises par des médias, des guides et des entreprises. Chaque arc part du lieu de la prise de vue et va jusqu’au média qui a choisi l’image.</p>' +
+        '<ul class="chiffres' + (chiffresJoues ? '' : ' joue') + '" aria-label="En chiffres">' + chiffre(D.photos.length, 'photos', 0) + chiffre(D.total, 'reprises', 1) + chiffre(D.repertoire.length, 'médias', 2) + '</ul>') +
+    '<p class="source">Retrouvées par recherche d’images · parutions vérifiées au ' + esc(D.date) + '.<span class="source-geste"> Faites tourner le globe à la souris.</span></p></header>' +
     '<h2 class="liste-titre">Les ' + D.photos.length + ' photos</h2><ol class="liste">' + D.photos.map((p) =>
       '<li><a class="vue" href="#monde/photo-' + p.id + '" data-cle="' + p.id + '"><img src="' + p.vignette + '" alt="" loading="lazy">' +
       '<span class="vue-texte"><span class="vue-nom">' + esc(p.libelle) + '</span><span class="vue-trajet">' + esc(p.origine.inconnu ? 'Lieu de prise non indiqué' : p.origine.nom) + ' → ' + esc(destinations(p)) + '</span></span>' +
       '<span class="vue-compte" aria-label="' + pluriel(p.usages.length, 'parution') + '">' + p.usages.map((u, k) => '<i style="background:' + p.palette[k % 4].c + '"></i>').join('') + '</span></a></li>').join('') + '</ol></div>';
+  chiffresJoues = true;
+  return html;
 }
 function phraseTrajet(p) {
   const n = p.usages.length, lieux = destinations(p).replace('en ligne', 'un site dont le lieu n’est pas établi');
@@ -471,7 +480,7 @@ const vue = {
     cur.rpx = vise.rpx * 3.4; cur.lat = 47; cur.lon = -24; cur.cx = vise.cx; cur.cy = vise.cy;
     arcs.forEach((a) => { a.cible = 0; a.prog = 0; });
     Object.values(marques).forEach((m) => { m.allume = 0; });
-    const textes = $$('.tete .ligne, .tete .chapo, .tete .legende, .tete .source, .liste-titre, .liste', scene);
+    const textes = $$('.tete .ligne, .tete .chapo, .tete .phrase, .tete .chiffres, .tete .source, .liste-titre, .liste', scene);
     textes.forEach((e) => { e.style.opacity = '0'; });
     let t0 = performance.now(), fini = false, raf = 0, resoudre;
     const DUREE = 800;
