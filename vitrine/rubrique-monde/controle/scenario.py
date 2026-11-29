@@ -57,7 +57,7 @@ def parcours(page, v, cas, mouvement=True):
     note(cas, "crédit « Karl Forterre », liens vers la photo du site et vers Pexels", "Karl Forterre" in page.locator(f"{R} .credit").first.inner_text() and page.locator(f'{R} a[href="https://www.pexels.com/photo/{A}/"]').count() == 1 and page.locator(f'{R} a[href="https://photos.karlforterre.fr/photo/{A}/"]').count() == 1)
     haut = page.evaluate(f"document.querySelector('{R} .notice-texte').getBoundingClientRect().top")
     note(cas, "le premier usage se lit sur le premier écran", haut < page.viewport_size["height"] - 20, f"texte à {haut:.0f} px pour {page.viewport_size['height']}")
-    note(cas, "le pays ou « en ligne » est dit en toutes lettres", "brésil" in page.locator("#USE-021").inner_text().lower() and "lieu non établi" in page.locator("#USE-022").inner_text().lower())
+    note(cas, "le pays ou « en ligne » est dit en toutes lettres", "brésil" in page.locator("#USE-021").inner_text().lower() and "en ligne" in page.locator("#USE-022").inner_text().lower())
     r = page.locator(lien_retour(v, A)); (r if r.is_visible() else page.locator('#monde a.barre-titre')).click(); page.wait_for_function("document.querySelector('#scene').dataset.vue==='index'")
     note(cas, "retour à l'index : la photo quittée a le focus", page.evaluate("document.activeElement && document.activeElement.dataset.cle") == A)
     s1 = page.evaluate("document.querySelector('#monde').scrollTop")

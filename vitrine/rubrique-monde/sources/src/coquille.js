@@ -20,7 +20,7 @@ export function pluriel(n, mot, pl) { return n + ' ' + (n > 1 ? (pl || mot + 's'
 export const calme = window.matchMedia('(prefers-reduced-motion: reduce)');
 export const tactile = window.matchMedia('(hover: none)');
 
-export function lieuMedia(u) { return u.lieu ? u.lieu.nom : 'En ligne · lieu non établi'; }
+export function lieuMedia(u) { return u.lieu ? u.lieu.nom : 'En ligne'; }
 export function credit(p) {
   return 'Photo : Karl Forterre · <a href="' + p.site + '" target="_blank" rel="noopener noreferrer">Voir la photo dans les galeries</a> · <a href="' + p.pexels + '" target="_blank" rel="noopener noreferrer">L’original sur Pexels</a>';
 }

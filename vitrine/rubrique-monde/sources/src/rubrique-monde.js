@@ -33,7 +33,9 @@ const pays = (u) => (u.lieu ? (PAYS[u.lieu.nom] || u.lieu.nom) : null);
 const usages = [];
 D.photos.forEach((p, ip) => p.usages.forEach((u) => usages.push({ u, p, ip })));
 const enLigne = usages.filter((x) => !x.u.lieu);
-enLigne.forEach((x, i) => { x.sat = couronne(28 + i * (124 / Math.max(1, enLigne.length - 1))); });
+// Sites en ligne : posés au sol, sur un cercle d'illustration autour de la France (demande de Karl, 29 novembre 2026).
+const SOL = 1.004, OUV = 26;
+enLigne.forEach((x, i) => { x.sat = couronne(28 + i * (124 / Math.max(1, enLigne.length - 1)), SOL, OUV); });
 usages.forEach((x) => {
   x.a = vec(x.p.origine.lat, x.p.origine.lon);
   x.b = x.sat || vec(x.u.lieu.lat, x.u.lieu.lon);
@@ -103,7 +105,7 @@ function construire3D() {
   globe.add(terre);
 
   // Couronne des sites en ligne : un cercle pointillé
-  const cpts = []; for (let k = 0; k <= 180; k++) cpts.push(couronne(k * 2));
+  const cpts = []; for (let k = 0; k <= 180; k++) cpts.push(couronne(k * 2, SOL, OUV));
   const cg = new THREE.BufferGeometry().setFromPoints(cpts);
   const cl = new THREE.Line(cg, new THREE.LineDashedMaterial({ color: 0xffffff, transparent: true, opacity: 0.32, dashSize: 0.018, gapSize: 0.022 }));
   cl.computeLineDistances(); globe.add(cl);
@@ -119,7 +121,8 @@ function construire3D() {
     x.mo = marque('o:' + x.p.origine.nom, x.a, 'anneau', 0.042);
     x.mb = marque(x.sat ? 'sat:' + x.u.id : 'm:' + x.u.lieu.nom, x.b, 'plein', 0.03);
     if (x.c) x.mc = marque('r:' + x.u.raconte.nom, x.c, 'carre', 0.028);
-    const geo = new THREE.TubeGeometry(arcCourbe(x.a, x.b), 64, 0.0036, 6, false);
+    // Téléphone : traits plus fins et plus lisses (le globe y est vu de près).
+    const geo = new THREE.TubeGeometry(arcCourbe(x.a, x.b), 200, etroit.matches ? 0.0022 : 0.0036, 8, false);
     const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85, depthWrite: false });
     const mesh = new THREE.Mesh(geo, mat); globe.add(mesh);
     const total = geo.index.count; geo.setDrawRange(0, 0);
@@ -290,7 +293,7 @@ function indexHTML() {
   return html;
 }
 function phraseTrajet(p) {
-  const n = p.usages.length, lieux = destinations(p).replace('en ligne', 'un site dont le lieu n’est pas établi');
+  const n = p.usages.length, lieux = destinations(p).replace('en ligne', 'un site en ligne');
   return (p.origine.inconnu ? 'Le lieu de la prise de vue n’est pas indiqué.' : 'Prise de vue : ' + esc(p.origine.nom) + '.') + ' ' +
     (n > 1 ? 'Reprise ' + n + ' fois' : 'Reprise une fois') + ' : ' + esc(lieux) + '.';
 }
@@ -327,7 +330,7 @@ function etiquettesIndex() {
   usages.forEach((x) => { (parGroupe[x.groupe] = parGroupe[x.groupe] || []).push(x); });
   const pos = { France: vec(46.6, 2.4), Espagne: vec(40.2, -3.7), Lituanie: vec(55.2, 23.9), 'États-Unis': vec(32.78, -96.8), 'Brésil': vec(-14.2, -51.9) };
   Object.keys(pos).forEach((g) => { if (parGroupe[g]) l.push({ type: 'pays', nom: g, sous: pluriel(parGroupe[g].length, 'parution'), v: pos[g] }); });
-  if (parGroupe['En ligne']) l.push({ type: 'couronne', nom: 'En ligne', sous: pluriel(parGroupe['En ligne'].length, 'parution') + ', lieu non établi', v: couronne(90, ORBITE + 0.02) });
+  if (parGroupe['En ligne']) l.push({ type: 'couronne', nom: 'En ligne', sous: pluriel(parGroupe['En ligne'].length, 'parution'), v: couronne(90, SOL, OUV) });
   usages.filter((x) => x.c).forEach((x) => l.push({ type: 'raconte', nom: x.u.raconte.nom, sous: 'raconté par ' + x.u.nom, v: x.c }));
   return l;
 }
@@ -344,7 +347,7 @@ function etiquettesFiche(p) {
     return l;
   }
   usages.filter((x) => x.p === p).forEach((x) => {
-    l.push({ type: x.sat ? 'couronne' : 'media', nom: x.u.nom, sous: x.sat ? 'en ligne · lieu non établi' : x.u.lieu.nom, v: x.b, usage: x.u.id, couleur: p.palette[p.usages.indexOf(x.u) % 4].c });
+    l.push({ type: x.sat ? 'couronne' : 'media', nom: x.u.nom, sous: x.sat ? 'en ligne' : x.u.lieu.nom, v: x.b, usage: x.u.id, couleur: p.palette[p.usages.indexOf(x.u) % 4].c });
     if (x.c) l.push({ type: 'raconte', nom: x.u.raconte.nom, sous: 'lieu raconté', v: x.c, usage: x.u.id });
   });
   return l;
@@ -367,7 +370,7 @@ function lancerDemo() {
     const v = (l.type === 'couronne' ? FRANCE : l.v).clone().normalize();
     vise.lat = Math.max(-60, Math.min(75, Math.asin(v.y) / RAD)); vise.lon = Math.atan2(v.x, v.z) / RAD;
     ambiance = false;
-    zoom = l.type === 'couronne' ? 1.15 : 1.7; cadrer();
+    zoom = l.type === 'couronne' ? 1.4 : 1.7; cadrer();
     const dedans = l.type === 'couronne' ? (x) => !!x.sat : l.type === 'raconte' ? (x) => !!x.c && x.u.raconte.nom === l.nom : (x) => x.groupe === l.nom;
     surbrillance = dedans;
     lots.forEach((m) => { m.montre = m === l; });
@@ -382,6 +385,7 @@ etroit.addEventListener('change', () => { if (vueCourante === 'index') { if (etr
 /* Fiche : le voyage de la photo, en boucle. On reste sur le lieu de prise de vue, on recule pour voir
    le trajet, puis on s'approche du lieu de parution, d'aussi près ; et ainsi pour chaque parution. */
 function lancerVoyage(p) {
+  const ZP = etroit.matches ? 2.3 : 3.2; // téléphone : moins près, points et traits restent fins
   arreterDemo();
   if (!ok3d || calme.matches || lots.length < 2) return;
   const o = lots[0], dests = lots.slice(1).filter((l) => l.type !== 'raconte');
@@ -389,15 +393,15 @@ function lancerVoyage(p) {
   const viser = (v, z) => { const n = v.clone().normalize(); vise.lat = Math.max(-60, Math.min(75, Math.asin(n.y) / RAD)); vise.lon = Math.atan2(n.x, n.z) / RAD; zoom = z; cadrer(); };
   const vers = (d) => (d.usage ? (x) => x.u.id === d.usage : (x) => x.p === p && (x.sat ? 'En ligne' : (pays(x.u) || x.u.lieu.nom)) === d.nom);
   const avec = (d) => (m) => m === d || (!!d.usage && m.type === 'raconte' && m.usage === d.usage);
-  const etapes = [{ duree: 3600, f() { viser(o.v, 3.2); surbrillance = null; lots.forEach((m) => { m.montre = m === o; }); } }];
+  const etapes = [{ duree: 3600, f() { viser(o.v, ZP); surbrillance = null; lots.forEach((m) => { m.montre = m === o; }); } }];
   dests.forEach((d) => {
     const recul = { duree: 2300, f() {
       const a = o.v.clone().normalize(), b = d.v.clone().normalize(), demi = a.angleTo(b) / 2;
-      viser(a.add(b), Math.max(1, Math.min(2.2, (d.type === 'couronne' ? 0.55 : 0.7) / Math.max(0.05, Math.sin(demi)))));
+      viser(a.add(b), Math.max(1, Math.min(2.2, 0.7 / Math.max(0.05, Math.sin(demi)))));
       surbrillance = vers(d); const ok = avec(d); lots.forEach((m) => { m.montre = m === o || ok(m); });
     } };
     etapes.push(recul, { duree: 3600, f() {
-      viser(d.v, d.type === 'couronne' ? 1.9 : 3.2);
+      viser(d.v, ZP);
       surbrillance = vers(d); const ok = avec(d); lots.forEach((m) => { m.montre = ok(m); });
       const t = horloge.getElapsed();
       usages.filter(vers(d)).forEach((x) => { [x.mb, x.mc].forEach((m) => { if (m) { m.allume = 1; m.t0 = t + 0.6; } }); });
