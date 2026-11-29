@@ -570,6 +570,21 @@ WIKIPEDIAS = {
 }
 
 
+def lire_textes_photos():
+    """Texte propre à la page d'une photo (donnees/textes-photos.csv : photo, texte_fr,
+    texte_en, texte_zh) : ce qu'on voit, le lieu, où la photo sert. C'est ce que la page dit
+    de plus que celle de Pexels ; une photo qui a son texte est proposée aux moteurs."""
+    chemin = ICI / "donnees" / "textes-photos.csv"
+    textes = {}
+    if chemin.exists():
+        for ligne in lire_csv(chemin):
+            cle = (ligne.get("photo") or "").strip()
+            if cle.isdigit() and (ligne.get("texte_fr") or "").strip():
+                textes[int(cle)] = {l: (ligne.get(f"texte_{l}") or "").strip() or ligne["texte_fr"].strip()
+                                    for l in LANGUES}
+    return textes
+
+
 def lire_wikipedia():
     """Photos versées dans Wikipédia (wikipedia.csv) : une ligne par article illustré. Rend
     une liste, les plus récemment ajoutées d'abord, puis dans l'ordre du fichier ; sans les
@@ -1593,6 +1608,7 @@ class Gabarit:
         self.usages = {}
         self.wikipedia = []
         self.photos_indexees = set()
+        self.textes_photos = {}
         # Image de partage des pages qui n'ont pas la leur (À propos, questions, pages légales) :
         # la première photo de la sélection de l'accueil.
         self.image_partage = None
@@ -2517,6 +2533,10 @@ def page_photo(g, photo, langue, precedente, suivante, galeries_photo, series_ph
     usages = g.usages.get(photo["id"], [])
     usage = f'<p class="usage">{phrases_usages(usages, langue)}</p>' if usages else ""
     usage += ligne_wikipedia(g, photo, langue)
+    recit = g.textes_photos.get(photo["id"], {}).get(langue, "")
+    if recit:
+        description = recit
+    recit = f'<p class="texte-photo">{e(recit)}</p>' if recit else ""
     contenu = (
         f'<article class="photo"><figure class="cliche" style="--r:{ratio:.3f}">'
         f'<a href="{e(page_pexels)}" title="{t["voir_pexels"]}" data-goatcounter-click="pexels-image-{photo["id"]}">'
@@ -2527,7 +2547,7 @@ def page_photo(g, photo, langue, precedente, suivante, galeries_photo, series_ph
         f'<span class="telecharger-photo">{t["telecharger"]}<span aria-hidden="true"> ↗</span></span></a></figure>'
         f'<div class="legende">{ariane}<h1>{e(titre)}</h1>'
         f'<p><a class="bouton" href="{e(page_pexels)}" data-goatcounter-click="pexels-{photo["id"]}" '
-        f'data-goatcounter-title="{e(titre)}">{t["telecharger"]}</a></p>{usage}'
+        f'data-goatcounter-title="{e(titre)}">{t["telecharger"]}</a></p>{recit}{usage}'
         f'<p class="credit">{t["credit"].format(licence=licence)} '
         f'<span class="numero">{t["numero"].format(id=photo["id"])}</span></p>'
         f"{liste}{dans}</div>{suite}</article>{voisines}"
@@ -3215,8 +3235,8 @@ def ecrire_apercu(g, photos, galeries, series, selection, libelles, par_photo, p
 def photos_a_indexer(reglages, photos, g, selection, par_serie):
     """Photos dont la page est proposée aux moteurs de recherche (réglage photos_indexees de la
     rubrique [moteurs] de site.ini). « histoire », par défaut : celles qui ont quelque chose en
-    propre, que Pexels n'a pas (dans Wikipédia, reprises par des tiers, de la sélection ou d'une
-    série). Les autres pages restent en ligne pour les visiteurs, avec « noindex », et sortent du
+    propre, que Pexels n'a pas (dans Wikipédia, reprises par des tiers, de la sélection, d'une
+    série, ou qui ont leur texte dans donnees/textes-photos.csv). Les autres pages restent en ligne pour les visiteurs, avec « noindex », et sortent du
     plan du site : près de 3 000 pages d'une soixantaine de mots, sur le même modèle, ont fait
     disparaître le site de Google en novembre 2026. « toutes » : comme avant."""
     moteurs = reglages["moteurs"] if "moteurs" in reglages else {}
@@ -3224,7 +3244,7 @@ def photos_a_indexer(reglages, photos, g, selection, par_serie):
         return {p["id"] for p in photos}
     return ({p["id"] for p in selection} | set(g.usages)
             | {w["photo"] for w in g.wikipedia if w.get("photo") is not None}
-            | {i for i, liste in par_serie.items() if liste})
+            | {i for i, liste in par_serie.items() if liste} | set(g.textes_photos))
 
 
 def pages_du_plan(adr, photos, galeries, series, couleurs, avec_faq, usages=False):
@@ -5075,6 +5095,7 @@ def main():
     par_photo = {p["id"]: [gal for gal in galeries if p in gal["photos"]] for p in photos}
     par_serie = {p["id"]: [s for s in series if p in s["photos"]] for p in photos}
     par_couleur = {p["id"]: [c for c in couleurs if p in c["photos"]] for p in photos}
+    g.textes_photos = {i: x for i, x in lire_textes_photos().items() if i in publiees}
     g.photos_indexees = photos_a_indexer(reglages, photos, g, selection, par_serie)
     proches = photos_proches(photos, par_photo)
     avec_series = bool(series)
