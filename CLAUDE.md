@@ -247,6 +247,10 @@ GitHub. Plan complet : `docs/plan.md` ; feuille de route du site et de la promot
   article, et file d'attente des photos de Commons : `docs/wiki-route.md` (« wiki route ») ;
   tableau de suivi et PDF (déposées, refusées, à demander, et articles à créer), mis à jour à
   chaque ajout : `docs/wiki-suivi/`.
+  Règles de Karl (1er décembre 2026) : chaque publication est vérifiée en ligne (photo
+  affichée dans l'article) avant d'être notée publiée, puis ajoutée aussitôt à `wikipedia.csv` ;
+  on ne retire jamais une ligne de `wikipedia.csv`, même si un autre contributeur enlève la
+  photo de l'article : on le signale seulement à Karl.
 - Logo KF’ : `vitrine/statique/logo.svg` (vectorisé, `currentColor`) et
   `vitrine/statique/logo-kf.webp` (original texturé).
 - Alertes et erreurs (Search Console, GitHub et ses jetons, photo du jour, Wikipédia) : que
