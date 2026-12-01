@@ -567,6 +567,18 @@ WIKIPEDIAS = {
     "it": ("italien", "Italian", "意大利语"),
     "pt": ("portugais", "Portuguese", "葡萄牙语"),
     "pl": ("polonais", "Polish", "波兰语"),
+    "nl": ("néerlandais", "Dutch", "荷兰语"),
+    "sv": ("suédois", "Swedish", "瑞典语"),
+    "fi": ("finnois", "Finnish", "芬兰语"),
+    "tr": ("turc", "Turkish", "土耳其语"),
+    "an": ("aragonais", "Aragonese", "阿拉贡语"),
+    "sh": ("serbo-croate", "Serbo-Croatian", "塞尔维亚-克罗地亚语"),
+    "sr": ("serbe", "Serbian", "塞尔维亚语"),
+    "uk": ("ukrainien", "Ukrainian", "乌克兰语"),
+    "eo": ("espéranto", "Esperanto", "世界语"),
+    "ceb": ("cebuano", "Cebuano", "宿务语"),
+    "mg": ("malgache", "Malagasy", "马达加斯加语"),
+    "zh-min-nan": ("minnan", "Min Nan", "闽南语"),
 }
 
 
