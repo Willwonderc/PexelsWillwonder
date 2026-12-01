@@ -124,7 +124,8 @@ suffit de le lui demander, sans jamais lui confier de mot de passe ni de code re
   30 septembre 2026 : les fiches des lieux des 18 photos déposées sur Commons ont toutes
   déjà une image, qu'on ne remplace pas par la sienne ; rien à y ajouter. La fiche de
   l'auteur viendra plus tard (étape 3).
-- [ ] **Fiche Wikidata de l'auteur** (30 minutes, plus tard, quand Karl le décide) :
+- [ ] **Fiche Wikidata de l'auteur** : écartée par Karl le 1er décembre 2026 ; ne plus la
+  proposer sauf s'il en reparle. Pour mémoire :
   [la démarche](#étape-3-plus-tard--la-fiche-de-karl-forterre). Les sources existent :
   trois pages retrouvées le 30 septembre 2026, citées depuis sur karlforterre.fr.
 - [ ] **Dépôt du mémoire** (1 heure) :
@@ -329,7 +330,8 @@ hôtels de ville d'Irun et de Bilbao, Universidad Laboral de Gijón, cathédrale
 
 Une source indépendante existe : l'article de *La Nouvelle République* (étape 1,
 point 4). La fiche peut donc être créée ; Karl a choisi, le 30 septembre 2026, de la
-remettre à plus tard. Idéalement, un bibliothécaire ou un contributeur de Wikidata la crée
+remettre à plus tard, puis l'a écartée le 1er décembre 2026 : ne plus la proposer sauf
+s'il en reparle. Idéalement, un bibliothécaire ou un contributeur de Wikidata la crée
 (les notices de la BnF y sont régulièrement reprises) ; si Karl la crée lui-même, il cite
 une source pour chaque déclaration (tableau « Sources à citer » plus bas). La démarche,
 le moment venu :
