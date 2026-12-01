@@ -1923,6 +1923,7 @@ WP_ICONES = {
     "gauche": '<path d="M15 18l-6-6 6-6"/>',
     "droite": '<path d="M9 18l6-6-6-6"/>',
     "croix": '<path d="M6 6l12 12M18 6L6 18"/>',
+    "sortie": '<path d="M7 17L17 7M8.5 7H17v8.5"/>',
 }
 
 
@@ -2079,8 +2080,8 @@ def panneau_wikipedia(g, langue):
             f'<h3 class="wp-article" {langue_article}>{e(w["article"])}</h3>'
             f'<p class="wp-partie">{partie}</p>{legende}<p class="wp-photo">{titre}</p></div>'
             f'<div class="wp-bas"><div class="wp-actions">'
-            f'<a class="bouton" href="{e(lien_wikipedia(w))}" hreflang="{w["wiki"]}" '
-            f'data-goatcounter-click="wikipedia-{p["id"]}">{e(t["wp_lire"])} <span aria-hidden="true">↗</span></a>'
+            f'<a class="bouton wp-lire" href="{e(lien_wikipedia(w))}" hreflang="{w["wiki"]}" '
+            f'data-goatcounter-click="wikipedia-{p["id"]}">{e(t["wp_lire"])}<span class="rond">{wp_icone("sortie")}</span></a>'
             f'<a class="bouton bouton-contour" href="{lien_photo}">{e(t["voir_photo"])}</a>{situer}</div>'
             f'<p class="wp-licence">{licence}</p></div></article>')
         tuiles.append(
