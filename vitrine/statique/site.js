@@ -788,3 +788,56 @@
     if (balayage) { ev.preventDefault(); balayage = false; }
   });
 })();
+
+/* Rubrique « Mes photos utilisées dans le monde » : quand la photo du bouton s'ouvre, les mots
+   qui changent de ligne descendent derrière un cache et arrivent par le haut sur la ligne
+   suivante (« passage de ligne », choix de Karl du 1er décembre 2026). */
+(function () {
+  var titre = document.querySelector(".entree .entree-titre");
+  if (!titre || !window.ResizeObserver || !titre.animate) return;
+  var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var EASE = "cubic-bezier(.22,.8,.2,1)", D = 600;
+  var mots = titre.textContent.trim().split(/\s+/);
+  titre.textContent = "";
+  var spans = mots.map(function (m, i) {
+    var s = document.createElement("span"), dedans = document.createElement("span");
+    s.className = "m"; dedans.className = "mi";
+    dedans.textContent = m + (i < mots.length - 1 ? " " : "");
+    s.appendChild(dedans); titre.appendChild(s); return s;
+  });
+  function positions() { return spans.map(function (s) { return { x: s.offsetLeft, y: s.offsetTop }; }); }
+  function decalage(el) {
+    var v = (getComputedStyle(el).transform || "").match(/matrix\(([^)]+)\)/);
+    return v ? parseFloat(v[1].split(",")[4]) || 0 : 0;
+  }
+  var avant = positions();
+  new ResizeObserver(function () {
+    var apres = positions();
+    if (!calme) spans.forEach(function (s, i) {
+      var dedans = s.firstChild, dx = avant[i].x - apres[i].x, dy = avant[i].y - apres[i].y;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      var enCours = decalage(dedans);
+      dedans.getAnimations().forEach(function (a) { a.cancel(); });
+      titre.querySelectorAll('.fantome[data-i="' + i + '"]').forEach(function (f) { f.parentNode.removeChild(f); });
+      s.style.clipPath = "";
+      if (Math.abs(dy) < 2) {
+        dedans.animate([{ transform: "translate(" + (dx + enCours) + "px,0)" }, { transform: "none" }], { duration: D, easing: EASE });
+        return;
+      }
+      var sens = dy < 0 ? 1 : -1;
+      var f = document.createElement("span"), fi = document.createElement("span");
+      f.className = "fantome"; f.setAttribute("data-i", i); f.setAttribute("aria-hidden", "true");
+      fi.className = "mi"; fi.textContent = dedans.textContent;
+      f.style.left = avant[i].x + "px"; f.style.top = avant[i].y + "px";
+      f.appendChild(fi); titre.appendChild(f);
+      f.style.clipPath = s.style.clipPath = "inset(-.04em -.1em)";
+      fi.animate([{ transform: "none" }, { transform: "translateY(" + (sens * 112) + "%)" }],
+        { duration: D * .62, easing: "cubic-bezier(.5,0,.8,.4)", fill: "forwards" }).onfinish = function () {
+        if (f.parentNode) f.parentNode.removeChild(f);
+      };
+      dedans.animate([{ transform: "translateY(" + (-sens * 112) + "%)" }, { transform: "none" }],
+        { duration: D * .72, delay: D * .28, easing: EASE, fill: "backwards" }).onfinish = function () { s.style.clipPath = ""; };
+    });
+    avant = apres;
+  }).observe(titre);
+})();
