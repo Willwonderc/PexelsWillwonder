@@ -59,7 +59,7 @@
     "clics_photos": 0,
     "clics_suivre": 0,
     "complete": false,
-    "visites": 3
+    "visites": 4
    }
   }
  },
@@ -306,6 +306,12 @@
       "complete": false,
       "impressions": 4,
       "position": 37.0
+     },
+     "2026-11-30": {
+      "clics": 0,
+      "complete": false,
+      "impressions": 0,
+      "position": null
      }
     },
     "web": {
@@ -434,6 +440,12 @@
       "complete": false,
       "impressions": 13,
       "position": 26.8
+     },
+     "2026-11-30": {
+      "clics": 0,
+      "complete": false,
+      "impressions": 2,
+      "position": 6.5
      }
     }
    },
@@ -564,6 +576,12 @@
       "complete": false,
       "impressions": 0,
       "position": null
+     },
+     "2026-11-30": {
+      "clics": 0,
+      "complete": false,
+      "impressions": 0,
+      "position": null
      }
     },
     "web": {
@@ -688,6 +706,12 @@
       "position": null
      },
      "2026-11-23": {
+      "clics": 0,
+      "complete": false,
+      "impressions": 0,
+      "position": null
+     },
+     "2026-11-30": {
       "clics": 0,
       "complete": false,
       "impressions": 0,
