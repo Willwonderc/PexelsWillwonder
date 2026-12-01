@@ -1558,11 +1558,14 @@ def fil_ariane(adr, langue, parents, courante):
     (nom, chemin)), et données structurées BreadcrumbList, page courante comprise."""
     t = TEXTES[langue]
     etapes = [(t["accueil_court"], adr.chemin(langue, "accueil"))] + parents
+    # Une page de premier niveau (Galeries, Séries…) n'affiche pas de fil : un seul lien
+    # « Accueil » ferait doublon avec le logo et le menu (demande de Karl, 1er décembre 2026).
+    # Les données structurées restent, pour les moteurs.
     visible = (
         f'<nav class="ariane" aria-label="{t["ariane"]}"><ol>'
         + "".join(f'<li><a href="{chemin}">{e(nom)}</a></li>' for nom, chemin in etapes)
         + "</ol></nav>"
-    )
+    ) if parents else ""
     donnees = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
