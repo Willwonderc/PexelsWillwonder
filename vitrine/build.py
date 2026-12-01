@@ -177,6 +177,7 @@ TEXTES = {
         "wp_carrousel": "carrousel",
         "wp_article_de": "Article de Wikipédia",
         "wp_partie": "Partie «\u00a0{partie}\u00a0»",
+        "wp_langues": "Les Wikipédias où paraît cette photo",
         "wp_en_tete": "Image d'en-tête de l'article",
         "wp_sans_legende": "Sans légende\u00a0: c'est l'image principale de l'article.",
         "wp_lire": "Lire l'article",
@@ -288,6 +289,7 @@ TEXTES = {
         "wp_carrousel": "carousel",
         "wp_article_de": "Wikipedia article",
         "wp_partie": "Section “{partie}”",
+        "wp_langues": "The Wikipedias where this photo appears",
         "wp_en_tete": "Lead image of the article",
         "wp_sans_legende": "No caption: it is the main image of the article.",
         "wp_lire": "Read the article",
@@ -394,6 +396,7 @@ TEXTES = {
         "wp_carrousel": "轮播",
         "wp_article_de": "维基百科条目",
         "wp_partie": "“{partie}”一节",
+        "wp_langues": "刊登这张照片的维基百科",
         "wp_en_tete": "条目首图",
         "wp_sans_legende": "无图注：这是条目的主图。",
         "wp_lire": "阅读条目",
@@ -1939,9 +1942,33 @@ SIGNES_WIKI = "(),'"
 
 
 def lien_wikipedia(w):
-    """Adresse de l'article illustré, à la partie où se trouve la photo."""
+    """Adresse de l'article illustré, à la partie où se trouve la photo (« infobox » : le haut
+    de l'article, sans ancre)."""
     adresse = "https://{}.wikipedia.org/wiki/{}".format(w["wiki"], quote(w["article"].replace(" ", "_"), safe=SIGNES_WIKI))
-    return adresse + ("#" + quote(w["partie"].replace(" ", "_"), safe=SIGNES_WIKI) if w["partie"] else "")
+    partie = w["partie"] if w["partie"].lower() != "infobox" else ""
+    return adresse + ("#" + quote(partie.replace(" ", "_"), safe=SIGNES_WIKI) if partie else "")
+
+
+def codes_wikipedia(lot):
+    """« EN », ou « EN · NL · DE +9 » pour une photo versée dans plusieurs Wikipédias."""
+    codes = list(dict.fromkeys(w["wiki"].upper() for w in lot))
+    return " · ".join(codes[:3]) + (f" +{len(codes) - 3}" if len(codes) > 3 else "")
+
+
+def puces_wikipedia(lot, principal, langue):
+    """Pastilles des langues, à droite du compteur : une seule Wikipédia garde son nom en
+    toutes lettres ; plusieurs donnent une pastille par langue (code du pays ou de la
+    langue), chacune menant à son article."""
+    vus = {principal["wiki"]: principal}
+    for w in lot:
+        vus.setdefault(w["wiki"], w)
+    if len(vus) == 1:
+        return f'<span class="wp-puce"><b>{e(principal["wiki"].upper())}</b>{e(nom_wikipedia(principal["wiki"], langue))}</span>'
+    pastilles = "".join(
+        f'<a href="{e(lien_wikipedia(w))}" hreflang="{w["wiki"]}" lang="{w["wiki"]}" title="{e(nom_wikipedia(w["wiki"], langue))} : {e(w["article"])}">'
+        f'{e(w["wiki"].upper())}</a>' for w in vus.values())
+    return f'<span class="wp-puces" aria-label="{e(TEXTES[langue]["wp_langues"])}">{pastilles}</span>'
+
 
 
 def photo_commons(w):
@@ -2002,14 +2029,22 @@ def panneau_wikipedia(g, langue):
         return ""
     t = TEXTES[langue]
     adr = g.adr
-    n = len(entrees)
-    totaux = (n, len({(w["wiki"], w["article"]) for w in entrees}), len({w["wiki"] for w in entrees}))
+    totaux = (len(entrees), len({(w["wiki"], w["article"]) for w in entrees}), len({w["wiki"] for w in entrees}))
+    # Une diapositive par photo (règle de Karl, 1er décembre 2026) : la même photo dans
+    # plusieurs Wikipédias n'est montrée qu'une fois, avec une pastille par langue à droite.
+    # Le cartel décrit l'article français, sinon anglais, sinon le premier de la liste.
+    groupes = {}
+    for w in entrees:
+        groupes.setdefault(w["photo"] if w["photo"] is not None else w["fichier"], []).append(w)
+    lots = list(groupes.values())
+    n = len(lots)
     chiffres = "".join(f'<li><b>{nombre}</b><span>{e(noms[0] if nombre == 1 else noms[1])}</span></li>'
                        for nombre, noms in zip(totaux, t["wp_chiffres"]))
     textes = {"situer": t["wp_situer"], "revenir": t["wp_revenir"], "rang": t["wp_rang"],
               "epingle": t["wp_epingle"], "carte": t["wp_carte"]}
     diapos, cartels, tuiles, billes = [], [], [], []
-    for i, w in enumerate(entrees):
+    for i, lot in enumerate(lots):
+        w = next((x for x in lot if x["wiki"] == "fr"), None) or next((x for x in lot if x["wiki"] == "en"), lot[0])
         p = w["p"]
         titre = e(p["titre"][langue])
         lien_photo = e(lien_commons(w)) if p.get("commons") else adr.chemin(langue, "photo", p["id"])
@@ -2021,7 +2056,7 @@ def panneau_wikipedia(g, langue):
             f'sizes="(max-width: 900px) 100vw, 62vw" decoding="async" style="background-color:{couleur}"></div>')
         langue_article = f'lang="{w["wiki"]}"'
         partie = (e(t["wp_partie"]).format(partie=f'<span {langue_article}>{e(w["partie"])}</span>')
-                  if w["partie"] else e(t["wp_en_tete"]))
+                  if w["partie"] and w["partie"].lower() != "infobox" else e(t["wp_en_tete"]))
         legende = (f'<p class="wp-legende" {langue_article}>{legende_wiki(w["legende"])}</p>' if w["legende"]
                    else f'<p class="wp-sans-legende">{e(t["wp_sans_legende"])}</p>')
         commons = f'<a href="{e(lien_commons(w))}">{e(t["wp_commons"])}</a>'
@@ -2039,7 +2074,7 @@ def panneau_wikipedia(g, langue):
             f'width="{p["largeur"]}" height="{p["hauteur"]}" alt="" loading="lazy" decoding="async" '
             f'style="background-color:{couleur}"></a>'
             f'<div class="wp-haut"><span class="wp-compteur"><b>{i + 1:02d}</b>/ {n:02d}</span>'
-            f'<span class="wp-puce"><b>{e(w["wiki"].upper())}</b>{e(nom_wikipedia(w["wiki"], langue))}</span></div>'
+            f'{puces_wikipedia(lot, w, langue)}</div>'
             f'<div class="wp-corps"><p class="surtitre">{e(t["wp_article_de"])}</p>'
             f'<h3 class="wp-article" {langue_article}>{e(w["article"])}</h3>'
             f'<p class="wp-partie">{partie}</p>{legende}<p class="wp-photo">{titre}</p></div>'
@@ -2051,7 +2086,7 @@ def panneau_wikipedia(g, langue):
         tuiles.append(
             f'<li><button type="button" data-i="{i}" style="--k:{i}"><span class="vignette">'
             f'<img alt="" data-src="{url_image(p, 600)}" style="background-color:{couleur}"><b>{i + 1:02d}</b></span>'
-            f'<span class="nom">{lieu}<small>{e(w["wiki"].upper())}</small></span>'
+            f'<span class="nom">{lieu}<small>{e(codes_wikipedia(lot))}</small></span>'
             f'<span class="art" {langue_article}>{e(w["article"])}</span></button></li>')
         billes.append(f'<i style="top:{26 + i * 14}px"></i>')
     nombre = nombre_photos(n, langue).replace(str(n), f"<b>{n}</b>", 1)

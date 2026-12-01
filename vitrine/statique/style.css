@@ -1046,8 +1046,8 @@ html.v-ouverte { overflow: hidden; }
   border: 1px solid var(--trait); background: var(--fond); outline-offset: 4px; overflow: hidden;
 }
 .wp-scene { position: relative; overflow: hidden; background: #0c0c0c; touch-action: pan-y; }
-.wp-diapo { position: absolute; inset: 0; visibility: hidden; will-change: clip-path, transform; }
-.wp-diapo.vue { visibility: visible; }
+.wp-diapo { position: absolute; inset: 0; display: none; }
+.wp-diapo.vue { display: block; will-change: clip-path, transform; }
 .wp-diapo img { width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; transform-origin: 50% 60%; }
 .wp-diapo img.vit { animation: wp-zoom 14s ease-out forwards; }
 @keyframes wp-zoom { from { transform: scale(1.001); } to { transform: scale(1.08); } }
@@ -1137,6 +1137,13 @@ html.v-ouverte { overflow: hidden; }
   display: inline-grid; place-items: center; min-width: 30px; height: 20px; padding: 0 7px; border-radius: 999px; background: var(--encre); color: var(--fond);
   font-size: 10.5px; font-weight: 700; font-stretch: 118%; letter-spacing: .08em;
 }
+/* Une photo dans plusieurs Wikipédias : une pastille par langue, à droite du compteur */
+.wp-puces { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 70%; margin-left: auto; }
+.wp-puces a {
+  display: inline-grid; place-items: center; min-width: 34px; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--encre); color: var(--fond);
+  font-size: 10.5px; font-weight: 700; font-stretch: 118%; letter-spacing: .08em; text-decoration: none; transition: opacity .2s;
+}
+.wp-puces a:hover, .wp-puces a:focus-visible { opacity: .72; }
 .wp-corps { align-self: center; display: grid; gap: 12px; min-width: 0; }
 .wp-corps .surtitre { margin: 0; }
 .wp-article { font-size: clamp(28px, 2.9vw, 46px); overflow-wrap: anywhere; }
