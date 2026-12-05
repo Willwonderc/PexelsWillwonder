@@ -29,12 +29,12 @@ En trois contextes : ordinateur 1 280 × 800, téléphone 390 × 844 tactile, mo
 - **Pendant l'ouverture** : « Fermer » visible et cliquable ; « Passer l'ouverture » ; Échap pendant le voile et pendant la séquence.
 - **Lien direct** `#monde/photo-38694057`, et sa sortie « Fermer, vers les galeries ».
 - **Clavier seul** : tabulation, focus visible, flèches, Échap.
-- **Pour les 14 fiches** :
+- **Pour chaque fiche** (14 à l'origine, 35 depuis le 5 décembre 2026) :
   - le nombre de parutions est celui du registre ;
   - le titre est « <lieu>, une photographie qui voyage » ;
   - « Une image, N regards » est présent ;
   - le texte des boutons de couleur atteint au moins 4,5:1.
-- **Étiquettes du globe** : aucune coupée, sous la barre, sous l'affiche ou recouverte, sur les 14 fiches et l'index.
+- **Étiquettes du globe** : aucune coupée, sous la barre, sous l'affiche ou recouverte, sur toutes les fiches et l'index.
 - **Divers** : three.js dessine ; aucune erreur de script ; aucun défilement de côté.
 
 Sur le site, si le gabarit change de noms, adaptez les sélecteurs en tête du script : `#entree`, `#monde`, `#scene`, `.panneau`, `.notice`, `.vue[data-cle]`.

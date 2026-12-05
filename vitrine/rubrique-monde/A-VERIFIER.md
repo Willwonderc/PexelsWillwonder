@@ -25,3 +25,24 @@ Marquage : [C] constaté ; [S] supposé.
 - Le son facultatif (coupé par défaut) : non écouté.
 - L'intégration réelle dans le code du site : le gabarit, `style.css` et `site.js` n'ont pas été ouverts. La page hôte de la démonstration est simulée d'après la page en ligne.
 - La police Archivo du site : la couverture de l'axe de largeur n'est pas vérifiée. Newsreader est à ajouter au site.
+
+## Mise à jour du 5 décembre 2026 (73 parutions, 35 photos)
+
+Marquage : [C] constaté dans le registre ; [S] supposé par la session.
+
+1. **Le lieu des médias nouveaux.** Le registre n'a toujours pas de champ « pays » : le lieu vient de sa présentation du média.
+   - [C] Dit par le registre : Belgique (OpenNieuws), Alpes-Maritimes (TBM06), Málaga (El Diario de Málaga), Lansingerland (Pays-Bas), Pologne (Wiadomości PRO) et Varsovie (Warszawa z bliska), Italie (ViVi Green Art, EXOTICA), Indonésie (MocoDigital) et Nganjuk (PT. GKU), Chypre (Mavronero), Surrey (VantagePoint Magazine), Portugal (Técnico Esquentador), Canada (See Sight Tours), Allemagne (Finanz-Echo), Angoulême (les deux annonces Airbnb), France (MyBlox, « site français »).
+   - [S] France pour Échos Tricolores (site francophone sur les régions, domaine .fr) et Ton Soutien Psy (annuaire des villes françaises). Le Canada est posé sur sa capitale, faute de ville.
+   - **Non placés, par prudence** : SkyLand (seul indice, le domaine .si), Biograpex (domaine .fr), NR Magazine (article en français sur Météo-France). Ils sont dits « en ligne, lieu non établi », comme 24 autres parutions dont le registre ne dit pas le pays.
+2. **Le type de média** (« Guide touristique », « Média local », « Site marchand »…) [S] : écrit par la session pour les 50 parutions nouvelles, d'après la présentation du registre. À relire par Karl, champ `support`.
+3. **Trois titres courts inventés** [S] : « Le border collie » (39296054), « Le sapin de Noël » (35039650), « Le moineau » (34793920). Les 18 autres photos nouvelles reprennent leur lieu de prise.
+4. **Le lieu de prise des photos nouvelles** vient du titre que le site donne à la photo, jamais du sujet d'un article. Exceptions : 38279684 (texte de la photo sur le site : « la Sèvre niortaise, à Niort »), 39296054 (« photographié dans les Pyrénées » : point approximatif), 35039650 et 34793920 (lieu non indiqué).
+5. **Neuf notices retouchées** par rapport au registre :
+   - USE-029 et USE-030 (Airbnb) : les prénoms des hôtes sont retirés, le dépôt étant public ;
+   - USE-027, USE-036, USE-043, USE-044, USE-045 : les remarques sur le média sont retirées (légende erronée, article assisté par IA, liens d'affiliation, nom de l'éditeur) ;
+   - USE-028 : la notice dit que la photo du train a été prise à Poitiers et illustre un article sur un accident à Eindhoven ;
+   - USE-053 : « celle de Karl » devient « celle-ci ».
+   Les autres notices reprennent la présentation et le contexte du registre, mot pour mot. Les notes de vérification, les mentions de crédit et de licence ne sont pas publiées.
+6. **Aucun lieu « raconté »** n'est ajouté pour les parutions nouvelles (les trois d'origine restent).
+7. **La lettrine d'« Irun »** est un I sans empattement : dans l'éclat, elle se lit comme une barre blanche. À juger à l'œil par Karl.
+8. **Non essayé** : Safari et un iPhone réel ; la tenue du globe à 73 arcs sur un téléphone modeste (il est nettement plus lent à dessiner dans un navigateur sans carte graphique).
