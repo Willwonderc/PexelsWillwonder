@@ -59,7 +59,8 @@
     "clics_photos": 0,
     "clics_suivre": 0,
     "complete": false,
-    "visites": 25
+    "visites": 25,
+    "visites_auteur": 0
    }
   }
  },
@@ -81,8 +82,8 @@
     "2026-10-12": {
      "clics": 0,
      "complete": true,
-     "impressions": 1,
-     "position": 7.0
+     "impressions": 0,
+     "position": null
     },
     "2026-10-19": {
      "clics": 0,
@@ -103,27 +104,24 @@
      "position": null
     },
     "2026-11-09": {
-     "clics": 1,
+     "clics": 0,
      "complete": true,
-     "impressions": 5,
-     "position": 3.8
+     "impressions": 1,
+     "pages": [
+      ["/", 0, 1, 2.0]
+     ],
+     "position": 2.0
     },
     "2026-11-16": {
      "clics": 0,
      "complete": true,
      "impressions": 0,
-     "position": 9.0
+     "position": null
     },
     "2026-11-23": {
      "clics": 0,
      "complete": true,
-     "impressions": 5,
-     "position": 5.0
-    },
-    "2026-11-30": {
-     "clics": 0,
-     "complete": false,
-     "impressions": 1,
+     "impressions": 0,
      "position": null
     }
    },
@@ -143,8 +141,15 @@
     "2026-10-12": {
      "clics": 0,
      "complete": true,
+     "hors_marque": [1, 1],
      "impressions": 1,
-     "position": 7.0
+     "pages": [
+      ["/series/pic-du-midi-ossau/", 0, 1, 7.0]
+     ],
+     "position": 7.0,
+     "recherches": [
+      ["photo pic du midi d'osso", 0, 1, 7.0]
+     ]
     },
     "2026-10-19": {
      "clics": 0,
@@ -167,20 +172,44 @@
     "2026-11-09": {
      "clics": 1,
      "complete": true,
+     "hors_marque": [1, 3],
      "impressions": 4,
-     "position": 4.3
+     "pages": [
+      ["/en/", 1, 1, 1.0],
+      ["/en/galleries/noir-et-blanc/", 0, 1, 4.0],
+      ["/series/cote-des-cathedrales-ribadeo/", 0, 1, 8.0]
+     ],
+     "position": 4.3,
+     "recherches": [
+      ["karl forterre", 1, 2, 2.0],
+      ["les belles falaises de galice ribadeo", 0, 1, 8.0]
+     ]
     },
     "2026-11-16": {
      "clics": 0,
      "complete": true,
+     "hors_marque": [1, 1],
      "impressions": 0,
-     "position": 9.0
+     "pages": [
+      ["/series/phares-et-marees/", 0, 1, 9.0]
+     ],
+     "position": 9.0,
+     "recherches": [
+      ["phare de granville photo", 0, 1, 9.0]
+     ]
     },
     "2026-11-23": {
      "clics": 0,
      "complete": true,
+     "hors_marque": [2, 2],
      "impressions": 4,
-     "position": 5.0
+     "pages": [
+      ["/series/phares-et-marees/", 0, 2, 5.0]
+     ],
+     "position": 5.0,
+     "recherches": [
+      ["le phare saint malo photos", 0, 2, 5.0]
+     ]
     },
     "2026-11-30": {
      "clics": 0,
@@ -188,6 +217,22 @@
      "impressions": 1,
      "position": null
     }
+   }
+  },
+  "etats": {
+   "karlforterre.fr": {
+    "depuis": "2026-12-05",
+    "etat": "visible",
+    "impressions": 13,
+    "moyenne": 19.0,
+    "semaine": "2026-11-23"
+   },
+   "photos.karlforterre.fr": {
+    "depuis": "2026-12-05",
+    "etat": "chute",
+    "impressions": 0,
+    "moyenne": 91.5,
+    "semaine": "2026-11-23"
    }
   },
   "google": {
@@ -274,50 +319,113 @@
      "2026-10-05": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [1, 1],
       "impressions": 1,
-      "position": 22.0
+      "pages": [
+       ["/copie-de-consulter-1", 0, 1, 22]
+      ],
+      "position": 22.0,
+      "recherches": [
+       ["ensemble image", 0, 1, 22]
+      ]
      },
      "2026-10-12": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [0, 0],
       "impressions": 7,
-      "position": 24.7
+      "pages": [
+       ["/zh/", 0, 4, 30.2],
+       ["/", 0, 2, 17.5],
+       ["/copie-de-consulter-1", 0, 1, 17]
+      ],
+      "position": 24.7,
+      "recherches": []
      },
      "2026-10-19": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [0, 0],
       "impressions": 4,
-      "position": 29.8
+      "pages": [
+       ["/en/", 0, 2, 23.5],
+       ["/", 0, 1, 15],
+       ["/zh/", 0, 1, 57]
+      ],
+      "position": 29.8,
+      "recherches": []
      },
      "2026-10-26": {
       "clics": 1,
       "complete": true,
+      "hors_marque": [3, 3],
       "impressions": 13,
-      "position": 32.2
+      "pages": [
+       ["/", 1, 7, 24.3],
+       ["/en/", 0, 3, 34],
+       ["/memoire/", 0, 2, 8.5],
+       ["/zh/", 0, 1, 129]
+      ],
+      "position": 32.2,
+      "recherches": [
+       ["auctoriale définition", 0, 1, 15],
+       ["karl parance", 0, 1, 44],
+       ["le ronquet", 0, 1, 10]
+      ]
      },
      "2026-11-02": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [0, 0],
       "impressions": 3,
-      "position": 73.7
+      "pages": [
+       ["/", 0, 2, 69],
+       ["/memoire/", 0, 1, 83]
+      ],
+      "position": 73.7,
+      "recherches": []
      },
      "2026-11-09": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [0, 0],
       "impressions": 3,
-      "position": 34.7
+      "pages": [
+       ["/memoire/", 0, 2, 43],
+       ["/", 0, 1, 18]
+      ],
+      "position": 34.7,
+      "recherches": []
      },
      "2026-11-16": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [2, 2],
       "impressions": 5,
-      "position": 43.6
+      "pages": [
+       ["/", 0, 2, 29.5],
+       ["/en/", 0, 1, 94],
+       ["/memoire/", 0, 1, 58],
+       ["/zh/", 0, 1, 7]
+      ],
+      "position": 43.6,
+      "recherches": [
+       ["karl berrang", 0, 1, 94],
+       ["karl petit", 0, 1, 43]
+      ]
      },
      "2026-11-23": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [0, 0],
       "impressions": 4,
-      "position": 37.0
+      "pages": [
+       ["/zh/", 0, 2, 21],
+       ["/", 0, 1, 43],
+       ["/memoire/", 0, 1, 63]
+      ],
+      "position": 37.0,
+      "recherches": []
      },
      "2026-11-30": {
       "clics": 0,
@@ -396,62 +504,172 @@
      "2026-09-21": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [0, 0],
       "impressions": 3,
-      "position": 7.7
+      "pages": [
+       ["/copie-de-consulter", 0, 1, 6],
+       ["/copie-de-consulter-1", 0, 1, 7],
+       ["/projets", 0, 1, 10]
+      ],
+      "position": 7.7,
+      "recherches": []
      },
      "2026-09-28": {
       "clics": 1,
       "complete": true,
+      "hors_marque": [1, 1],
       "impressions": 9,
-      "position": 4.2
+      "pages": [
+       ["/", 1, 2, 1],
+       ["/projets", 0, 2, 3],
+       ["/copie-de-consulter", 0, 1, 5],
+       ["/copie-de-consulter-1", 0, 1, 1],
+       ["/en/memoire/", 0, 1, 1],
+       ["/memoire/", 0, 1, 20],
+       ["/tarifs-des-services", 0, 1, 3]
+      ],
+      "position": 4.2,
+      "recherches": [
+       ["authorial mediation", 0, 1, 1]
+      ]
      },
      "2026-10-05": {
       "clics": 1,
       "complete": true,
+      "hors_marque": [4, 4],
       "impressions": 19,
-      "position": 4.1
+      "pages": [
+       ["/en/memoire/", 0, 6, 2],
+       ["/", 1, 4, 6.2],
+       ["/en/", 0, 4, 2.5],
+       ["/memoire/", 0, 2, 3],
+       ["/tarifs-des-services", 0, 2, 9],
+       ["/projets", 0, 1, 7]
+      ],
+      "position": 4.1,
+      "recherches": [
+       ["authorial mediation", 0, 4, 1.8]
+      ]
      },
      "2026-10-12": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [4, 4],
       "impressions": 15,
-      "position": 3.7
+      "pages": [
+       ["/en/memoire/", 0, 9, 2.7],
+       ["/", 0, 3, 7],
+       ["/en/", 0, 2, 2],
+       ["/projets", 0, 1, 7]
+      ],
+      "position": 3.7,
+      "recherches": [
+       ["authorial mediation", 0, 4, 1]
+      ]
      },
      "2026-10-19": {
       "clics": 2,
       "complete": true,
+      "hors_marque": [2, 2],
       "impressions": 11,
-      "position": 5.7
+      "pages": [
+       ["/en/memoire/", 0, 4, 1],
+       ["/memoire/", 0, 3, 17.7],
+       ["/", 2, 2, 2],
+       ["/en/", 0, 2, 1]
+      ],
+      "position": 5.7,
+      "recherches": [
+       ["auctoriale", 0, 2, 26]
+      ]
      },
      "2026-10-26": {
       "clics": 2,
       "complete": true,
+      "hors_marque": [1, 1],
       "impressions": 17,
-      "position": 4.4
+      "pages": [
+       ["/", 1, 5, 1],
+       ["/en/", 1, 4, 4.2],
+       ["/en/memoire/", 0, 2, 4],
+       ["/projets", 0, 2, 12.5],
+       ["/memoire/", 0, 1, 2],
+       ["/mentions-legales/", 0, 1, 8],
+       ["/zh/", 0, 1, 3],
+       ["/zh/memoire/", 0, 1, 6]
+      ],
+      "position": 4.4,
+      "recherches": [
+       ["authorial mediation", 0, 1, 1]
+      ]
      },
      "2026-11-02": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [2, 2],
       "impressions": 9,
-      "position": 10.2
+      "pages": [
+       ["/memoire/", 0, 5, 7.6],
+       ["/en/memoire/", 0, 3, 5],
+       ["/en/", 0, 1, 39]
+      ],
+      "position": 10.2,
+      "recherches": [
+       ["authorial mediation", 0, 2, 5]
+      ]
      },
      "2026-11-09": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [5, 5],
       "impressions": 38,
-      "position": 8.2
+      "pages": [
+       ["/en/", 0, 9, 9.1],
+       ["/memoire/", 0, 8, 5],
+       ["/en/memoire/", 0, 6, 4.7],
+       ["/", 0, 5, 19],
+       ["/mentions-legales/", 0, 4, 9.5],
+       ["/zh/", 0, 3, 3.7],
+       ["/zh/memoire/", 0, 3, 5.7]
+      ],
+      "position": 8.2,
+      "recherches": [
+       ["authorial mediation", 0, 3, 2.7],
+       ["auctoriale", 0, 1, 11],
+       ["fonterre", 0, 1, 69]
+      ]
      },
      "2026-11-16": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [2, 2],
       "impressions": 12,
-      "position": 3.8
+      "pages": [
+       ["/en/memoire/", 0, 4, 1],
+       ["/", 0, 3, 7.3],
+       ["/memoire/", 0, 2, 5],
+       ["/en/", 0, 1, 1],
+       ["/mentions-legales/", 0, 1, 4],
+       ["/zh/", 0, 1, 5]
+      ],
+      "position": 3.8,
+      "recherches": [
+       ["authorial mediation", 0, 2, 1]
+      ]
      },
      "2026-11-23": {
       "clics": 1,
       "complete": true,
+      "hors_marque": [0, 0],
       "impressions": 13,
-      "position": 26.8
+      "pages": [
+       ["/", 1, 7, 29.9],
+       ["/memoire/", 0, 4, 9.5],
+       ["/en/", 0, 1, 93],
+       ["/zh/", 0, 1, 8]
+      ],
+      "position": 26.8,
+      "recherches": []
      },
      "2026-11-30": {
       "clics": 0,
@@ -556,20 +774,192 @@
      "2026-10-19": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [6, 6],
       "impressions": 32,
-      "position": 36.9
+      "pages": [
+       ["/zh/galleries/", 0, 12, 12.4],
+       ["/zh/photo/39376206/", 0, 4, 55.2],
+       ["/en/series/jardins-villandry/", 0, 2, 60],
+       ["/photo/39376206/", 0, 2, 61],
+       ["/zh/series/road-trip-aout-2026/", 0, 2, 45],
+       ["/en/galleries/jardins-chateaux-loire/", 0, 1, 80],
+       ["/en/photo/32053231/", 0, 1, 3],
+       ["/en/photo/38694047/", 0, 1, 67],
+       ["/photo/34894969/", 0, 1, 3],
+       ["/zh/galleries/jardins-chateaux-loire/", 0, 1, 47],
+       ["/zh/photo/34894953/", 0, 1, 71],
+       ["/zh/photo/35070408/", 0, 1, 56],
+       ["/zh/photo/38694042/", 0, 1, 32],
+       ["/zh/photo/38694058/", 0, 1, 54],
+       ["/zh/photo/39423921/", 0, 1, 67]
+      ],
+      "position": 36.9,
+      "recherches": [
+       ["铜像", 0, 2, 57.5],
+       ["france aerial view", 0, 1, 67],
+       ["jardins villandry", 0, 1, 38],
+       ["statue de la liberté chaine", 0, 1, 44],
+       ["古典建筑", 0, 1, 67]
+      ]
      },
      "2026-10-26": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [22, 22],
       "impressions": 213,
-      "position": 40.5
+      "pages": [
+       ["/zh/galleries/", 0, 8, 31.5],
+       ["/zh/photo/34552338/", 0, 8, 43.5],
+       ["/zh/photo/30908349/", 0, 6, 13.8],
+       ["/zh/photo/34930397/", 0, 6, 48.8],
+       ["/zh/photo/38781489/", 0, 6, 34],
+       ["/en/photo/39517013/", 0, 5, 22.8],
+       ["/zh/galleries/galice/", 0, 5, 49.2],
+       ["/zh/photo/32429188/", 0, 5, 42.4],
+       ["/zh/series/bordeaux-girondins/", 0, 5, 32.8],
+       ["/en/galleries/jardins-chateaux-loire/", 0, 4, 79.8],
+       ["/photo/39423921/", 0, 4, 89],
+       ["/zh/photo/34342132/", 0, 4, 25.8],
+       ["/zh/photo/39376206/", 0, 4, 37.8],
+       ["/zh/photo/39632230/", 0, 4, 40.5],
+       ["/zh/photo/39670622/", 0, 4, 29],
+       ["/en/galleries/bordeaux/", 0, 3, 99.7],
+       ["/en/photo/33035634/", 0, 3, 42],
+       ["/en/photo/38561990/", 0, 3, 21.3],
+       ["/galeries/bordeaux/", 0, 3, 39.7],
+       ["/photo/39564918/", 0, 3, 52.3],
+       ["/zh/galleries/jardins-chateaux-loire/", 0, 3, 66],
+       ["/zh/photo/10504042/", 0, 3, 22.7],
+       ["/zh/photo/12976396/", 0, 3, 23],
+       ["/zh/photo/13058109/", 0, 3, 31],
+       ["/zh/photo/34500326/", 0, 3, 23.7],
+       ["/zh/photo/34552339/", 0, 3, 40.3],
+       ["/zh/photo/38536476/", 0, 3, 42],
+       ["/zh/photo/38674517/", 0, 3, 16],
+       ["/zh/photo/38694055/", 0, 3, 43.7],
+       ["/en/photo/38562044/", 0, 2, 19],
+       ["/photo/12443176/", 0, 2, 12],
+       ["/photo/34762319/", 0, 2, 145],
+       ["/photo/38694050/", 0, 2, 37],
+       ["/photo/39167576/", 0, 2, 25],
+       ["/photo/39376206/", 0, 2, 23.5],
+       ["/zh/galleries/val-de-loire/", 0, 2, 7.5],
+       ["/zh/photo/10303311/", 0, 2, 75],
+       ["/zh/photo/19047671/", 0, 2, 45],
+       ["/zh/photo/27025912/", 0, 2, 39],
+       ["/zh/photo/27141523/", 0, 2, 27],
+       ["/zh/photo/33035639/", 0, 2, 33],
+       ["/zh/photo/35039650/", 0, 2, 16],
+       ["/zh/photo/35104307/", 0, 2, 53],
+       ["/zh/photo/35145727/", 0, 2, 41],
+       ["/zh/photo/39228269/", 0, 2, 81],
+       ["/en/galleries/", 0, 1, 92],
+       ["/en/galleries/asturies/", 0, 1, 73],
+       ["/en/galleries/galice/", 0, 1, 2],
+       ["/en/galleries/niort/", 0, 1, 43],
+       ["/en/galleries/poitiers/", 0, 1, 9]
+      ],
+      "position": 40.5,
+      "recherches": [
+       ["tour montparnasse", 0, 3, 42],
+       ["candid in spanish", 0, 2, 12],
+       ["irun espagne", 0, 2, 95],
+       ["toitures pictaves", 0, 2, 12],
+       ["candid spanish", 0, 1, 16],
+       ["irun basque", 0, 1, 87],
+       ["irun ville espagne", 0, 1, 79],
+       ["monument", 0, 1, 85],
+       ["ocean waves", 0, 1, 68],
+       ["plage des cathédrales", 0, 1, 69],
+       ["statue de la liberté poitiers", 0, 1, 48],
+       ["torre humana", 0, 1, 29],
+       ["valley garden", 0, 1, 61],
+       ["ньор франция", 0, 1, 43],
+       ["加利西亚", 0, 1, 78],
+       ["加利西亞", 0, 1, 110],
+       ["旋花", 0, 1, 5]
+      ]
      },
      "2026-11-02": {
       "clics": 1,
       "complete": true,
+      "hors_marque": [23, 24],
       "impressions": 170,
-      "position": 46.2
+      "pages": [
+       ["/en/galleries/bordeaux/", 0, 8, 42],
+       ["/zh/series/cote-des-cathedrales-ribadeo/", 0, 8, 38.6],
+       ["/en/series/jardins-villandry/", 0, 6, 70.7],
+       ["/zh/photo/34552338/", 0, 6, 32],
+       ["/en/photo/39517013/", 0, 5, 41.6],
+       ["/galeries/poitiers/", 0, 5, 75],
+       ["/zh/photo/11891040/", 0, 5, 65.8],
+       ["/zh/photo/32429188/", 0, 5, 33.6],
+       ["/en/galleries/charente/", 0, 4, 69.2],
+       ["/en/series/bordeaux-girondins/", 0, 4, 42.2],
+       ["/en/series/phares-et-marees/", 0, 4, 54.2],
+       ["/galeries/bordeaux/", 0, 4, 53.5],
+       ["/series/cote-des-cathedrales-ribadeo/", 0, 4, 46.8],
+       ["/zh/galleries/", 0, 4, 18],
+       ["/zh/photo/34342132/", 0, 4, 36.5],
+       ["/zh/photo/34500326/", 0, 4, 27.2],
+       ["/photo/39423921/", 1, 3, 83.7],
+       ["/zh/photo/12976396/", 0, 3, 49.7],
+       ["/en/photo/39376206/", 0, 2, 21.5],
+       ["/en/photo/39650070/", 0, 2, 103],
+       ["/en/series/cote-des-cathedrales-ribadeo/", 0, 2, 28.5],
+       ["/en/series/eclipse-galice-2026/", 0, 2, 59],
+       ["/photo/34552338/", 0, 2, 133.5],
+       ["/photo/38694050/", 0, 2, 49],
+       ["/photo/39564918/", 0, 2, 19.5],
+       ["/zh/colors/dark-tones/", 0, 2, 28],
+       ["/zh/galleries/galice/", 0, 2, 97],
+       ["/zh/photo/10292593/", 0, 2, 39.5],
+       ["/zh/photo/10504042/", 0, 2, 23],
+       ["/zh/photo/27141266/", 0, 2, 44],
+       ["/zh/photo/29170692/", 0, 2, 47],
+       ["/zh/photo/35039650/", 0, 2, 58],
+       ["/zh/photo/35119804/", 0, 2, 21.5],
+       ["/zh/photo/38694059/", 0, 2, 26],
+       ["/zh/photo/39423921/", 0, 2, 62],
+       ["/en/colors/dark-tones/", 0, 1, 90],
+       ["/en/galleries/jardins-chateaux-loire/", 0, 1, 81],
+       ["/en/photo/13034692/", 0, 1, 12],
+       ["/en/photo/34342141/", 0, 1, 40],
+       ["/en/series/universidad-laboral-gijon/", 0, 1, 59],
+       ["/galeries/pays-basque/", 0, 1, 32],
+       ["/photo/12443176/", 0, 1, 12],
+       ["/photo/12516756/", 0, 1, 22],
+       ["/photo/34762319/", 0, 1, 15],
+       ["/photo/35765783/", 0, 1, 19],
+       ["/photo/39386273/", 0, 1, 3],
+       ["/series/road-trip-aout-2026/", 0, 1, 3],
+       ["/zh/galleries/arbres-et-forets/", 0, 1, 21],
+       ["/zh/galleries/marais-poitevin/", 0, 1, 10],
+       ["/zh/photo/12112236/", 0, 1, 15]
+      ],
+      "position": 46.2,
+      "recherches": [
+       ["angouleme france", 0, 3, 87],
+       ["poitiers", 0, 2, 85.5],
+       ["ribadeo", 0, 2, 52.5],
+       ["architecture classique", 0, 1, 137],
+       ["arts school gijon", 0, 1, 59],
+       ["drapeau france", 0, 1, 15],
+       ["forterre", 0, 1, 90],
+       ["lampadaire orange", 0, 1, 257],
+       ["le loup granville", 0, 1, 77],
+       ["pictave", 0, 1, 71],
+       ["poitiers photos", 0, 1, 98],
+       ["ribadeo espagne", 0, 1, 50],
+       ["solar eclipse", 0, 1, 33],
+       ["spanish garden", 0, 1, 142],
+       ["toitures pictaves", 0, 1, 12],
+       ["villacoublay", 0, 1, 40],
+       ["加利西亚", 0, 1, 74],
+       ["加利西亞", 0, 1, 120],
+       ["懸崖教堂", 0, 1, 49],
+       ["金色晨光", 0, 1, 177]
+      ]
      },
      "2026-11-09": {
       "clics": 0,
@@ -672,44 +1062,255 @@
      "2026-09-28": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [0, 0],
       "impressions": 2,
-      "position": 7.0
+      "pages": [
+       ["/", 0, 2, 7]
+      ],
+      "position": 7.0,
+      "recherches": []
      },
      "2026-10-05": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [0, 0],
       "impressions": 1,
-      "position": 6.0
+      "pages": [
+       ["/", 0, 1, 6]
+      ],
+      "position": 6.0,
+      "recherches": []
      },
      "2026-10-12": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [0, 0],
       "impressions": 4,
-      "position": 5.2
+      "pages": [
+       ["/", 0, 4, 5.2]
+      ],
+      "position": 5.2,
+      "recherches": []
      },
      "2026-10-19": {
       "clics": 1,
       "complete": true,
+      "hors_marque": [31, 31],
       "impressions": 60,
-      "position": 18.2
+      "pages": [
+       ["/en/galleries/pays-basque/", 0, 24, 24.5],
+       ["/en/series/bordeaux-girondins/", 0, 4, 19.2],
+       ["/en/series/jardins-villandry/", 0, 3, 29.7],
+       ["/", 1, 2, 7],
+       ["/en/photo/34849705/", 0, 2, 11],
+       ["/photo/38688486/", 0, 2, 7],
+       ["/photo/38973354/", 0, 2, 10],
+       ["/series/cote-des-cathedrales-ribadeo/", 0, 2, 11.5],
+       ["/en/galleries/charente/", 0, 1, 73],
+       ["/en/galleries/vosges-lorraine-alsace/", 0, 1, 38],
+       ["/en/photo/32053231/", 0, 1, 2],
+       ["/en/photo/34500384/", 0, 1, 8],
+       ["/en/photo/38256668/", 0, 1, 1],
+       ["/en/photo/39670626/", 0, 1, 10],
+       ["/photo/20315376/", 0, 1, 11],
+       ["/photo/34894969/", 0, 1, 9],
+       ["/photo/34894970/", 0, 1, 11],
+       ["/photo/35070409/", 0, 1, 11],
+       ["/photo/35145727/", 0, 1, 10],
+       ["/photo/36946795/", 0, 1, 9],
+       ["/photo/38694059/", 0, 1, 9],
+       ["/photo/39212504/", 0, 1, 10],
+       ["/photo/39228270/", 0, 1, 10],
+       ["/zh/galleries/animaux/", 0, 1, 8],
+       ["/zh/galleries/poitiers/", 0, 1, 7],
+       ["/zh/photo/34876053/", 0, 1, 2],
+       ["/zh/photo/38561993/", 0, 1, 6]
+      ],
+      "position": 18.2,
+      "recherches": [
+       ["basque country photos", 0, 8, 28.6],
+       ["basque country images", 0, 7, 17.9],
+       ["basque country pictures", 0, 7, 19.7],
+       ["ann coleman villandry", 0, 1, 36],
+       ["basque country art", 0, 1, 52],
+       ["find this image", 0, 1, 23],
+       ["heure d'hier", 0, 1, 11],
+       ["hol van", 0, 1, 30],
+       ["phare de granville photos", 0, 1, 11],
+       ["piémont vosgien", 0, 1, 38],
+       ["place des quinconces", 0, 1, 39],
+       ["towering columns", 0, 1, 10]
+      ]
      },
      "2026-10-26": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [56, 56],
       "impressions": 183,
-      "position": 15.7
+      "pages": [
+       ["/en/galleries/pays-basque/", 0, 36, 32.4],
+       ["/zh/photo/27141260/", 0, 8, 6.9],
+       ["/en/photo/34342145/", 0, 6, 1],
+       ["/", 0, 5, 7.2],
+       ["/en/photo/39595391/", 0, 4, 9.2],
+       ["/en/series/bordeaux-girondins/", 0, 4, 10.2],
+       ["/photo/35145727/", 0, 4, 6.2],
+       ["/photo/38694050/", 0, 4, 22.2],
+       ["/galeries/poitiers/", 0, 3, 21.7],
+       ["/photo/34894953/", 0, 3, 3.7],
+       ["/series/cote-des-cathedrales-ribadeo/", 0, 3, 2.7],
+       ["/a-propos/", 0, 2, 6],
+       ["/en/photo/34500326/", 0, 2, 12],
+       ["/en/photo/39423921/", 0, 2, 10],
+       ["/en/photo/39455694/", 0, 2, 4],
+       ["/en/series/jardins-villandry/", 0, 2, 24],
+       ["/en/series/universidad-laboral-gijon/", 0, 2, 18.5],
+       ["/photo/10368253/", 0, 2, 8.5],
+       ["/photo/10652195/", 0, 2, 14.5],
+       ["/photo/10767076/", 0, 2, 8.5],
+       ["/photo/11897639/", 0, 2, 56.5],
+       ["/photo/34894965/", 0, 2, 8.5],
+       ["/photo/34894970/", 0, 2, 23],
+       ["/photo/38694060/", 0, 2, 4],
+       ["/photo/39167576/", 0, 2, 9.5],
+       ["/series/road-trip-aout-2026/", 0, 2, 10.5],
+       ["/zh/galleries/cafes-et-terrasses/", 0, 2, 5.5],
+       ["/zh/photo/39296055/", 0, 2, 5],
+       ["/en/about/", 0, 1, 10],
+       ["/en/galleries/charente/", 0, 1, 7],
+       ["/en/galleries/marais-poitevin/", 0, 1, 25],
+       ["/en/galleries/niort/", 0, 1, 6],
+       ["/en/galleries/noir-et-blanc/", 0, 1, 10],
+       ["/en/galleries/ponts/", 0, 1, 5],
+       ["/en/photo/10187408/", 0, 1, 6],
+       ["/en/photo/10431296/", 0, 1, 9],
+       ["/en/photo/10524139/", 0, 1, 84],
+       ["/en/photo/11039264/", 0, 1, 11],
+       ["/en/photo/13078020/", 0, 1, 9],
+       ["/en/photo/13204344/", 0, 1, 3],
+       ["/en/photo/19059636/", 0, 1, 9],
+       ["/en/photo/29170691/", 0, 1, 21],
+       ["/en/photo/31514837/", 0, 1, 39],
+       ["/en/photo/32429265/", 0, 1, 9],
+       ["/en/photo/32429294/", 0, 1, 51],
+       ["/en/photo/33035632/", 0, 1, 7],
+       ["/en/photo/34500354/", 0, 1, 3],
+       ["/en/photo/34876055/", 0, 1, 13],
+       ["/en/photo/38188748/", 0, 1, 8],
+       ["/en/photo/38279503/", 0, 1, 8]
+      ],
+      "position": 15.7,
+      "recherches": [
+       ["basque country images", 0, 12, 21.8],
+       ["basque country photos", 0, 12, 40.8],
+       ["basque country pictures", 0, 12, 34.7],
+       ["夏日 紫色 花", 0, 8, 6.9],
+       ["alysse blanche", 0, 1, 18],
+       ["bordeaux fountain", 0, 1, 12],
+       ["candid photo in spanish", 0, 1, 11],
+       ["colvert eu", 0, 1, 57],
+       ["colvert.eu", 0, 1, 56],
+       ["granville phare", 0, 1, 35],
+       ["karl rocher", 0, 1, 21],
+       ["niort marche", 0, 1, 39],
+       ["phare de granville photos", 0, 1, 11],
+       ["pictaves", 0, 1, 24],
+       ["pictavien ou poitevin", 0, 1, 30],
+       ["pneumatophores", 0, 1, 21]
+      ]
      },
      "2026-11-02": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [60, 60],
       "impressions": 174,
-      "position": 17.2
+      "pages": [
+       ["/en/galleries/pays-basque/", 0, 42, 33.9],
+       ["/photo/38694050/", 0, 10, 21.1],
+       ["/en/series/bordeaux-girondins/", 0, 7, 18.3],
+       ["/en/galleries/bordeaux/", 0, 5, 20.4],
+       ["/en/series/universidad-laboral-gijon/", 0, 5, 7.4],
+       ["/en/photo/39595392/", 0, 4, 9.8],
+       ["/en/galleries/charente/", 0, 3, 13.3],
+       ["/en/series/jardins-villandry/", 0, 3, 33.7],
+       ["/photo/35070409/", 0, 3, 28],
+       ["/en/photo/13263155/", 0, 2, 7],
+       ["/en/photo/23414381/", 0, 2, 4],
+       ["/en/photo/34849705/", 0, 2, 7],
+       ["/en/photo/34894970/", 0, 2, 10],
+       ["/en/photo/38688488/", 0, 2, 10],
+       ["/photo/34894953/", 0, 2, 10.5],
+       ["/photo/38561995/", 0, 2, 7.5],
+       ["/photo/39208897/", 0, 2, 26],
+       ["/photo/39386273/", 0, 2, 5],
+       ["/series/cote-des-cathedrales-ribadeo/", 0, 2, 8.5],
+       ["/zh/galleries/bordeaux/", 0, 2, 4.5],
+       ["/zh/galleries/poitiers/", 0, 2, 30],
+       ["/zh/photo/10220497/", 0, 2, 4.5],
+       ["/zh/photo/35070408/", 0, 2, 4.5],
+       ["/zh/photo/35070415/", 0, 2, 7.5],
+       ["/zh/photo/38279512/", 0, 2, 4.5],
+       ["/zh/photo/38536694/", 0, 2, 3],
+       ["/en/galleries/marais-poitevin/", 0, 1, 4],
+       ["/en/photo/18332906/", 0, 1, 2],
+       ["/en/photo/18780101/", 0, 1, 4],
+       ["/en/photo/33035632/", 0, 1, 15],
+       ["/en/photo/34342140/", 0, 1, 8],
+       ["/en/photo/34342141/", 0, 1, 3],
+       ["/en/photo/34354427/", 0, 1, 4],
+       ["/en/photo/34500384/", 0, 1, 9],
+       ["/en/photo/38694042/", 0, 1, 6],
+       ["/en/photo/38993391/", 0, 1, 15],
+       ["/en/photo/39167576/", 0, 1, 8],
+       ["/en/photo/39238259/", 0, 1, 10],
+       ["/en/photo/39386273/", 0, 1, 7],
+       ["/en/photo/39550973/", 0, 1, 9],
+       ["/en/photo/39564913/", 0, 1, 10],
+       ["/en/photo/39670620/", 0, 1, 2],
+       ["/en/photo/39670622/", 0, 1, 7],
+       ["/en/photo/39670625/", 0, 1, 14],
+       ["/en/photo/39670628/", 0, 1, 4],
+       ["/en/series/phares-et-marees/", 0, 1, 80],
+       ["/galeries/poitiers/", 0, 1, 9],
+       ["/photo/10652212/", 0, 1, 11],
+       ["/photo/16101468/", 0, 1, 5],
+       ["/photo/27025911/", 0, 1, 43]
+      ],
+      "position": 17.2,
+      "recherches": [
+       ["basque country images", 0, 19, 25.6],
+       ["basque country photos", 0, 12, 38.2],
+       ["basque country pictures", 0, 10, 40.8],
+       ["alysse blanche", 0, 2, 31],
+       ["bordeaux statues", 0, 2, 24.5],
+       ["普瓦捷", 0, 2, 30],
+       ["粉色木槿花", 0, 2, 5],
+       ["alysse blanc", 0, 1, 22],
+       ["aqueduc laval", 0, 1, 7],
+       ["basque art", 0, 1, 69],
+       ["bois piquant", 0, 1, 44],
+       ["charente photos", 0, 1, 20],
+       ["girondins monument", 0, 1, 30],
+       ["pictaves", 0, 1, 9],
+       ["place des quinconces", 0, 1, 28],
+       ["que se ve", 0, 1, 2],
+       ["villandry garten", 0, 1, 49],
+       ["villandry gärten", 0, 1, 44]
+      ]
      },
      "2026-11-09": {
       "clics": 0,
       "complete": true,
+      "hors_marque": [0, 0],
       "impressions": 9,
-      "position": 7.1
+      "pages": [
+       ["/galeries/", 0, 3, 7.7],
+       ["/", 0, 2, 2],
+       ["/galeries/pyrenees/", 0, 2, 10],
+       ["/series/", 0, 2, 8.5]
+      ],
+      "position": 7.1,
+      "recherches": []
      },
      "2026-11-16": {
       "clics": 0,
@@ -730,6 +1331,88 @@
       "position": null
      }
     }
+   }
+  },
+  "inspection": {
+   "https://karlforterre.fr/": {
+    "canonique": "https://karlforterre.fr/",
+    "couverture": "Envoyée et indexée",
+    "date": "2026-12-05",
+    "depuis": "2026-12-05",
+    "exploration": "2026-12-05T21:47:17Z",
+    "indexee": true,
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=PfNuJXMhueUZMMDYlyn-3A&utm_medium=link&utm_source=api",
+    "verdict": "PASS"
+   },
+   "https://karlforterre.fr/en/memoire/": {
+    "canonique": "https://karlforterre.fr/en/memoire/",
+    "couverture": "Envoyée et indexée",
+    "date": "2026-12-05",
+    "depuis": "2026-12-05",
+    "exploration": "2026-11-29T22:23:46Z",
+    "indexee": true,
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=BjonJfQ7qmtk2ELP3gJBHQ&utm_medium=link&utm_source=api",
+    "verdict": "PASS"
+   },
+   "https://karlforterre.fr/memoire/": {
+    "canonique": "https://karlforterre.fr/memoire/",
+    "couverture": "Envoyée et indexée",
+    "date": "2026-12-05",
+    "depuis": "2026-12-05",
+    "exploration": "2026-11-18T22:37:06Z",
+    "indexee": true,
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=bQg_Twpt91rhijQQrlP6YQ&utm_medium=link&utm_source=api",
+    "verdict": "PASS"
+   },
+   "https://photos.karlforterre.fr/": {
+    "canonique": "https://photos.karlforterre.fr/",
+    "couverture": "Explorée, actuellement non indexée",
+    "date": "2026-12-05",
+    "depuis": "2026-12-05",
+    "exploration": "2026-11-15T13:18:39Z",
+    "indexee": false,
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=o92iM9J9ar3z5sN_COzNMQ&utm_medium=link&utm_source=api",
+    "verdict": "NEUTRAL"
+   },
+   "https://photos.karlforterre.fr/galeries/": {
+    "canonique": "https://photos.karlforterre.fr/galeries/",
+    "couverture": "Explorée, actuellement non indexée",
+    "date": "2026-12-05",
+    "depuis": "2026-12-05",
+    "exploration": "2026-11-10T03:56:43Z",
+    "indexee": false,
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=UThbbVPOvAQ4GQg7se-nBA&utm_medium=link&utm_source=api",
+    "verdict": "NEUTRAL"
+   },
+   "https://photos.karlforterre.fr/galeries/niort/": {
+    "canonique": "https://photos.karlforterre.fr/galeries/niort/",
+    "couverture": "Explorée, actuellement non indexée",
+    "date": "2026-12-05",
+    "depuis": "2026-12-05",
+    "exploration": "2026-11-10T21:22:31Z",
+    "indexee": false,
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=sQYLW2KJVbuMF649Wl7pwg&utm_medium=link&utm_source=api",
+    "verdict": "NEUTRAL"
+   },
+   "https://photos.karlforterre.fr/photo/39423921/": {
+    "canonique": "https://photos.karlforterre.fr/photo/39423921/",
+    "couverture": "Explorée, actuellement non indexée",
+    "date": "2026-12-05",
+    "depuis": "2026-12-05",
+    "exploration": "2026-10-25T20:55:14Z",
+    "indexee": false,
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=AsX7b-HEvnnhIt889BzY6Q&utm_medium=link&utm_source=api",
+    "verdict": "NEUTRAL"
+   },
+   "https://photos.karlforterre.fr/series/jardins-villandry/": {
+    "canonique": "https://photos.karlforterre.fr/series/jardins-villandry/",
+    "couverture": "Explorée, actuellement non indexée",
+    "date": "2026-12-05",
+    "depuis": "2026-12-05",
+    "exploration": "2026-11-11T20:59:43Z",
+    "indexee": false,
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=Ck3Ofyg3FDJXXmlcN63OWw&utm_medium=link&utm_source=api",
+    "verdict": "NEUTRAL"
    }
   }
  },
