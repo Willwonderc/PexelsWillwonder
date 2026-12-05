@@ -293,17 +293,27 @@ leviers pour les assistants IA : [referencement/README.md](../referencement/READ
 
 ### Pages de photo proposées aux moteurs
 
-Depuis le 29 novembre 2026 (décision de Karl), seules les photos qui ont quelque chose en
-propre sont proposées aux moteurs de recherche : celles qui sont dans Wikipédia
-(`wikipedia.csv`), reprises par des tiers (`usages.csv`), de la sélection (`selection.txt`)
-ou d'une série (`series.ini`). Les autres pages de photo restent en ligne pour les
-visiteurs, mais portent `noindex, follow` et sortent de `sitemap.xml`. Raison : près de
-3 000 pages d'une soixantaine de mots, toutes sur le même modèle, ont fait disparaître le
-site de Google à la mise à jour de novembre 2026.
+Depuis le 5 décembre 2026 (décision de Karl, après le diagnostic de Search Console), seules les
+photos qui ont quelque chose en propre sont proposées aux moteurs de recherche : celles qui sont
+dans Wikipédia (`wikipedia.csv`), reprises par des tiers d'après Pexels (`usages.csv`) ou d'après le
+registre de Karl (rubrique « Mes photos utilisées dans le monde »,
+`rubrique-monde/donnees/rubrique-monde.json`), de la sélection (`selection.txt`) ou d'une série
+(`series.ini`) : 149 photos, soit 447 pages de photo sur 3 138. Les autres pages de photo restent en
+ligne pour les visiteurs, avec leur texte, mais portent `noindex, follow` et sortent de
+`sitemap.xml`.
 
-Faire entrer une photo dans les moteurs : lui donner une histoire (une série, la sélection,
-un article de Wikipédia). Revenir en arrière : `photos_indexees = toutes` dans la rubrique
-`[moteurs]` de `site.ini`.
+Raison : Search Console (relevé du 5 décembre) montre que Google a cessé d'indexer le site le
+7 novembre 2026, accueil compris (« Explorée, actuellement non indexée », 674 pages), sans sanction
+ni problème technique : il juge les pages trop nombreuses et semblables. Du 29 novembre au
+1er décembre, 135 photos étaient proposées ; du 1er au 5 décembre, aussi toutes celles qui avaient
+un texte (412).
+
+Faire entrer une photo dans les moteurs : lui donner une histoire (une série, la sélection, un
+article de Wikipédia, une parution vérifiée). Revenir en arrière : `photos_indexees = textes` (photos
+avec texte) ou `photos_indexees = toutes` dans la rubrique `[moteurs]` de `site.ini`.
+
+La page de chaque photo du registre porte une ligne « Reprise par… » (noms des médias en texte, nombre
+de parutions) et un lien vers sa fiche dans la rubrique « monde » de la page française des galeries.
 
 ## Usages par des tiers
 
