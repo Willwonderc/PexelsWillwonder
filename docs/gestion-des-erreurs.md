@@ -44,6 +44,38 @@ qu'elle veut dire et ce qu'il faut faire. Les sessions Claude le tiennent à jou
 | Courriel « Échec de certaines corrections pour Indexation des pages » | Une validation lancée sur « Explorée, actuellement non indexée » ne peut pas réussir tant que Google choisit de ne pas indexer ces pages. Rien n'est cassé. | Rien. Ne pas relancer la validation. |
 | Courriel « Données structurées … problèmes non critiques » (par exemple « Champ "copyrightNotice" manquant ») | C'est une suggestion, pas une erreur : la page s'affiche quand même dans Google. | Une capture à une session, qui ajoute le champ. Une fois la correction en ligne : **Améliorations** → le rapport concerné → **Valider la correction**. |
 | « Problèmes critiques » dans les données structurées | Plus rare : une information obligatoire manque. | Une capture à une session. |
+| Bing : « Your site does not have a sitemap or we are not aware of it » | Bing n'a pas encore pris en compte le plan du site, même si le fichier `robots.txt` le déclare. | Une fois, à la main : dans Bing Webmaster Tools, choisir le site → **Sitemaps** → **Submit sitemap** → `https://photos.karlforterre.fr/sitemap.xml` (pour le site d'auteur : `https://karlforterre.fr/sitemap.xml`). Aucune tâche ne le fait à votre place. |
+
+## Alerte de référencement
+
+Depuis décembre 2026, la tâche Site vérifie chaque nuit que Google garde les deux sites. Quand
+quelque chose change, elle ouvre un **ticket** (une *issue*) dans le dépôt PexelsWillwonder,
+avec l'étiquette `alerte-referencement`, et GitHub vous l'envoie par courriel. Le ticket dit ce
+qui se passe et quoi faire. Une alerte ne part qu'une fois, la nuit du changement : rien ne se
+répète chaque nuit. Le 7 novembre 2026, Google avait cessé d'indexer le site photo, et on ne
+l'avait vu que trois semaines plus tard : ces tickets sont là pour le voir en un ou deux jours.
+
+| Ticket | Ce que cela veut dire | Que faire |
+|---|---|---|
+| « Alerte référencement : Google n'indexe plus https://… » | Une des huit pages surveillées (accueils, galeries, mémoire…) n'est plus dans l'index de Google : elle ne peut plus apparaître dans ses résultats. Souvent passager. | Cliquer, dans le ticket, sur « Ouvrir l'inspection de cette page dans Search Console ». Pour l'accueil, les galeries ou le mémoire : **Demander une indexation** (Google en accepte quelques-unes par jour). Si plusieurs pages tombent la même nuit, ou si le ticket est encore ouvert une semaine plus tard : le confier à une session Claude, avec une capture d'écran de l'inspection. |
+| « Alerte référencement : photos.karlforterre.fr a disparu de Google » (ou karlforterre.fr) | De toute une semaine, aucune page du site n'est apparue dans la recherche web de Google, alors qu'elles y apparaissaient chaque semaine. | Ne rien changer au site. Dans Search Console : **Indexation** → **Pages**, et une capture d'écran. Puis le ticket et la capture à une session Claude. Ne pas lancer de validation. |
+| « Bonne nouvelle : … » | La page, ou le site, est revenu dans Google. Le ticket d'alerte se ferme tout seul, avec ce message. | Rien. |
+
+Bon à savoir :
+
+- **Pour recevoir les courriels**, une fois : sur la page du dépôt PexelsWillwonder, bouton
+  **Watch** en haut → **All Activity** (ou **Custom** → **Issues**) ; et dans GitHub → photo de
+  profil → **Settings** → **Notifications**, rubrique « Watching » : case **Email** cochée.
+- Les pages surveillées se voient chaque nuit dans le tableau de bord, rubrique « Moteurs de
+  recherche » : https://photos.karlforterre.fr/tableau-de-bord/#moteurs. La liste se change à la
+  ligne `inspecter` de `vitrine/site.ini` (une session Claude peut le faire).
+- Un site disparu ne se voit qu'une fois sa semaine finie et comptée par Google, soit une
+  dizaine de jours au plus ; une page surveillée, dès la nuit suivante : c'est la première
+  alerte à prendre au sérieux.
+- Fermer soi-même un ticket (**Close issue**) ne change rien à la surveillance : si le même
+  problème revient plus tard, un nouveau ticket s'ouvre.
+- Tous les tickets : dépôt → **Issues** → étiquette `alerte-referencement`.
+- Si la tâche n'a pas pu ouvrir le ticket (panne de GitHub), elle réessaie la nuit suivante.
 
 ## GitHub
 
