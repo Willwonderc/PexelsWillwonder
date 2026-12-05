@@ -156,6 +156,11 @@ TEXTES = {
         "usage_par": "Utilisée par {qui}{date}.",
         "campagne": "la campagne « {nom} »",
         "usage_photo": "Utilisée sur {sites}, d'après Pexels{date}.",
+        "reprises_peu": "Reprise par {qui}.",
+        "reprises_fois": "Reprise {p}\u00a0fois, par {qui}.",
+        "reprises_beaucoup": "Reprise {p}\u00a0fois par {n}\u00a0médias, dont {qui}.",
+        "reprises_medias": "Reprise par {n}\u00a0médias, dont {qui}.",
+        "reprises_voir": "Voir où elle a paru",
         "usages_source": "D'après Pexels",
         "campagne_court": "Campagne",
         "guillemets": "« {nom} »",
@@ -269,6 +274,11 @@ TEXTES = {
         "usage_par": "Used by {qui}{date}.",
         "campagne": "the “{nom}” campaign",
         "usage_photo": "Used on {sites}, according to Pexels{date}.",
+        "reprises_peu": "Republished by {qui}.",
+        "reprises_fois": "Republished {p}\u00a0times, by {qui}.",
+        "reprises_beaucoup": "Republished {p}\u00a0times by {n}\u00a0media outlets, including {qui}.",
+        "reprises_medias": "Republished by {n}\u00a0media outlets, including {qui}.",
+        "reprises_voir": "See where it appeared",
         "usages_source": "According to Pexels",
         "campagne_court": "Campaign",
         "guillemets": "“{nom}”",
@@ -377,6 +387,11 @@ TEXTES = {
         "usage_par": "这张照片曾被{qui}使用{date}。",
         "campagne": "“{nom}”竞选活动",
         "usage_photo": "据 Pexels 通知，这张照片曾被 {sites} 使用{date}。",
+        "reprises_peu": "这张照片曾被 {qui} 转载。",
+        "reprises_fois": "这张照片曾被 {qui} 转载 {p} 次。",
+        "reprises_beaucoup": "这张照片曾被 {n} 家媒体转载 {p} 次，包括 {qui}。",
+        "reprises_medias": "这张照片曾被 {n} 家媒体转载，包括 {qui}。",
+        "reprises_voir": "查看刊登情况",
         "usages_source": "据 Pexels 通知",
         "campagne_court": "竞选活动",
         "guillemets": "“{nom}”",
@@ -552,6 +567,21 @@ def lire_usages():
                 "page": (ligne.get("page") or "").strip(),
                 "date": (ligne.get("signale_le") or "").strip()})
     return usages
+
+
+def lire_reprises():
+    """Parutions confirmées du registre de Karl (rubrique « Mes photos utilisées dans le monde »,
+    rubrique-monde/donnees/rubrique-monde.json) : {numéro: [noms des médias, sans doublon, dans
+    l'ordre du registre], "n": nombre de parutions}. Elles donnent une ligne à la page de la photo et la proposent aux moteurs."""
+    chemin = ICI / "rubrique-monde" / "donnees" / "rubrique-monde.json"
+    if not chemin.exists():
+        return {}
+    reprises = {}
+    for photo in json.loads(chemin.read_text(encoding="utf-8")).get("photos", []):
+        noms = list(dict.fromkeys(u["nom"] for u in photo.get("usages", []) if u.get("nom")))
+        if str(photo.get("id", "")).isdigit() and noms:
+            reprises[int(photo["id"])] = {"noms": noms, "n": len(photo["usages"])}
+    return reprises
 
 
 # Wikipédias où Karl verse ses photos : code de langue (celui de l'adresse,
@@ -1624,6 +1654,7 @@ class Gabarit:
         self.preuve = preuve
         self.reseaux = lire_reseaux()
         self.usages = {}
+        self.reprises = {}
         self.wikipedia = []
         self.photos_indexees = set()
         self.textes_photos = {}
@@ -2128,6 +2159,25 @@ def panneau_wikipedia(g, langue):
     )
 
 
+def ligne_reprises(g, photo, langue):
+    """« Reprise par 9 médias, dont TBM06, El Diario de Málaga et Loire Valley Guide. Voir où elle
+    a paru » : les parutions du registre de Karl, avec un lien vers la fiche de la photo dans la
+    rubrique « Mes photos utilisées dans le monde » (page française des galeries). Noms en texte."""
+    reprise = g.reprises.get(photo["id"])
+    if not reprise:
+        return ""
+    t, noms, p = TEXTES[langue], reprise["noms"], reprise["n"]
+    if len(noms) > 3:
+        cle = "reprises_beaucoup" if p > len(noms) else "reprises_medias"
+        phrase = t[cle].format(p=p, n=len(noms), qui=enumeration([e(n) for n in noms[:3]], langue))
+    else:
+        qui = enumeration([e(n) for n in noms], langue)
+        phrase = (t["reprises_fois"] if p > len(noms) else t["reprises_peu"]).format(p=p, qui=qui)
+    lien = g.adr.chemin("fr", "galeries") + f"#monde/photo-{photo['id']}"
+    attribut = "" if langue == "fr" else ' hreflang="fr"'
+    return f'<p class="usage">{phrase} <a href="{lien}"{attribut}>{t["reprises_voir"]}</a></p>'
+
+
 def ligne_wikipedia(g, photo, langue):
     """Sur la page d'une photo versée dans Wikipédia : l'article qu'elle illustre, dans
     quelle Wikipédia et quelle partie, le fichier sur Wikimedia Commons, puis le lien vers
@@ -2583,6 +2633,7 @@ def page_photo(g, photo, langue, precedente, suivante, galeries_photo, series_ph
     licence = f'<a href="{adr.chemin(langue, "utiliser")}">{t["licence"]}</a>'
     usages = g.usages.get(photo["id"], [])
     usage = f'<p class="usage">{phrases_usages(usages, langue)}</p>' if usages else ""
+    usage += ligne_reprises(g, photo, langue)
     usage += ligne_wikipedia(g, photo, langue)
     recit = g.textes_photos.get(photo["id"], {}).get(langue, "")
     if recit:
@@ -3286,16 +3337,21 @@ def ecrire_apercu(g, photos, galeries, series, selection, libelles, par_photo, p
 def photos_a_indexer(reglages, photos, g, selection, par_serie):
     """Photos dont la page est proposée aux moteurs de recherche (réglage photos_indexees de la
     rubrique [moteurs] de site.ini). « histoire », par défaut : celles qui ont quelque chose en
-    propre, que Pexels n'a pas (dans Wikipédia, reprises par des tiers, de la sélection, d'une
-    série, ou qui ont leur texte dans donnees/textes-photos.csv). Les autres pages restent en ligne pour les visiteurs, avec « noindex », et sortent du
-    plan du site : près de 3 000 pages d'une soixantaine de mots, sur le même modèle, ont fait
-    disparaître le site de Google en novembre 2026. « toutes » : comme avant."""
+    propre, que Pexels n'a pas (dans Wikipédia, reprises par des tiers d'après Pexels ou d'après le
+    registre de Karl, de la sélection, d'une série). Les autres pages restent en ligne pour les
+    visiteurs, avec leur texte, mais portent « noindex » et sortent du plan du site : Google a cessé
+    d'indexer le site le 7 novembre 2026, jugeant ses pages trop nombreuses et semblables (Search
+    Console, relevé du 5 décembre). « textes » : aussi les photos qui ont leur texte
+    (donnees/textes-photos.csv), comme du 1er au 5 décembre 2026. « toutes » : chaque photo."""
     moteurs = reglages["moteurs"] if "moteurs" in reglages else {}
-    if (moteurs.get("photos_indexees") or "histoire").strip() == "toutes":
+    choix = (moteurs.get("photos_indexees") or "histoire").strip()
+    if choix == "toutes":
         return {p["id"] for p in photos}
-    return ({p["id"] for p in selection} | set(g.usages)
-            | {w["photo"] for w in g.wikipedia if w.get("photo") is not None}
-            | {i for i, liste in par_serie.items() if liste} | set(g.textes_photos))
+    histoire = ({p["id"] for p in selection} | set(g.usages) | set(g.reprises)
+                | {w["photo"] for w in g.wikipedia if w.get("photo") is not None}
+                | {i for i, liste in par_serie.items() if liste})
+    # « textes » : aussi chaque photo qui a son texte (règle du 1er au 5 décembre 2026).
+    return histoire | set(g.textes_photos) if choix == "textes" else histoire
 
 
 def pages_du_plan(adr, photos, galeries, series, couleurs, avec_faq, usages=False):
@@ -5136,6 +5192,7 @@ def main():
     g.image_partage = (selection or photos or [None])[0]
     publiees = {p["id"] for p in photos}
     g.usages = {i: u for i, u in lire_usages().items() if i in publiees}
+    g.reprises = {i: r for i, r in lire_reprises().items() if i in publiees}
     wikipedia = lire_wikipedia()
     for w in wikipedia:
         if w["photo"] is not None and w["photo"] not in publiees:
