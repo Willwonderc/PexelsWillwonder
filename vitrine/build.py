@@ -2462,7 +2462,10 @@ def page_galerie(g, galerie, series, langue):
         "inLanguage": HREFLANG[langue],
         "author": personne(g, langue),
     }, donnees_ariane]
-    texte = g.page(langue, titre=galerie["titre"][langue], description=description, chemins=chemins,
+    # Galeries de lieu : « Niort : photos libres de droits », comme les séries (titre de la page seulement).
+    titre_page = (t["titre_serie"].format(titre=galerie["titre"][langue]) if galerie.get("type") == "lieu"
+                  else galerie["titre"][langue])
+    texte = g.page(langue, titre=titre_page, description=description, chemins=chemins,
                    contenu=contenu, image=galerie["couverture"], donnees=donnees, flux=flux, series=bool(series),
                    classe="sur-photo")
     ecrire(adr.fichier(chemins[langue]), texte)
