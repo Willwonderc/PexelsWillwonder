@@ -1,0 +1,8 @@
+date,mission,role,modele,volume_jetons,duree,resultat,remarque
+2026-12-05,SEO-A01,technique,Claude Sonnet,219000,11 min,50 constats avec preuve ; 3 repris et confirmés par la direction,Lighthouse et curl sur les sites en ligne
+2026-12-05,SEO-A02,analytique,Claude Opus,201000,9 min,état de référence ; deux anomalies classées (Bing établie ; chute probable),la conclusion sur la chute a été confirmée par Search Console le jour même
+2026-12-05,SEO-B01,analytique,Claude Opus,254000,9 min,48 recherches observées ; carte de 50 lignes ; pistes d'autorité,aucun outil de volumes : intérêt des requêtes noté en hypothèse
+2026-12-05,SEO-C01,éditorial,Claude Opus,262000,10 min,10 manques avec preuve ; 46 titres et descriptions proposés,citation de l'accueil introuvable dans les livres : confirmé par la direction
+2026-12-05,SEO-W01,lecture web,agent de lecture web,17000,10 s,dates des mises à jour de Google (tableau officiel),
+2026-12-05,SEO-K01,relevé Search Console,ChatGPT (ordinateur de Karl),,,"PDF de 42 pages, tableaux en texte ; a créé par erreur une feuille Google Sheets privée, signalée",hors des sessions Claude
+2026-12-05,SEO-K02,action Search Console,Codex (ordinateur de Karl),,,"plans du site envoyés, relevé en PDF de 4 pages ; consignes respectées",hors des sessions Claude

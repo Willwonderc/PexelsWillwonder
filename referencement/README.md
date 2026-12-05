@@ -3,6 +3,11 @@
 Rédigé le 27 septembre 2026 (session « Référencement IA »), pour
 https://photos.karlforterre.fr et https://karlforterre.fr.
 
+Depuis le 5 décembre 2026, une campagne de référencement suivie est tenue dans
+[`campagne/`](campagne/PASSATION.md) : passation, registre des missions, état de référence,
+journal des décisions. Commencer par `campagne/PASSATION.md` ; les compléments apportés ce
+jour-là à ce guide sont en fin de document.
+
 ChatGPT, Copilot, Perplexity, Gemini et Claude répondent de plus en plus souvent en
 citant leurs sources. Pour cela, ils s'appuient sur trois choses :
 
@@ -67,9 +72,9 @@ suffit de le lui demander, sans jamais lui confier de mot de passe ni de code re
 - [x] **HTTPS du site photo** : dépôt PexelsWillwonder, Settings → Pages → Enforce HTTPS.
   Fait le 27 septembre : http://photos.karlforterre.fr mène désormais à https.
 - [x] **Google Search Console** : la propriété de domaine `karlforterre.fr`, validée chez
-  OVH, couvre les deux sites (fait en septembre 2026). Vérifier que les deux `sitemap.xml`
-  y sont envoyés et que l'indexation de l'accueil du site photo, de
-  https://karlforterre.fr/en/ et de https://karlforterre.fr/zh/ a été demandée
+  OVH, couvre les deux sites (fait en septembre 2026). Constat du 5 décembre 2026 : aucun
+  des deux `sitemap.xml` n'y était envoyé ; envoyés ce jour-là (« Opération effectuée »).
+  Demander l'indexation de l'accueil du site photo une fois ses galeries enrichies
   ([pas à pas](#google-search-console-pas-à-pas), étapes 5 et 6).
 - [x] **Bing Webmaster Tools** : les deux sites y sont depuis le 30 septembre 2026
   ([partie 1](#1-bing-webmaster-tools)). photos.karlforterre.fr est vérifié par la balise
@@ -896,6 +901,40 @@ karlforterre.fr apparaît-il dans la réponse ou ses sources ?), `source` (l'adr
 citée) et `remarque`. Si une réponse contient une erreur, la corriger à la source : sur
 le site, sur Wikidata ou sur le profil concerné ; les boutons « mauvaise réponse » des
 assistants ne font que signaler l'erreur à leur éditeur.
+
+## Compléments du 5 décembre 2026
+
+Apportés à l'ouverture de la campagne (`campagne/`), d'après les audits de ce jour-là.
+
+- **La chute du site photo.** Google a cessé d'indexer le site photo le 7 novembre 2026 (674 pages
+  « Explorée, actuellement non indexée », accueil compris), sans sanction ni problème technique.
+  Réponse : seules les photos qui ont une histoire sont proposées aux moteurs ; galeries et séries
+  enrichies ; détail et suivi dans `campagne/`. Pour diagnostiquer une chute à l'avenir : Search
+  Console, Indexation → Pages (motifs), Actions manuelles, Suppressions, inspection de quelques
+  adresses, Statistiques sur l'exploration.
+- **L'ancien site Adobe Portfolio** (`karlforterre.myportfolio.com`) reste listé par les moteurs
+  alors qu'il n'existe plus : demander son retrait avec l'outil « Supprimer du contenu obsolète »
+  de Google (https://search.google.com/search-console/remove-outdated-content) et l'outil de
+  suppression de contenu de Bing Webmaster Tools.
+- **Les pages tierces qui portent le nom** : les livres sont présentés par Lire en ligne et Plume
+  d'Argent (éditions de 2021), sans lien vers karlforterre.fr ; y ajouter ce lien quand c'est
+  possible.
+- **Les homonymes** : « Karl Forterre » seul renvoie d'abord des noms voisins ; la fiche Wikidata,
+  le dépôt du mémoire (DUMAS, ORCID) et la notice BnF lèveront l'ambiguïté. Le nom de l'éditeur
+  est aussi porté par une société de presse sans rapport : le préciser quand on cite les livres.
+- **Le dépôt GitHub public** apparaît dans les résultats sur le nom : sa présentation (« About »)
+  doit dire ce qu'il est, et rien de personnel ne doit y entrer.
+- **`llms.txt`** : Google écrit qu'il n'en a pas besoin pour ses fonctions d'IA
+  (https://developers.google.com/search/docs/appearance/ai-features) ; on le garde sans en attendre
+  d'effet.
+- **Les relais locaux** : Ville de Niort, office de tourisme Niort Marais poitevin, parc naturel du
+  Marais poitevin, ALCA Nouvelle-Aquitaine, médiathèque départementale des Deux-Sèvres : leur
+  proposer des photos gratuites, avec crédit. Pas de fiche d'établissement Google ni Bing Places :
+  elles sont réservées aux établissements qui reçoivent des clients.
+- **Les titres des galeries de lieu** : « <lieu> : photos libres de droits », comme les séries
+  (lot d'enrichissement des galeries, mission SEO-C05a).
+- **Le suivi des assistants** (partie 5) n'avait jamais été fait : premier relevé prévu en janvier
+  2027.
 
 ## Sources
 
