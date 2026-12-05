@@ -58,3 +58,20 @@ Idées reprises du paquet envoyé par Karl :
 - Flèche « L'arc » sur les liens des parutions.
 - Bouton « Retour à l'ensemble des photos » à la place de « Fermer » (il ferme la rubrique et revient à la page Galeries). Deux dessins : « planche » (par défaut) et « manchette », au choix par `data-retour="manchette"` sur `#entree` dans `fragment-galeries.html`. Sur les fiches du téléphone, le dessin « planche » se réduit à « Galeries », la fiche ayant déjà « Toutes les photos ».
 - `../statique/style.css` : la règle qui donne la police du site aux boutons de la rubrique est passée en `:where(#monde)`, pour ne plus écraser leurs propres styles.
+
+## Mise à jour du 5 décembre 2026
+
+Source : le paquet remis par Karl le 5 décembre 2026 (registre confirmé de la session S36 : `export-site-par-photo.json`, `usages-confirmes.json`, un dossier de preuves par parution) et son classeur de suivi S36. Le paquet et ses preuves restent chez Karl ; le dépôt n'en garde que l'extrait publiable.
+
+- **35 photos** (21 nouvelles), **73 parutions** (50 nouvelles), **60 médias**, **15 pays** ; 27 parutions « en ligne, lieu non établi » (25 médias).
+- Les 23 parutions du 28 novembre ne sont pas touchées.
+- Date d'une notice : celle que la page affiche, quand le registre la donne (41 notices) ; rien sinon (32).
+- Les images restent servies par Pexels, comme sur tout le site ; les images du paquet n'ont servi qu'au contrôle.
+- Script (`sources/src/rubrique-monde.js`) :
+  - la table « lieu → pays » et la place de l'étiquette de chaque pays se lisent dans les données (clés `villes` et `positions_pays`), les valeurs d'origine restant en repli ;
+  - sur l'index, le nom d'un pays ne s'affiche que s'il tient à côté de son point ; au survol d'une photo de la liste, seuls ses pays sont nommés ;
+  - un média en ligne n'a qu'un point, que ses parutions partagent ; un média repris plusieurs fois au même endroit (TBM06, huit articles) n'a qu'une étiquette, qui dit le nombre de ses parutions.
+- Contrôle : `controle/scenario.py`, 87 contrôles réussis sur 87 contre le site construit. Deux retouches du scénario, imposées par un globe plus chargé dans un navigateur sans carte graphique : un navigateur neuf par contexte, et le clic « Passer l'ouverture » envoyé directement à la page.
+- Liens : 68 des 73 adresses répondent à une demande automatique ; Idealista/news (2), NR Magazine et Warszawa z bliska (2) la refusent (code 403) et s'ouvrent dans un navigateur, d'après les preuves du registre.
+
+Refaire une mise à jour : partir du registre le plus récent de Karl ; compléter les tables de `sources/outils/mise-a-jour-2026-12-05.py` (pour chaque parution nouvelle : type de média, lieu ou « en ligne », langue, libellé du lien ; pour chaque photo nouvelle : titre court et lieu de prise, palette par `palette.py`) ; le lancer ; construire comme plus haut ; lancer le scénario ; montrer l'aperçu à Karl avant toute mise en ligne.

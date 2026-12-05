@@ -27,7 +27,8 @@ function couronne(psi, r = ORBITE, ouverture = 52) {
   return FRANCE.clone().multiplyScalar(Math.cos(a)).add(EST.clone().multiplyScalar(Math.sin(a) * Math.cos(psi * RAD)))
     .add(NORD.clone().multiplyScalar(Math.sin(a) * Math.sin(psi * RAD))).multiplyScalar(r);
 }
-const PAYS = { 'Dallas, Texas': 'États-Unis', 'Vexin, Oise': 'France', 'Deux-Sèvres': 'France', 'La Rochelle': 'France' };
+// Lieu d'un média -> son pays : la table d'origine, complétée par la clé « villes » des données (mise à jour du 5 décembre 2026).
+const PAYS = Object.assign({ 'Dallas, Texas': 'États-Unis', 'Vexin, Oise': 'France', 'Deux-Sèvres': 'France', 'La Rochelle': 'France' }, D.villes || {});
 const pays = (u) => (u.lieu ? (PAYS[u.lieu.nom] || u.lieu.nom) : null);
 
 const usages = [];
@@ -35,14 +36,17 @@ D.photos.forEach((p, ip) => p.usages.forEach((u) => usages.push({ u, p, ip })));
 const enLigne = usages.filter((x) => !x.u.lieu);
 // Sites en ligne : posés au sol, sur un cercle d'illustration autour de la France (demande de Karl, 29 novembre 2026).
 const SOL = 1.004, OUV = 26;
-enLigne.forEach((x, i) => { x.sat = couronne(28 + i * (124 / Math.max(1, enLigne.length - 1)), SOL, OUV); });
+// Un média en ligne = un seul point : ses parutions partagent la même place. L'arc occupé (124° à l'origine, centré au nord) s'élargit avec leur nombre, jusqu'à 200°.
+const mediasEnLigne = []; enLigne.forEach((x) => { if (!mediasEnLigne.includes(x.u.nom)) mediasEnLigne.push(x.u.nom); });
+const ETENDUE = Math.min(200, Math.max(124, 7 * (mediasEnLigne.length - 1)));
+enLigne.forEach((x) => { x.sat = couronne(90 - ETENDUE / 2 + mediasEnLigne.indexOf(x.u.nom) * (ETENDUE / Math.max(1, mediasEnLigne.length - 1)), SOL, OUV); });
 usages.forEach((x) => {
   x.a = vec(x.p.origine.lat, x.p.origine.lon);
   x.b = x.sat || vec(x.u.lieu.lat, x.u.lieu.lon);
   if (x.u.raconte && x.u.raconte.lat != null) x.c = vec(x.u.raconte.lat, x.u.raconte.lon);
   x.groupe = pays(x.u) || 'En ligne';
 });
-const GROUPES = ['France', 'Espagne', 'Lituanie', 'États-Unis', 'Brésil', 'En ligne'];
+const GROUPES = ['France'].concat((D.pays || ['Espagne', 'Lituanie', 'États-Unis', 'Brésil']).filter((n) => n !== 'France'), ['En ligne']);
 
 /* ---------- Scène three.js ---------- */
 let renderer, scene3, camera, globe, decor, etiquettes, etat, arcs = [], marques = {}, horloge = new THREE.Timer(), boucle = 0, ok3d = true;
@@ -119,7 +123,7 @@ function construire3D() {
   };
   usages.forEach((x) => {
     x.mo = marque('o:' + x.p.origine.nom, x.a, 'anneau', 0.042);
-    x.mb = marque(x.sat ? 'sat:' + x.u.id : 'm:' + x.u.lieu.nom, x.b, 'plein', 0.03);
+    x.mb = marque(x.sat ? 'sat:' + x.u.nom : 'm:' + x.u.lieu.nom, x.b, 'plein', 0.03);
     if (x.c) x.mc = marque('r:' + x.u.raconte.nom, x.c, 'carre', 0.028);
     // Téléphone : traits plus fins et plus lisses (le globe y est vu de près).
     const geo = new THREE.TubeGeometry(arcCourbe(x.a, x.b), 200, etroit.matches ? 0.0022 : 0.0036, 8, false);
@@ -224,7 +228,7 @@ function tour() {
 /* Étiquettes HTML posées sur le globe (noms lisibles, police du site) */
 let lots = [];
 function poserEtiquettes(liste) {
-  etiquettes.innerHTML = liste.map((l, i) => '<div class="etq etq--' + l.type + '" data-i="' + i + '"' + (l.couleur ? ' style="--c:' + l.couleur + '"' : '') + '><b>' + esc(l.nom) + '</b>' + (l.sous ? '<span>' + esc(l.sous) + '</span>' : '') + '</div>').join('');
+  etiquettes.innerHTML = liste.map((l, i) => '<div class="etq etq--' + l.type + (l.classe ? ' ' + l.classe : '') + '" data-i="' + i + '"' + (l.couleur ? ' style="--c:' + l.couleur + '"' : '') + '><b>' + esc(l.nom) + '</b>' + (l.sous ? '<span>' + esc(l.sous) + '</span>' : '') + '</div>').join('');
   lots = liste.map((l, i) => ({ ...l, el: etiquettes.children[i] }));
 }
 const vtmp = new THREE.Vector3();
@@ -243,6 +247,27 @@ function placerEtiquettes(W, H) {
     // on garde la première qui tient dans la zone, sinon on borne la position.
     const Z = zone, libre = (ax, ay) => !places.some((q) => ax < q.x + q.w + 6 && ax + w + 6 > q.x && ay < q.y + q.h + 2 && ay + h + 2 > q.y);
     let px = null, py = null;
+    if (l.type === 'pays' && vueCourante === 'index') {
+      // Index : un nom de pays loin de son point désignerait un autre pays. On essaie à droite puis à gauche du point, en poussant
+      // vers le bas ou vers le haut ; on garde la place la plus proche, et on cache le nom s'il devait s'éloigner de plus d'une ligne.
+      // (Au survol d'une photo de la liste, seuls ses pays sont nommés : chacun trouve alors sa place.)
+      const heurt = (ax, ay) => places.find((q) => ax < q.x + q.w + 6 && ax + w + 6 > q.x && ay < q.y + q.h + 2 && ay + h + 2 > q.y);
+      let mieux = null;
+      for (const cx of [x + 12, x - w - 12]) {
+        const bx = Math.max(Z.x0, Math.min(Z.x1 - w, cx));
+        if (Math.abs(bx - cx) > 1) continue; // bornée par le bord : elle ne serait plus à côté de son point
+        for (const sens of [1, -1]) {
+          let by = y - h / 2;
+          for (let n = 0; n < 6 && heurt(bx, by); n++) { const c = heurt(bx, by); by = sens > 0 ? c.y + c.h + 3 : c.y - h - 3; }
+          const ecart = Math.abs(by + h / 2 - y);
+          if (by >= Z.y0 && by + h <= Z.y1 && !heurt(bx, by) && (!mieux || ecart < mieux.ecart)) mieux = { bx, by, ecart };
+        }
+      }
+      const pres = mieux && mieux.ecart <= h * 0.8;
+      if (pres) { l.el.style.transform = 'translate(' + Math.round(mieux.bx) + 'px,' + Math.round(mieux.by) + 'px)'; places.push({ x: mieux.bx, y: mieux.by, w, h }); }
+      l.el.style.opacity = pres ? 1 : 0;
+      return;
+    }
     for (const cx of [x + 12, x - w - 12]) {
       const bx = Math.max(Z.x0, Math.min(Z.x1 - w, cx));
       let by = Math.max(Z.y0, Math.min(Z.y1 - h, y - h / 2));
@@ -329,7 +354,10 @@ function etiquettesIndex() {
   const parGroupe = {};
   usages.forEach((x) => { (parGroupe[x.groupe] = parGroupe[x.groupe] || []).push(x); });
   const pos = { France: vec(46.6, 2.4), Espagne: vec(40.2, -3.7), Lituanie: vec(55.2, 23.9), 'États-Unis': vec(32.78, -96.8), 'Brésil': vec(-14.2, -51.9) };
-  Object.keys(pos).forEach((g) => { if (parGroupe[g]) l.push({ type: 'pays', nom: g, sous: pluriel(parGroupe[g].length, 'parution'), v: pos[g] }); });
+  // Clé « positions_pays » des données : [latitude, longitude] de l'étiquette de chaque pays. Les pays les plus repris sont placés d'abord.
+  Object.keys(D.positions_pays || {}).forEach((g) => { const q = D.positions_pays[g]; pos[g] = vec(q[0], q[1]); });
+  Object.keys(pos).filter((g) => parGroupe[g]).sort((a, b) => (b === 'France') - (a === 'France') || parGroupe[b].length - parGroupe[a].length)
+    .forEach((g, k, tous) => { l.push({ type: 'pays', nom: g, sous: pluriel(parGroupe[g].length, 'parution'), v: pos[g], classe: tous.length > 8 && parGroupe[g].length < 2 ? 'etq--discret' : '' }); });
   if (parGroupe['En ligne']) l.push({ type: 'couronne', nom: 'En ligne', sous: pluriel(parGroupe['En ligne'].length, 'parution'), v: couronne(90, SOL, OUV) });
   usages.filter((x) => x.c).forEach((x) => l.push({ type: 'raconte', nom: x.u.raconte.nom, sous: 'raconté par ' + x.u.nom, v: x.c }));
   return l;
@@ -346,8 +374,13 @@ function etiquettesFiche(p) {
     });
     return l;
   }
+  // Un média repris plusieurs fois au même endroit (TBM06, huit articles) n'a qu'une étiquette, qui dit le nombre de ses parutions.
+  const vus = {};
   usages.filter((x) => x.p === p).forEach((x) => {
-    l.push({ type: x.sat ? 'couronne' : 'media', nom: x.u.nom, sous: x.sat ? 'en ligne' : x.u.lieu.nom, v: x.b, usage: x.u.id, couleur: p.palette[p.usages.indexOf(x.u) % 4].c });
+    const ou = x.sat ? 'en ligne' : x.u.lieu.nom, cle = x.u.nom + '|' + ou;
+    let e = vus[cle];
+    if (e) { e.usages.push(x.u.id); e.sous = ou + ' · ' + pluriel(e.usages.length, 'parution'); }
+    else { e = { type: x.sat ? 'couronne' : 'media', nom: x.u.nom, sous: ou, v: x.b, usage: x.u.id, usages: [x.u.id], couleur: p.palette[p.usages.indexOf(x.u) % 4].c }; vus[cle] = e; l.push(e); }
     if (x.c) l.push({ type: 'raconte', nom: x.u.raconte.nom, sous: 'lieu raconté', v: x.c, usage: x.u.id });
   });
   return l;
@@ -391,8 +424,8 @@ function lancerVoyage(p) {
   const o = lots[0], dests = lots.slice(1).filter((l) => l.type !== 'raconte');
   if (!dests.length) return;
   const viser = (v, z) => { const n = v.clone().normalize(); vise.lat = Math.max(-60, Math.min(75, Math.asin(n.y) / RAD)); vise.lon = Math.atan2(n.x, n.z) / RAD; zoom = z; cadrer(); };
-  const vers = (d) => (d.usage ? (x) => x.u.id === d.usage : (x) => x.p === p && (x.sat ? 'En ligne' : (pays(x.u) || x.u.lieu.nom)) === d.nom);
-  const avec = (d) => (m) => m === d || (!!d.usage && m.type === 'raconte' && m.usage === d.usage);
+  const vers = (d) => (d.usages ? (x) => d.usages.includes(x.u.id) : d.usage ? (x) => x.u.id === d.usage : (x) => x.p === p && (x.sat ? 'En ligne' : (pays(x.u) || x.u.lieu.nom)) === d.nom);
+  const avec = (d) => (m) => m === d || (m.type === 'raconte' && (d.usages ? d.usages.includes(m.usage) : !!d.usage && m.usage === d.usage));
   const etapes = [{ duree: 3600, f() { viser(o.v, ZP); surbrillance = null; lots.forEach((m) => { m.montre = m === o; }); } }];
   dests.forEach((d) => {
     const recul = { duree: 2300, f() {
@@ -424,7 +457,7 @@ function montrerArcs(filtre, cascade) {
     if (!cascade || calme.matches) { a.cible = 1; if (calme.matches) a.prog = 1; return; }
     a.cible = 0; a.prog = 0;
     const g = GROUPES.indexOf(a.x.groupe);
-    setTimeout(() => { a.cible = 1; }, cascade.delai + Math.max(0, g) * 80);
+    setTimeout(() => { a.cible = 1; }, cascade.delai + Math.min(7, Math.max(0, g)) * 80);
   });
 }
 
@@ -531,14 +564,20 @@ const ctx = demarrer(vue);
 const scene = $('#scene');
 function eclairer(e) {
   const v = e.target.closest && e.target.closest('.vue[data-cle], .notice[data-usage]');
-  if (!v) { if (e.type === 'mouseout' || e.type === 'focusout') { surbrillance = null; lots.forEach((l) => { l.attenue = false; }); } return; }
+  if (!v) { if (e.type === 'mouseout' || e.type === 'focusout') { surbrillance = null; const index = scene.dataset.vue === 'index' && !etroit.matches; lots.forEach((l) => { l.attenue = false; if (index) l.montre = true; }); } return; }
   if (v.dataset.cle && scene.dataset.vue === 'index') {
     const p = parId[v.dataset.cle];
-    if (e.type === 'mouseover' || e.type === 'focusin') { surbrillance = (x) => x.p === p; }
+    if (e.type === 'mouseover' || e.type === 'focusin') {
+      surbrillance = (x) => x.p === p;
+      if (!etroit.matches) { // les étiquettes ne nomment plus que les destinations de cette photo
+        const noms = p.usages.map((u) => pays(u) || 'En ligne');
+        lots.forEach((l) => { l.montre = l.type === 'raconte' ? p.usages.some((u) => u.raconte && u.raconte.nom === l.nom) : noms.includes(l.nom); });
+      }
+    }
   }
   if (v.dataset.usage) {
     const id = v.dataset.usage;
-    if (e.type === 'mouseover' || e.type === 'focusin') { surbrillance = (x) => x.u.id === id; lots.forEach((l) => { l.attenue = l.usage && l.usage !== id; }); }
+    if (e.type === 'mouseover' || e.type === 'focusin') { surbrillance = (x) => x.u.id === id; lots.forEach((l) => { l.attenue = l.usages ? !l.usages.includes(id) : (l.usage && l.usage !== id); }); }
   }
 }
 ['mouseover', 'focusin', 'mouseout', 'focusout'].forEach((t) => scene.addEventListener(t, eclairer));

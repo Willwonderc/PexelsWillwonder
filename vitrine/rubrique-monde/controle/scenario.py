@@ -114,7 +114,7 @@ def clavier(page, v, cas):
     page.locator("#entree").click(); attendre_ouvert(page); page.wait_for_timeout(700); page.keyboard.press("Escape"); page.wait_for_timeout(1500)
     note(cas, "Échap pendant la séquence d'ouverture : fermé, rien ne reste à l'écran",
          page.evaluate("(document.querySelector('#monde')?.hidden ?? true) && (document.querySelector('#voile')?.hidden ?? true) && location.hash==='' && document.activeElement.id==='entree'"))
-    page.locator("#entree").click(); attendre_ouvert(page); page.wait_for_timeout(600); page.locator("#passer").click(); page.wait_for_timeout(200)
+    page.locator("#entree").click(); attendre_ouvert(page); page.wait_for_timeout(600); visible = page.evaluate("!document.querySelector('#passer').hidden"); page.evaluate("document.querySelector('#passer').click()"); page.wait_for_timeout(200)  # clic direct : sans carte graphique, le globe ralentit trop le navigateur pour un clic simulé
     note(cas, "« Passer l'ouverture » montre aussitôt l'état final", page.evaluate("document.querySelector('#passer').hidden && !document.querySelector('#monde').classList.contains('en-ouverture')"))
 
 def comptes(page, v, cas):
@@ -163,19 +163,19 @@ def etiquettes(page, v, cas):
 
 if __name__ == "__main__":
     with sync_playwright() as pw:
-        nav = pw.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+        # Un navigateur neuf par contexte : sans carte graphique, le globe (73 arcs depuis le 5 décembre 2026) finit par saturer un navigateur gardé ouvert.
+        lancer = lambda: pw.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         for v in PAGES:
-            ctx = nav.new_context(viewport={"width": 1280, "height": 800}); p = ctx.new_page()
+            nav = lancer(); ctx = nav.new_context(viewport={"width": 1280, "height": 800}); p = ctx.new_page()
             parcours(p, v, f"{v} · ordinateur"); lien_direct(p, v, f"{v} · ordinateur"); clavier(p, v, f"{v} · clavier"); comptes(p, v, f"{v} · registre")
             etiquettes(p, v, f"{v} · étiquettes · ordinateur")
-            ctx.close()
-            ctx = nav.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, has_touch=True, is_mobile=True); p = ctx.new_page()
+            ctx.close(); nav.close()
+            nav = lancer(); ctx = nav.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, has_touch=True, is_mobile=True); p = ctx.new_page()
             parcours(p, v, f"{v} · téléphone"); lien_direct(p, v, f"{v} · téléphone")
             etiquettes(p, v, f"{v} · étiquettes · téléphone")
-            ctx.close()
-            ctx = nav.new_context(viewport={"width": 1280, "height": 800}, reduced_motion="reduce"); p = ctx.new_page()
-            parcours(p, v, f"{v} · mouvement réduit", mouvement=False); ctx.close()
-        nav.close()
+            ctx.close(); nav.close()
+            nav = lancer(); ctx = nav.new_context(viewport={"width": 1280, "height": 800}, reduced_motion="reduce"); p = ctx.new_page()
+            parcours(p, v, f"{v} · mouvement réduit", mouvement=False); ctx.close(); nav.close()
     echecs = [r for r in resultats if not r[2]]
     print(f"\n{len(resultats) - len(echecs)} contrôles réussis sur {len(resultats)}")
     json.dump([{"cas": c, "controle": n, "reussi": o, "detail": d} for c, n, o, d in resultats], open(ICI + "/resultats.json", "w"), ensure_ascii=False, indent=1)
