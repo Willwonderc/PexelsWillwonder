@@ -70,7 +70,7 @@ Source : le paquet remis par Karl le 5 décembre 2026 (registre confirmé de la 
 - Script (`sources/src/rubrique-monde.js`) :
   - la table « lieu → pays » et la place de l'étiquette de chaque pays se lisent dans les données (clés `villes` et `positions_pays`), les valeurs d'origine restant en repli ;
   - sur l'index, le nom d'un pays ne s'affiche que s'il tient à côté de son point ; au survol d'une photo de la liste, seuls ses pays sont nommés ;
-  - un média en ligne n'a qu'un point, que ses parutions partagent ; un média repris plusieurs fois au même endroit (TBM06, huit articles) n'a qu'une étiquette, qui dit le nombre de ses parutions.
+  - un média en ligne n'a qu'un point, que ses parutions partagent. Ces points ne forment plus un cercle autour de la France (« effet auréole », écarté par Karl le 5 décembre) : ils sont semés irrégulièrement sur l'Atlantique, au large de la France, entre 12° et 31° d'elle, jamais à moins de 2,2° d'une terre ; la place de chaque média est tirée de son nom, donc la même à chaque visite, et le cercle pointillé est retiré ; un média repris plusieurs fois au même endroit (TBM06, huit articles) n'a qu'une étiquette, qui dit le nombre de ses parutions.
 - Contrôle : `controle/scenario.py`, 87 contrôles réussis sur 87 contre le site construit. Deux retouches du scénario, imposées par un globe plus chargé dans un navigateur sans carte graphique : un navigateur neuf par contexte, et le clic « Passer l'ouverture » envoyé directement à la page.
 - Liens : 68 des 73 adresses répondent à une demande automatique ; Idealista/news (2), NR Magazine et Warszawa z bliska (2) la refusent (code 403) et s'ouvrent dans un navigateur, d'après les preuves du registre.
 

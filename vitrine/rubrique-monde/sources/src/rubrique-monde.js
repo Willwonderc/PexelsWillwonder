@@ -1,6 +1,6 @@
 // Rubrique « Mes photos utilisées dans le monde », version 4A validée par Karl (28 nov. 2026) : « Une photographie qui voyage ». Le globe de nuit (v3), puis l'affiche claire de chaque photo,
 // inspirée de la maquette « Cognac, une photographie qui voyage » : éclat de triangles aux couleurs de la photo.
-// three.js : le globe (points de terre, arcs, couronne des sites en ligne, lieux racontés).
+// three.js : le globe (points de terre, arcs, semis des sites en ligne, lieux racontés).
 // Motion : le mouvement de l'interface (entrées des textes, cascades, panneau de la fiche).
 import './dialogue.js';
 import * as THREE from 'three';
@@ -21,12 +21,6 @@ function vec(lat, lon, r = 1) {
 const FRANCE = vec(46.6, 2.4).normalize();
 const NORD = new THREE.Vector3(0, 1, 0).sub(FRANCE.clone().multiplyScalar(FRANCE.y)).normalize();
 const EST = new THREE.Vector3().crossVectors(NORD, FRANCE).normalize();
-// Couronne des sites en ligne : un petit cercle autour de la France, à l'altitude de l'orbite.
-function couronne(psi, r = ORBITE, ouverture = 52) {
-  const a = ouverture * RAD;
-  return FRANCE.clone().multiplyScalar(Math.cos(a)).add(EST.clone().multiplyScalar(Math.sin(a) * Math.cos(psi * RAD)))
-    .add(NORD.clone().multiplyScalar(Math.sin(a) * Math.sin(psi * RAD))).multiplyScalar(r);
-}
 // Lieu d'un média -> son pays : la table d'origine, complétée par la clé « villes » des données (mise à jour du 5 décembre 2026).
 const PAYS = Object.assign({ 'Dallas, Texas': 'États-Unis', 'Vexin, Oise': 'France', 'Deux-Sèvres': 'France', 'La Rochelle': 'France' }, D.villes || {});
 const pays = (u) => (u.lieu ? (PAYS[u.lieu.nom] || u.lieu.nom) : null);
@@ -34,12 +28,36 @@ const pays = (u) => (u.lieu ? (PAYS[u.lieu.nom] || u.lieu.nom) : null);
 const usages = [];
 D.photos.forEach((p, ip) => p.usages.forEach((u) => usages.push({ u, p, ip })));
 const enLigne = usages.filter((x) => !x.u.lieu);
-// Sites en ligne : posés au sol, sur un cercle d'illustration autour de la France (demande de Karl, 29 novembre 2026).
-const SOL = 1.004, OUV = 26;
-// Un média en ligne = un seul point : ses parutions partagent la même place. L'arc occupé (124° à l'origine, centré au nord) s'élargit avec leur nombre, jusqu'à 200°.
+// Sites en ligne (lieu non établi) : posés au sol (demande de Karl, 29 novembre 2026), semés irrégulièrement sur l'Atlantique,
+// au large de la France, jamais sur une terre et sans former de cercle (demande de Karl, 5 décembre 2026 : plus d'« auréole »).
+// Un média en ligne = un seul point, que ses parutions partagent ; sa place est tirée de son nom, donc la même à chaque visite.
+const SOL = 1.004;
 const mediasEnLigne = []; enLigne.forEach((x) => { if (!mediasEnLigne.includes(x.u.nom)) mediasEnLigne.push(x.u.nom); });
-const ETENDUE = Math.min(200, Math.max(124, 7 * (mediasEnLigne.length - 1)));
-enLigne.forEach((x) => { x.sat = couronne(90 - ETENDUE / 2 + mediasEnLigne.indexOf(x.u.nom) * (ETENDUE / Math.max(1, mediasEnLigne.length - 1)), SOL, OUV); });
+function hache(s, k) { let h = (2166136261 ^ Math.imul(k + 1, 2654435761)) >>> 0; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822507) >>> 0; h ^= h >>> 13; return (h >>> 0) / 4294967296; }
+function auLarge(dx, dy) { // décalage en degrés depuis la France (vers l'est, vers le nord) -> point au sol
+  const r = Math.hypot(dx, dy) * RAD, psi = Math.atan2(dy, dx);
+  return FRANCE.clone().multiplyScalar(Math.cos(r)).add(EST.clone().multiplyScalar(Math.sin(r) * Math.cos(psi))).add(NORD.clone().multiplyScalar(Math.sin(r) * Math.sin(psi)));
+}
+const placesEnLigne = (() => {
+  const T = (D.geo && D.geo.terres) || [], terres = [], places = {}, prises = [];
+  for (let i = 0; i + 1 < T.length; i += 2) { const v = vec(T[i], T[i + 1]); if (v.dot(FRANCE) > Math.cos(50 * RAD)) terres.push(v); }
+  const loin = (v, liste, deg) => { const c = Math.cos(deg * RAD); return liste.every((w) => v.dot(w) < c); };
+  mediasEnLigne.forEach((nom) => {
+    let v = null;
+    for (let j = 0; j < 80 && !v; j++) {
+      // Secteur ouest (de l'ouest-nord-ouest au sud-ouest), entre 12° et 31° de la France ; densité égale sur la surface.
+      const psi = (146 + 70 * hache(nom, 2 * j)) * RAD, r = 12 + 19 * Math.sqrt(hache(nom, 2 * j + 1));
+      const w = auLarge(r * Math.cos(psi), r * Math.sin(psi));
+      if (loin(w, terres, 2.2) && loin(w, prises, j < 50 ? 3.4 : 2.4)) v = w;
+    }
+    v = v || auLarge(-20, 0);
+    prises.push(v); places[nom] = v.clone().multiplyScalar(SOL);
+  });
+  return places;
+})();
+// Étiquette « En ligne » de l'index : au milieu du semis.
+const CENTRE_EN_LIGNE = Object.values(placesEnLigne).reduce((s, v) => s.add(v), new THREE.Vector3()).normalize().multiplyScalar(SOL);
+enLigne.forEach((x) => { x.sat = placesEnLigne[x.u.nom]; });
 usages.forEach((x) => {
   x.a = vec(x.p.origine.lat, x.p.origine.lon);
   x.b = x.sat || vec(x.u.lieu.lat, x.u.lieu.lon);
@@ -108,11 +126,7 @@ function construire3D() {
   }));
   globe.add(terre);
 
-  // Couronne des sites en ligne : un cercle pointillé
-  const cpts = []; for (let k = 0; k <= 180; k++) cpts.push(couronne(k * 2, SOL, OUV));
-  const cg = new THREE.BufferGeometry().setFromPoints(cpts);
-  const cl = new THREE.Line(cg, new THREE.LineDashedMaterial({ color: 0xffffff, transparent: true, opacity: 0.32, dashSize: 0.018, gapSize: 0.022 }));
-  cl.computeLineDistances(); globe.add(cl);
+  // (Le cercle pointillé des sites en ligne est retiré le 5 décembre 2026 : ils sont désormais semés au large.)
 
   const tex = { plein: texturePoint('plein'), anneau: texturePoint('anneau'), carre: texturePoint('carre'), onde: texturePoint('onde') };
   const sprite = (t, taille, op = 1) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex[t], transparent: true, opacity: op, depthTest: true, depthWrite: false })); s.scale.setScalar(taille); return s; };
@@ -358,7 +372,7 @@ function etiquettesIndex() {
   Object.keys(D.positions_pays || {}).forEach((g) => { const q = D.positions_pays[g]; pos[g] = vec(q[0], q[1]); });
   Object.keys(pos).filter((g) => parGroupe[g]).sort((a, b) => (b === 'France') - (a === 'France') || parGroupe[b].length - parGroupe[a].length)
     .forEach((g, k, tous) => { l.push({ type: 'pays', nom: g, sous: pluriel(parGroupe[g].length, 'parution'), v: pos[g], classe: tous.length > 8 && parGroupe[g].length < 2 ? 'etq--discret' : '' }); });
-  if (parGroupe['En ligne']) l.push({ type: 'couronne', nom: 'En ligne', sous: pluriel(parGroupe['En ligne'].length, 'parution'), v: couronne(90, SOL, OUV) });
+  if (parGroupe['En ligne']) l.push({ type: 'couronne', nom: 'En ligne', sous: pluriel(parGroupe['En ligne'].length, 'parution'), v: CENTRE_EN_LIGNE.clone() });
   usages.filter((x) => x.c).forEach((x) => l.push({ type: 'raconte', nom: x.u.raconte.nom, sous: 'raconté par ' + x.u.nom, v: x.c }));
   return l;
 }
@@ -400,7 +414,7 @@ function lancerDemo() {
     if (!demo || vueCourante !== 'index') { arreterDemo(); return; }
     demo.k = (demo.k + 1) % etapes.length;
     const l = etapes[demo.k];
-    const v = (l.type === 'couronne' ? FRANCE : l.v).clone().normalize();
+    const v = l.v.clone().normalize();
     vise.lat = Math.max(-60, Math.min(75, Math.asin(v.y) / RAD)); vise.lon = Math.atan2(v.x, v.z) / RAD;
     ambiance = false;
     zoom = l.type === 'couronne' ? 1.4 : 1.7; cadrer();
