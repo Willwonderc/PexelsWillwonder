@@ -11,18 +11,33 @@ se met à jour chaque nuit, et quelques minutes après chaque relevé enregistr�
   retenues, et toutes les photos, avec recherche, filtres et tri, comme dans Telepex ;
 - **Site photo** : visites, provenance (Google, Pinterest, assistants IA…), pages les plus
   vues et clics vers Pexels, d'après GoatCounter ;
-- **Moteurs de recherche** : pour photos.karlforterre.fr et pour karlforterre.fr, Google
-  (recherche web et Google Images à part) et Bing côte à côte : clics, impressions, taux de
-  clic et position moyenne sur 28 jours et semaine après semaine, les dix recherches et les
-  dix pages qui amènent le plus de clics, d'après Google Search Console et Bing Webmaster
-  Tools ;
+- **Site d'auteur** : les visites de karlforterre.fr, comptées à part sur le même compte
+  GoatCounter, semaine après semaine, avec leur provenance et les pages les plus vues ;
+- **Moteurs de recherche** : en tête, l'état dans Google de huit pages inspectées chaque nuit
+  (voir « Alertes de référencement ») ; puis, pour photos.karlforterre.fr et pour
+  karlforterre.fr, Google (recherche web et Google Images à part) et Bing côte à côte : clics,
+  impressions, taux de clic et position moyenne sur 28 jours et semaine après semaine, les dix
+  recherches et les dix pages qui amènent le plus de clics, la part « hors marque » des
+  impressions et les recherches de la dernière semaine, d'après Google Search Console et Bing
+  Webmaster Tools ;
 - **Pinterest** et **assistants IA**, d'après les relevés ci-dessous ;
 - en tête, un rappel pour chaque relevé en retard (plus de huit jours, ou plus d'un mois
   pour les assistants IA).
 
 L'historique des relevés, `vitrine/donnees/historique.json`, est tenu par la tâche de nuit :
 les totaux de chaque relevé, les chiffres photo par photo des cinq dernières semaines (pour
-les gains de la semaine et du mois), et les semaines de GoatCounter, de Google et de Bing.
+les gains de la semaine et du mois), les semaines de GoatCounter (site photo et site
+d'auteur à part), de Google et de Bing, et, pour les moteurs :
+
+- le **détail de chaque semaine complète**, site par site et moteur par moteur (Google web,
+  Google Images, Bing), sur les 26 dernières semaines seulement : les 50 premières recherches
+  et les 50 premières pages par impressions, avec clics, impressions et position, et la part
+  hors marque des impressions. Rien de personnel : des recherches, telles que les moteurs les
+  donnent, et des chemins de pages ;
+- l'**état des pages inspectées** (indexée ou non, état donné par Google, dernière lecture par
+  Google, page canonique qu'il a choisie), avec la date de l'inspection et celle du dernier
+  changement ;
+- l'**état de chaque site dans Google** (présent, ou tombé à zéro), qui sert aux alertes.
 
 [vues-pexels.csv](vues-pexels.csv) rassemble le total de vues Pexels, une ligne par
 relevé : l'API Pexels ne fournit pas ce chiffre, et ni ce dépôt ni ses tâches ne relèvent
@@ -113,6 +128,12 @@ Ne jamais coller cette clé dans une conversation, un fichier du dépôt ou un m
 secret de GitHub suffit. Si GoatCounter la refuse un jour, le tableau de bord le signale en
 tête, et le reste du site se construit comme d'habitude.
 
+Le même compte compte aussi karlforterre.fr, dont le compteur écrit chaque page précédée de
+son nom (`karlforterre.fr/memoire/`) : le tableau de bord range ces pages dans la rubrique
+« Site d'auteur » et les retire des chiffres du site photo, qui restent ce qu'ils étaient. Il
+n'en coûte aucune demande de plus à GoatCounter pour les semaines (la liste des pages, déjà
+lue pour les clics, suffit), et deux pour la provenance.
+
 ## Relier Google Search Console et Bing Webmaster Tools
 
 La rubrique « Moteurs de recherche » du tableau de bord lit chaque nuit, en lecture seule,
@@ -194,7 +215,34 @@ Pour chaque site, Google et Bing côte à côte :
   l'écart par rapport aux 28 jours d'avant ;
 - **les clics par semaine**, en colonnes, pour Google (web et images réunis) et pour Bing ;
 - **semaine après semaine**, du lundi au dimanche, les mêmes chiffres, source par source ;
-- **les dix recherches et les dix pages** qui amènent le plus de clics.
+- **les dix recherches et les dix pages** qui amènent le plus de clics ;
+- **la part hors marque** des impressions sur les quatre dernières semaines : celles des
+  recherches qui ne nomment ni Karl Forterre ni ses livres, signe que des inconnus trouvent le
+  site. Les noms « de marque » se règlent à la ligne `marque` de la rubrique `[moteurs]` de
+  `vitrine/site.ini` (mots séparés par `|`, sans tenir compte des majuscules ni des accents) ;
+  un changement vaut pour les semaines lues ensuite ;
+- **les recherches de la dernière semaine** complète, celles de marque signalées.
+
+### Alertes de référencement
+
+Chaque nuit, la tâche inspecte huit pages avec l'API d'inspection d'URL de Search Console
+(ligne `inspecter` de la rubrique `[moteurs]` de `vitrine/site.ini` : les deux accueils, les
+galeries, Niort, Villandry, une photo, le mémoire en français et en anglais). Elle ouvre un
+ticket GitHub, avec l'étiquette `alerte-referencement`, quand :
+
+- une de ces pages sort de l'index de Google (et un message « bonne nouvelle » ferme le
+  ticket quand elle y revient) ;
+- un site n'apparaît plus du tout dans la recherche web de Google pendant une semaine
+  complète, alors qu'il y apparaissait en moyenne plus de dix fois par semaine les quatre
+  semaines d'avant (et de même, une bonne nouvelle à son retour).
+
+Une alerte ne part qu'au changement, jamais deux fois pour le même état ; la première nuit,
+qui n'a pas d'état précédent, n'en donne aucune. Un ticket n'est pas rouvert s'il en existe un
+ouvert au même titre. GitHub en prévient par courriel ; que faire, en termes simples :
+[gestion-des-erreurs.md](../docs/gestion-des-erreurs.md#alerte-de-référencement). La tâche
+n'a besoin d'aucun accès de plus : la portée en lecture seule de Search Console
+(`webmasters.readonly`) suffit à l'inspection d'URL, d'après la documentation de Google, et le
+jeton propre à chaque passage de GitHub Actions ouvre les tickets.
 
 Bon à savoir, d'après la documentation des deux moteurs (septembre 2026) :
 
@@ -204,7 +252,9 @@ Bon à savoir, d'après la documentation des deux moteurs (septembre 2026) :
   chaque site en filtrant ses pages, et Google compte alors page par page, comme Search
   Console quand on y filtre par page. Il tait les recherches trop rares, par respect de la
   vie privée. Quota : 1 200 demandes par minute pour un site ; la tâche en fait douze à
-  chaque passage.
+  chaque passage, plus deux par site, par type de recherche et par semaine nouvellement
+  finie pour le détail (une soixantaine la première nuit, huit ensuite chaque semaine), et
+  huit inspections d'URL (2 000 permises par jour).
 - **Bing** donne ses clics et ses impressions jour par jour, toutes recherches confondues
   (web, images, vidéos, actualités, Copilot), et met à jour ses recherches et ses pages
   chaque semaine : la position moyenne et les listes portent sur ses quatre dernières
@@ -212,7 +262,15 @@ Bon à savoir, d'après la documentation des deux moteurs (septembre 2026) :
   Microsoft ne documente pas l'échelle de ses positions : le tableau de bord les divise par
   10, comme le font ceux qui se servent de l'API ; si elles paraissent dix fois trop petites
   à côté de Bing Webmaster Tools, le signaler à une session Claude (réglage `BING_POSITION`
-  de `vitrine/build.py`).
+  de `vitrine/build.py`). Quand le site Bing de karlforterre.fr couvre tout le domaine (il
+  compte alors aussi les pages du site photo), le tableau de bord ne garde, pour
+  karlforterre.fr, que les pages de karlforterre.fr, semaine de Bing par semaine de Bing ; ses
+  recherches, que Bing ne sépare pas par site, ne sont pas montrées. Un site que Bing ne dit
+  pas vérifié est signalé « pas encore vérifié » en tête du tableau de bord.
+- **Le plan du site dans Bing** : si Bing Webmaster Tools affiche « Your site does not have a
+  sitemap or we are not aware of it », Karl l'ajoute à la main, une fois : choisir le site →
+  **Sitemaps** → **Submit sitemap** → `https://photos.karlforterre.fr/sitemap.xml` (ou
+  `https://karlforterre.fr/sitemap.xml`). Le tableau de bord ne fait que lire Bing.
 - **Les citations dans Copilot** (rapport AI Performance) ne sont pas encore dans l'API de
   Bing : elles se lisent sur Bing Webmaster Tools, une fois par mois
   ([referencement/README.md](../referencement/README.md), partie 5).

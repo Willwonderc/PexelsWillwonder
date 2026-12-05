@@ -22,12 +22,15 @@ Options :
   --envoyer-indexnow       envoie cette liste à IndexNow, une fois le site en ligne
                            (tâche de nuit), et ne fait rien d'autre
   --enregistrer-historique enregistre l'historique du tableau de bord (relevés Pexels,
-                           semaines de GoatCounter, de Google et de Bing, tâche de nuit)
+                           semaines de GoatCounter, de Google et de Bing, état des pages
+                           inspectées, tâche de nuit) et écrit les alertes de référencement
+                           du passage, _alertes/alertes.json, dont la tâche fait des tickets
 
 Le tableau de bord (/tableau-de-bord/, non référencé) lit les relevés de releves/ et, si la
 variable d'environnement GOATCOUNTER_JETON contient une clé d'API, les chiffres de GoatCounter ;
 avec SEARCH_CONSOLE_JETON (jeton d'accès d'une heure, obtenu par la tâche de nuit) et
-BING_WEBMASTER_CLE, ceux de Google Search Console et de Bing Webmaster Tools.
+BING_WEBMASTER_CLE, ceux de Google Search Console et de Bing Webmaster Tools, et l'état
+d'indexation des pages de la ligne inspecter de site.ini (API d'inspection d'URL).
 À côté, /tableau-de-bord/publications.json liste pour Telepex, l'application Mac de Karl, les
 publications à faire à la main (reseaux/publications/).
 """
@@ -3552,6 +3555,9 @@ RETARD_SEMAINE = 8
 RETARD_MOIS = 35
 GOATCOUNTER_DEBUT = date(2026, 9, 28)  # premier jour compté, un lundi
 GOATCOUNTER_API = "https://{code}.goatcounter.com/api/v0"
+# Le même compte GoatCounter compte aussi le site d'auteur (réglage site_personnel de site.ini), dont
+# les chemins commencent par son hôte (« karlforterre.fr/memoire/ ») ; ceux du site photo, par « / ».
+GOATCOUNTER_SITE_PHOTO = "photos.karlforterre.fr"
 # Semaines relues au plus à chaque passage ; les semaines finies restent dans l'historique.
 GOATCOUNTER_SEMAINES = 8
 # Clics vers Pexels : bouton et image de chaque photo (« pexels-<numéro> »,
@@ -3690,10 +3696,21 @@ def charger_historique():
 
 
 def enregistrer_historique(historique):
-    texte = json.dumps(historique, ensure_ascii=False, indent=1, sort_keys=True)
-    # Une photo par ligne : [vues, téléchargements, J'aime, retenue].
-    texte = re.sub(r"\[\s+([^\[\]{}]*?)\s+\]",
-                   lambda m: "[" + ", ".join(v.strip() for v in m.group(1).split(",")) + "]", texte)
+    """Une liste simple par ligne : chaque photo, [vues, téléchargements, J'aime, retenue], et chaque
+    recherche ou page des moteurs, [nom, clics, impressions, position]. Les listes passent par des
+    repères, pour qu'une virgule dans une recherche reste telle quelle."""
+    lignes = []
+
+    def replier(objet):
+        if isinstance(objet, dict):
+            return {cle: replier(v) for cle, v in objet.items()}
+        if isinstance(objet, list) and not any(isinstance(v, (dict, list)) for v in objet):
+            lignes.append(json.dumps(objet, ensure_ascii=False, separators=(", ", ": ")))
+            return f"\0{len(lignes) - 1}\0"
+        return [replier(v) for v in objet] if isinstance(objet, list) else objet
+
+    texte = json.dumps(replier(historique), ensure_ascii=False, indent=1, sort_keys=True)
+    texte = re.sub(r'"\\u0000(\d+)\\u0000"', lambda m: lignes[int(m.group(1))], texte)
     HISTORIQUE.write_text(texte + "\n", encoding="utf-8")
 
 
@@ -3798,49 +3815,100 @@ def visites(base, jeton, debut, fin):
     return max(0, (total.get("total") or 0) - (total.get("total_events") or 0))
 
 
-def famille(nom):
-    nom = nom.lower()
+def page_auteur(h, auteur):
+    """Page vue sur le site d'auteur : son compteur préfixe chaque chemin de l'hôte
+    (« karlforterre.fr/memoire/ ») ; ceux du site photo commencent par « / »."""
+    chemin = (h.get("path") or "").lower()
+    return (not h.get("event") and bool(auteur)
+            and any(chemin == hote or chemin.startswith(hote + "/") for hote in (auteur, "www." + auteur)))
+
+
+def pages_vues(vus, auteur, du_site_auteur=False):
+    """Pages vues (sans les événements), du site photo ou du site d'auteur, des plus vues aux moins vues."""
+    return sorted((h for h in vus if not h.get("event") and page_auteur(h, auteur) == du_site_auteur),
+                  key=lambda h: -(h.get("count") or 0))
+
+
+def famille(nom, interne=GOATCOUNTER_SITE_PHOTO):
+    """Famille d'une provenance ; None pour la navigation à l'intérieur du site (interne : son hôte)."""
+    nom = nom.lower().removeprefix("www.")
     if not nom:
         return "Accès direct ou inconnu"
-    if nom.startswith("photos.karlforterre.fr"):
-        return None  # navigation à l'intérieur du site
+    if nom.startswith(interne):
+        return None
+    if nom.startswith(GOATCOUNTER_SITE_PHOTO):
+        return "Site photo"  # visites du site d'auteur venues du site photo
     return next((libelle for libelle, motifs in PROVENANCES if any(m in nom for m in motifs)), "Autres sites")
 
 
-def provenance(base, jeton, debut, fin):
-    """Sites d'où viennent les visites, regroupés par famille (Google, Pinterest…)."""
-    reponse = appel_goatcounter(base, jeton, "/stats/toprefs", start=heure_utc(debut), end=heure_utc(fin),
-                                limit=100)
-    familles = {}
+def provenances(base, jeton, debut, fin, chemins=None):
+    """Visites par site d'origine, tel que le nomme GoatCounter ; chemins : numéros des pages auxquelles
+    s'en tenir (toutes sans)."""
+    parametres = {"start": heure_utc(debut), "end": heure_utc(fin), "limit": 100}
+    if chemins:
+        parametres["include_paths"] = ",".join(map(str, sorted(chemins)))
+    reponse = appel_goatcounter(base, jeton, "/stats/toprefs", **parametres)
+    origines = {}
     for site in reponse.get("stats") or []:
-        libelle = famille(site.get("name") or "")
-        if libelle:
-            familles[libelle] = familles.get(libelle, 0) + (site.get("count") or 0)
-    return sorted(familles.items(), key=lambda f: -f[1])
+        origines[site.get("name") or ""] = origines.get(site.get("name") or "", 0) + (site.get("count") or 0)
+    return origines
 
 
-def lire_goatcounter(code, jeton, journal, maintenant):
-    """Chiffres de GoatCounter. Semaine par semaine depuis GOATCOUNTER_DEBUT : les semaines
-    finies restent dans le journal, la semaine en cours est relue à chaque passage. Puis les
-    7 derniers jours : pages les plus vues, photos les plus cliquées, provenance. Lève
-    GoatCounterErreur ; le journal garde les semaines déjà lues."""
+def familles(origines, interne=GOATCOUNTER_SITE_PHOTO):
+    """Sites d'où viennent les visites, regroupés par famille (Google, Pinterest…)."""
+    groupes = {}
+    for nom, n in origines.items():
+        libelle = famille(nom, interne)
+        if libelle and n > 0:
+            groupes[libelle] = groupes.get(libelle, 0) + n
+    return sorted(groupes.items(), key=lambda f: -f[1])
+
+
+def provenance(base, jeton, debut, fin, chemins_auteur, auteur):
+    """Provenance des visites du site photo et du site d'auteur : celle des pages du site d'auteur
+    (chemins_auteur : leurs numéros) est lue à part, puis retirée du total pour le site photo."""
+    tout = provenances(base, jeton, debut, fin)
+    du_site_auteur = provenances(base, jeton, debut, fin, chemins_auteur) if chemins_auteur else {}
+    photo = {nom: n - du_site_auteur.get(nom, 0) for nom, n in tout.items()}
+    return familles(photo), familles(du_site_auteur, auteur)
+
+
+def semaine_goatcounter(base, jeton, lundi_, maintenant, auteur, connus):
+    """Une semaine de GoatCounter, du lundi au lundi suivant (jusqu'à maintenant pour la semaine en
+    cours) : visites du site photo, clics vers Pexels, visites du site d'auteur ; connus reçoit les
+    numéros des pages du site d'auteur."""
+    debut = datetime.combine(lundi_, datetime.min.time(), timezone.utc)
+    fin = min(debut + timedelta(days=7), maintenant)
+    if fin <= debut:
+        return {"visites": 0, "clics_photos": 0, "clics_suivre": 0, "visites_auteur": 0, "complete": False}
+    vus = chemins_vus(base, jeton, debut, fin)
+    photos, suivre = clics(vus)
+    du_site_auteur = pages_vues(vus, auteur, True)
+    connus.update(h["path_id"] for h in du_site_auteur if "path_id" in h)
+    sur_l_auteur = sum(h.get("count") or 0 for h in du_site_auteur)
+    return {"visites": max(0, visites(base, jeton, debut, fin) - sur_l_auteur), "clics_photos": photos,
+            "clics_suivre": suivre, "visites_auteur": sur_l_auteur, "complete": fin == debut + timedelta(days=7)}
+
+
+def lire_goatcounter(code, jeton, journal, maintenant, auteur=""):
+    """Chiffres de GoatCounter, pour le site photo et, à part, pour le site d'auteur (auteur : son hôte),
+    qui partage le même compte. Semaine par semaine depuis GOATCOUNTER_DEBUT : les semaines finies
+    restent dans le journal, la semaine en cours est relue à chaque passage. Les visites du site d'auteur
+    viennent de la liste des pages, déjà lue pour les clics : aucun appel de plus ; celles du site photo
+    sont le total moins les siennes. Puis les 7 derniers jours : pages les plus vues, photos les plus
+    cliquées, provenance. Lève GoatCounterErreur ; le journal garde les semaines déjà lues."""
     base = GOATCOUNTER_API.format(code=code)
     maintenant = maintenant.replace(minute=0, second=0, microsecond=0)
     semaines = journal.setdefault("semaines", {})
+    # Numéros des pages du site d'auteur vues un jour, pour séparer sa provenance depuis le début.
+    connus = set(journal.get("chemins_auteur") or [])
     lundis, jour = [], GOATCOUNTER_DEBUT
     while jour <= maintenant.date():
         lundis.append(jour)
         jour += timedelta(days=7)
     a_lire = [l for l in lundis if not semaines.get(l.isoformat(), {}).get("complete")]
     for l in a_lire[-GOATCOUNTER_SEMAINES:]:
-        debut = datetime.combine(l, datetime.min.time(), timezone.utc)
-        fin = min(debut + timedelta(days=7), maintenant)
-        if fin <= debut:
-            semaines[l.isoformat()] = {"visites": 0, "clics_photos": 0, "clics_suivre": 0, "complete": False}
-            continue
-        photos, suivre = clics(chemins_vus(base, jeton, debut, fin))
-        semaines[l.isoformat()] = {"visites": visites(base, jeton, debut, fin), "clics_photos": photos,
-                                   "clics_suivre": suivre, "complete": fin == debut + timedelta(days=7)}
+        semaines[l.isoformat()] = semaine_goatcounter(base, jeton, l, maintenant, auteur, connus)
     debut = maintenant - timedelta(days=7)
     vus = chemins_vus(base, jeton, debut, maintenant)
     photos, suivre = clics(vus)
@@ -3849,16 +3917,30 @@ def lire_goatcounter(code, jeton, journal, maintenant):
         trouve = CLIC_PHOTO.match(h.get("path", ""))
         if h.get("event") and trouve and trouve.group(1):
             par_photo[int(trouve.group(1))] = par_photo.get(int(trouve.group(1)), 0) + (h.get("count") or 0)
-    pages = sorted((h for h in vus if not h.get("event")), key=lambda h: -(h.get("count") or 0))[:10]
+    pages, du_site_auteur = pages_vues(vus, auteur), pages_vues(vus, auteur, True)
+    recents = {h["path_id"] for h in du_site_auteur if "path_id" in h}
+    connus |= recents
+    if connus:
+        journal["chemins_auteur"] = sorted(connus)
+    sur_l_auteur = sum(h.get("count") or 0 for h in du_site_auteur)
+    debut_comptage = datetime.combine(GOATCOUNTER_DEBUT, datetime.min.time(), timezone.utc)
+    provenance_7, provenance_7_auteur = provenance(base, jeton, debut, maintenant, recents, auteur)
+    provenance_debut, provenance_debut_auteur = provenance(base, jeton, debut_comptage, maintenant, connus, auteur)
     return {
-        "visites": visites(base, jeton, debut, maintenant),
+        "visites": max(0, visites(base, jeton, debut, maintenant) - sur_l_auteur),
         "clics_photos": photos,
         "clics_suivre": suivre,
         "photos": sorted(par_photo.items(), key=lambda p: (-p[1], -p[0]))[:10],
-        "pages": [(h.get("path", ""), h.get("title") or "", h.get("count") or 0) for h in pages],
-        "provenance": provenance(base, jeton, debut, maintenant),
-        "provenance_debut": provenance(base, jeton, datetime.combine(GOATCOUNTER_DEBUT, datetime.min.time(),
-                                                                     timezone.utc), maintenant),
+        "pages": [(h.get("path", ""), h.get("title") or "", h.get("count") or 0) for h in pages[:10]],
+        "provenance": provenance_7,
+        "provenance_debut": provenance_debut,
+        "auteur": {
+            "hote": auteur,
+            "visites": sur_l_auteur,
+            "pages": [(h.get("path", ""), h.get("title") or "", h.get("count") or 0) for h in du_site_auteur[:10]],
+            "provenance": provenance_7_auteur,
+            "provenance_debut": provenance_debut_auteur,
+        },
     }
 
 
@@ -3889,6 +3971,23 @@ BING_CLE_REFUSEE = 3
 BING_LIMITE = {4, 5}
 BING_SITE = {7, 11, 13, 14}
 DATE_BING = re.compile(r"/Date\((-?\d+)([+-]\d{4})?\)/")
+# Détail gardé dans l'historique, semaine par semaine (semaines complètes), pour chaque site et chaque
+# moteur : les recherches et les pages, DETAIL_LIGNES premières lignes par impressions, et la part hors
+# marque des impressions ; sur les DETAIL_SEMAINES dernières semaines seulement, pour que l'historique,
+# versionné, reste léger. Rien de personnel : des recherches et des chemins de pages.
+DETAIL_LIGNES = 50
+DETAIL_SEMAINES = 26
+# Alertes de référencement (docs/gestion-des-erreurs.md) : un site dont les impressions de la recherche
+# web de Google tombent à zéro sur une semaine complète, alors que la moyenne des quatre précédentes
+# dépassait CHUTE_SEUIL ; une page de l'échantillon (ligne inspecter de [moteurs]) qui sort de l'index.
+# Une alerte ne part qu'au changement d'état, jamais sur un état déjà connu ; le retour est une bonne
+# nouvelle. La tâche Site fait de chacune un ticket GitHub, dont GitHub avertit Karl par courriel.
+CHUTE_SEUIL = 10
+INSPECTION_API = "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect"
+# Alertes du passage, hors du site publié ; écrites seulement quand l'historique, qui garde les états,
+# est enregistré (--enregistrer-historique).
+ALERTES = RACINE / "_alertes" / "alertes.json"
+GUIDE_ALERTES = "blob/main/docs/gestion-des-erreurs.md#alerte-de-référencement"
 
 
 class MoteurErreur(Exception):
@@ -3905,11 +4004,37 @@ def nom_site(adresse):
     return hote[4:] if hote.startswith("www.") else hote
 
 
+def reglage_moteurs(reglages, cle):
+    moteurs = reglages["moteurs"] if reglages.has_section("moteurs") else {}
+    return (moteurs.get(cle) or "").strip()
+
+
 def sites_suivis(reglages):
     """Sites de la rubrique [moteurs] de site.ini, et la propriété Search Console qui les couvre."""
-    moteurs = reglages["moteurs"] if reglages.has_section("moteurs") else {}
-    sites = [s.strip() for s in (moteurs.get("sites") or "").split(",") if s.strip()]
-    return sites, (moteurs.get("search_console") or "").strip()
+    sites = [s.strip() for s in reglage_moteurs(reglages, "sites").split(",") if s.strip()]
+    return sites, reglage_moteurs(reglages, "search_console")
+
+
+def pages_inspectees(reglages):
+    """Pages inspectées chaque nuit (ligne inspecter de [moteurs]), séparées par des virgules."""
+    return [a.strip() for a in reglage_moteurs(reglages, "inspecter").split(",") if a.strip()]
+
+
+def motif_marque(reglages):
+    """Recherches de marque (ligne marque de [moteurs]), sans tenir compte des majuscules ni des accents ;
+    None sans réglage, ou si le motif est illisible."""
+    texte = plier(reglage_moteurs(reglages, "marque"))
+    if not texte:
+        return None
+    try:
+        return re.compile(texte)
+    except re.error:
+        print("site.ini, rubrique [moteurs] : la ligne marque est illisible ; part hors marque non calculée.")
+        return None
+
+
+def de_marque(recherche, motif):
+    return bool(motif and motif.search(plier(recherche)))
 
 
 def aujourdhui_pacifique(maintenant):
@@ -3944,8 +4069,10 @@ def noter_semaines(semaines, jours, premier, dernier, fin, garder_positions=Fals
     lundi_ = premier
     while lundi_ <= dernier:
         dimanche, cle = lundi_ + timedelta(days=6), lundi_.isoformat()
-        ancienne = (semaines.get(cle) or {}).get("position") if garder_positions else None
-        semaines[cle] = {**cumul(jours, lundi_, dimanche, ancienne), "complete": dimanche <= fin}
+        deja = semaines.get(cle) or {}
+        ancienne = deja.get("position") if garder_positions else None
+        # Le détail de la semaine (recherches, pages, part hors marque), lu une fois, reste.
+        semaines[cle] = {**deja, **cumul(jours, lundi_, dimanche, ancienne), "complete": dimanche <= fin}
         lundi_ += timedelta(weeks=1)
 
 
@@ -3954,12 +4081,46 @@ def premieres(lignes, nombre=10):
     return sorted(lignes, key=lambda l: (-l["clics"], -l["impressions"], l["nom"]))[:nombre]
 
 
-def appel_search_console(jeton, propriete, demande):
-    """Une demande à Search Analytics, l'API des performances de Search Console, en lecture seule
-    (1 200 par minute au plus pour un même site). Le jeton ne part que dans l'en-tête
-    Authorization : il n'apparaît ni dans l'adresse ni dans les messages d'erreur."""
+def chemin_page(adresse):
+    """« https://photos.karlforterre.fr/galeries/ » → « /galeries/ » : l'hôte est celui du site."""
+    return urlparse(adresse).path or "/"
+
+
+def lignes_gardees(lignes, nom=str):
+    """Détail d'une semaine pour l'historique : les DETAIL_LIGNES premières lignes par impressions,
+    [recherche ou chemin de la page, clics, impressions, position]."""
+    rangees = sorted(lignes, key=lambda l: (-l["impressions"], -l["clics"], l["nom"]))[:DETAIL_LIGNES]
+    return [[nom(l["nom"]), l["clics"], l["impressions"],
+             None if l["position"] is None else round(l["position"], 1)] for l in rangees]
+
+
+def hors_marque(lignes, motif):
+    """[impressions des recherches hors marque, impressions de toutes les recherches données] ; None sans
+    motif de marque. Google tait les recherches trop rares : la part porte sur celles qu'il donne."""
+    if motif is None:
+        return None
+    return [sum(l["impressions"] for l in lignes if not de_marque(l["nom"], motif)),
+            sum(l["impressions"] for l in lignes)]
+
+
+def elaguer_detail(journal, aujourdhui):
+    """Retire le détail des semaines plus anciennes que les DETAIL_SEMAINES dernières (les totaux restent)."""
+    limite = (lundi(aujourdhui) - timedelta(weeks=DETAIL_SEMAINES)).isoformat()
+    semaines = [s for par_type in (journal.get("google") or {}).values() for t in par_type.values() for s in t.items()]
+    semaines += [s for t in (journal.get("bing") or {}).values() for s in t.items()]
+    for cle, s in semaines:
+        if cle < limite:
+            for champ in ("recherches", "pages", "hors_marque"):
+                s.pop(champ, None)
+
+
+def appel_search_console(jeton, propriete, demande, adresse=None):
+    """Une demande à Search Analytics, l'API des performances de Search Console (1 200 par minute au
+    plus pour un même site), ou, avec adresse, à une autre API de Search Console (inspection d'URL),
+    en lecture seule. Le jeton ne part que dans l'en-tête Authorization : il n'apparaît ni dans
+    l'adresse ni dans les messages d'erreur."""
     requete = urllib.request.Request(
-        SEARCH_CONSOLE_API.format(propriete=quote(propriete, safe="")), method="POST",
+        adresse or SEARCH_CONSOLE_API.format(propriete=quote(propriete, safe="")), method="POST",
         data=json.dumps(demande).encode("utf-8"),
         headers={"Authorization": f"Bearer {jeton}", "Content-Type": "application/json",
                  "User-Agent": "photos.karlforterre.fr (tableau de bord)"})
@@ -3987,14 +4148,35 @@ def appel_search_console(jeton, propriete, demande):
         raise MoteurErreur("Search Console n'a pas répondu.") from None
 
 
-def lire_google(jeton, propriete, sites, journal, aujourdhui):
+def lignes_google(reponse):
+    """Lignes d'une réponse de Search Analytics à une seule dimension (recherche ou page)."""
+    return [{"nom": l["keys"][0], "clics": round(l.get("clicks") or 0), "impressions": round(l.get("impressions") or 0),
+             "position": l.get("position")} for l in reponse.get("rows") or [] if l.get("keys")]
+
+
+def detailler_google(jeton, propriete, filtre, type_, semaines, motif, aujourdhui):
+    """Recherches et pages de chaque semaine complète, parmi les DETAIL_SEMAINES dernières, où le site
+    est apparu : lues une fois pour toutes (deux demandes par semaine), puis gardées dans le journal."""
+    limite = (lundi(aujourdhui) - timedelta(weeks=DETAIL_SEMAINES)).isoformat()
+    for cle, s in sorted(semaines.items()):
+        if cle < limite or not s.get("complete") or not s.get("impressions") or "recherches" in s:
+            continue
+        lues = {dimension: lignes_google(appel_search_console(jeton, propriete, {
+            "startDate": cle, "endDate": (date.fromisoformat(cle) + timedelta(days=6)).isoformat(),
+            "dimensions": [dimension], "type": type_, "dimensionFilterGroups": filtre, "rowLimit": 1000}))
+            for dimension in ("query", "page")}
+        s.update(recherches=lignes_gardees(lues["query"]), pages=lignes_gardees(lues["page"], chemin_page),
+                 hors_marque=hors_marque(lues["query"], motif))
+
+
+def lire_google(jeton, propriete, sites, journal, aujourdhui, motif=None):
     """Search Console, pour chaque site et chaque type de recherche (web, images) : les chiffres de
     chaque jour des MOTEURS_SEMAINES dernières semaines, qui donnent les semaines du journal et les
     PERIODE derniers jours de chiffres définitifs, comparés aux PERIODE jours d'avant ; puis les
-    recherches et les pages qui ont amené le plus de clics sur cette période. La propriété de
-    domaine couvre les deux sites : chacun est lu par le filtre de ses pages, et Google compte alors
-    page par page, comme Search Console filtré par page. Lève MoteurErreur ; le journal garde les
-    semaines déjà lues."""
+    recherches et les pages qui ont amené le plus de clics sur cette période, et le détail de chaque
+    semaine complète (motif : recherches de marque). La propriété de domaine couvre les deux sites :
+    chacun est lu par le filtre de ses pages, et Google compte alors page par page, comme Search
+    Console filtré par page. Lève MoteurErreur ; le journal garde les semaines déjà lues."""
     premier = lundi(aujourdhui) - timedelta(weeks=MOTEURS_SEMAINES)
     lus = {}
     for site in sites:
@@ -4012,18 +4194,15 @@ def lire_google(jeton, propriete, sites, journal, aujourdhui):
             fin = (date.fromisoformat(incomplet) - timedelta(days=1) if incomplet
                    else aujourdhui - timedelta(days=DELAI_GOOGLE))
             # Jusqu'à la semaine d'hier : les chiffres du jour même n'arrivent pas avant le lendemain.
-            noter_semaines(journal.setdefault(hote, {}).setdefault(type_, {}), jours, premier,
-                           lundi(aujourdhui - timedelta(days=1)), fin)
+            semaines = journal.setdefault(hote, {}).setdefault(type_, {})
+            noter_semaines(semaines, jours, premier, lundi(aujourdhui - timedelta(days=1)), fin)
+            detailler_google(jeton, propriete, filtre, type_, semaines, motif, aujourdhui)
             debut = fin - timedelta(days=PERIODE - 1)
             listes = {}
             for dimension in ("query", "page"):
-                reponse = appel_search_console(jeton, propriete, {
+                listes[dimension] = premieres(lignes_google(appel_search_console(jeton, propriete, {
                     "startDate": debut.isoformat(), "endDate": fin.isoformat(), "dimensions": [dimension],
-                    "type": type_, "dimensionFilterGroups": filtre, "rowLimit": 250})
-                listes[dimension] = premieres([
-                    {"nom": l["keys"][0], "clics": round(l.get("clicks") or 0),
-                     "impressions": round(l.get("impressions") or 0), "position": l.get("position")}
-                    for l in reponse.get("rows") or [] if l.get("keys")])
+                    "type": type_, "dimensionFilterGroups": filtre, "rowLimit": 250})))
             lus.setdefault(hote, {})[type_] = {
                 "debut": debut, "fin": fin, "total": cumul(jours, debut, fin),
                 "avant": cumul(jours, debut - timedelta(days=PERIODE), debut - timedelta(days=1)),
@@ -4108,18 +4287,138 @@ def position_moyenne(lignes):
     return round(sum(p * i for _, _, i, p in lignes if p) / poids, 1) if poids else None
 
 
-def lire_bing(cle, sites, journal):
-    """Bing Webmaster Tools, pour chaque site qu'il connaît : clics et impressions de chaque jour,
-    toutes recherches confondues (web, images, Copilot…), qui donnent les semaines du journal et les
-    PERIODE derniers jours ; chiffres de chaque semaine page par page et recherche par recherche (Bing
-    les met à jour chaque semaine), qui donnent la position moyenne et, sur ses quatre dernières
-    semaines, les recherches et les pages qui ont amené le plus de clics. Rend aussi les sites que Bing
-    ne donne pas, avec la raison. Lève MoteurErreur (clé refusée, Bing muet) ; le journal garde les
-    semaines déjà lues."""
+def semaine_de_bing(jour):
+    """Bing date chaque semaine du lendemain de son dernier jour (un samedi pour la semaine du samedi au
+    vendredi, d'après ceux qui se servent de son API) : ses chiffres comptent pour la semaine, du lundi
+    au dimanche, qui contient ce dernier jour."""
+    return lundi(jour - timedelta(days=1))
+
+
+def hote_ligne(ligne):
+    """Hôte de la page d'une ligne de GetPageStats (Bing donne son adresse dans « Query »)."""
+    return nom_site(str(ligne.get("Query") or "")) if isinstance(ligne, dict) else ""
+
+
+def lire_site_bing(cle, semaines, adresse, hote, motif, limite):
+    """Un site suivi, d'après le site Bing de cette adresse (voir lire_bing)."""
+    lignes_pages = appel_bing(cle, "GetPageStats", siteUrl=adresse)
+    if any(hote_ligne(l) not in ("", hote) for l in lignes_pages):
+        # Site Bing de tout le domaine : ses pages disent seules ce qui revient au site suivi ; ses chiffres
+        # de chaque jour et ses recherches, qui mêlent les sites, ne servent pas.
+        echelle = echelle_bing(lignes_pages)
+        tous = semaines_bing(lignes_pages, echelle)
+        pages = semaines_bing([l for l in lignes_pages if hote_ligne(l) == hote], echelle)
+        lu = bing_par_pages(semaines, pages, tous)
+        detailler_bing(semaines, pages, None, motif, limite)
+        return lu
+    trafic = appel_bing(cle, "GetRankAndTrafficStats", siteUrl=adresse)
+    lignes_recherches = appel_bing(cle, "GetQueryStats", siteUrl=adresse)
+    echelle = echelle_bing(lignes_pages + lignes_recherches)
+    pages, recherches = semaines_bing(lignes_pages, echelle), semaines_bing(lignes_recherches, echelle)
+    lu = bing_par_jours(semaines, trafic, pages, recherches)
+    detailler_bing(semaines, pages, recherches, motif, limite)
+    return lu
+
+
+def echelle_bing(lignes):
+    """Échelle des positions de Bing (voir BING_POSITION)."""
+    brutes = [l.get("AvgImpressionPosition") for l in lignes if isinstance(l, dict) and (l.get("Impressions") or 0) > 0]
+    return 1 if any(isinstance(v, (int, float)) and 0 < v < BING_POSITION for v in brutes) else BING_POSITION
+
+
+def bing_par_jours(semaines, trafic, pages, recherches):
+    """Site Bing propre au site suivi : clics et impressions de chaque jour (GetRankAndTrafficStats),
+    position et listes d'après les quatre dernières semaines de pages et de recherches."""
+    jours = {}
+    for l in trafic:
+        jour = jour_bing(l.get("Date")) if isinstance(l, dict) else None
+        if jour:
+            clics, impressions, _ = jours.get(jour, (0, 0, None))
+            jours[jour] = (clics + (l.get("Clicks") or 0), impressions + (l.get("Impressions") or 0), None)
+    lu = {"recherches": [], "pages": []}
+    # Les semaines et les périodes commencent au premier jour que donne Bing : un jour absent n'est
+    # compté comme vide qu'après.
+    if jours:
+        fin = max(jours)
+        noter_semaines(semaines, jours, max(lundi(min(jours)), lundi(fin) - timedelta(weeks=MOTEURS_SEMAINES)),
+                       lundi(fin), fin, garder_positions=True)
+        lu.update(debut=fin - timedelta(days=PERIODE - 1), fin=fin)
+        lu["total"] = cumul(jours, lu["debut"], fin)
+        avant = lu["debut"] - timedelta(days=PERIODE)
+        lu["avant"] = cumul(jours, avant, lu["debut"] - timedelta(days=1)) if min(jours) <= avant else None
+    for jour, lignes in pages.items():
+        semaine, position = semaines.get(semaine_de_bing(jour).isoformat()), position_moyenne(lignes)
+        if semaine is not None and position is not None:
+            semaine["position"] = position
+    dernieres = sorted(pages)[-4:]
+    if "total" in lu:
+        lu["total"]["position"] = position_moyenne([l for j in dernieres for l in pages[j]])
+    lu["pages"] = premieres(regrouper(l for j in dernieres for l in pages[j]))
+    lu["recherches"] = premieres(regrouper(l for j in sorted(recherches)[-4:] for l in recherches[j]))
+    return lu
+
+
+def somme_bing(lignes):
+    return {"clics": sum(l[1] for l in lignes), "impressions": sum(l[2] for l in lignes),
+            "position": position_moyenne(lignes)}
+
+
+def bing_par_pages(semaines, pages, tous):
+    """Site Bing de tout le domaine (karlforterre.fr, qui compte aussi les pages du site photo) : clics,
+    impressions et position de chaque semaine de Bing d'après les seules pages du site suivi (pages :
+    {jour de Bing : lignes}) ; tous : les semaines de Bing pour tout le domaine. Une semaine sans page
+    du site, dans la période que Bing couvre, n'a rien reçu ; les semaines d'après, tirées de chiffres
+    de tout le domaine, sont retirées. Ses recherches ne se séparent pas par site : aucune."""
+    lu = {"recherches": None, "pages": [], "partage": True}
+    jours = sorted(tous)
+    if not jours:
+        return lu
+    par_semaine = {}
+    for jour, lignes in pages.items():
+        par_semaine.setdefault(semaine_de_bing(jour), []).extend(lignes)
+    lundi_, dernier = semaine_de_bing(jours[0]), semaine_de_bing(jours[-1])
+    while lundi_ <= dernier:
+        cle = lundi_.isoformat()
+        semaines[cle] = {**(semaines.get(cle) or {}), **somme_bing(par_semaine.get(lundi_, [])), "complete": True}
+        lundi_ += timedelta(weeks=1)
+    for cle in [c for c in semaines if c > dernier.isoformat()]:
+        del semaines[cle]
+    dernieres, precedentes = jours[-4:], jours[-8:-4]
+    lu.update(debut=dernieres[0] - timedelta(days=7), fin=dernieres[-1] - timedelta(days=1),
+              total=somme_bing([l for j in dernieres for l in pages.get(j, [])]),
+              avant=somme_bing([l for j in precedentes for l in pages.get(j, [])]) if len(precedentes) == 4 else None,
+              pages=premieres(regrouper(l for j in dernieres for l in pages.get(j, []))))
+    return lu
+
+
+def detailler_bing(semaines, pages, recherches, motif, limite):
+    """Pages et recherches de chaque semaine de Bing, gardées dans la semaine du journal qui la contient
+    (parmi les DETAIL_SEMAINES dernières) ; recherches None : Bing ne les sépare pas pour ce site."""
+    for jour in set(pages) | set(recherches or {}):
+        cle = semaine_de_bing(jour).isoformat()
+        if cle < limite or cle not in semaines:
+            continue
+        semaines[cle]["pages"] = lignes_gardees(regrouper(pages.get(jour, [])), chemin_page)
+        if recherches is not None:
+            lignes = regrouper(recherches.get(jour, []))
+            semaines[cle].update(recherches=lignes_gardees(lignes), hors_marque=hors_marque(lignes, motif))
+
+
+def lire_bing(cle, sites, journal, motif=None, aujourdhui=None):
+    """Bing Webmaster Tools, pour chaque site qu'il connaît. Site Bing propre au site suivi : clics et
+    impressions de chaque jour, toutes recherches confondues (web, images, Copilot…), qui donnent les
+    semaines du journal et les PERIODE derniers jours ; chiffres de chaque semaine page par page et
+    recherche par recherche (Bing les met à jour chaque semaine), qui donnent la position moyenne et,
+    sur ses quatre dernières semaines, les recherches et les pages qui ont amené le plus de clics. Site
+    Bing de tout le domaine, qui compte aussi d'autres hôtes : tout d'après ses seules pages du site
+    suivi (bing_par_pages). Garde aussi le détail de chaque semaine (motif : recherches de marque). Rend
+    les sites que Bing ne donne pas, avec la raison. Lève MoteurErreur (clé refusée, Bing muet) ; le
+    journal garde les semaines déjà lues."""
     connus = {}
     for s in appel_bing(cle, "GetUserSites"):
         if isinstance(s, dict) and isinstance(s.get("Url"), str):
             connus.setdefault(nom_site(s["Url"]), []).append(s)
+    limite = (lundi(aujourdhui or date.today()) - timedelta(weeks=DETAIL_SEMAINES)).isoformat()
     lus, manquants = {}, {}
     for site in sites:
         hote = nom_site(site)
@@ -4128,58 +4427,20 @@ def lire_bing(cle, sites, journal):
         if not verifies:
             manquants[hote] = "pas encore vérifié" if hote in connus else "absent"
             continue
-        adresse = verifies[0]["Url"]
         try:
-            trafic = appel_bing(cle, "GetRankAndTrafficStats", siteUrl=adresse)
-            lignes_pages = appel_bing(cle, "GetPageStats", siteUrl=adresse)
-            lignes_recherches = appel_bing(cle, "GetQueryStats", siteUrl=adresse)
+            lus[hote] = lire_site_bing(cle, journal.setdefault(hote, {}), verifies[0]["Url"], hote, motif, limite)
         except MoteurErreur as erreur:
             if erreur.code not in BING_SITE:
                 raise
             manquants[hote] = "refusé"
-            continue
-        jours = {}
-        for l in trafic:
-            jour = jour_bing(l.get("Date")) if isinstance(l, dict) else None
-            if jour:
-                clics, impressions, _ = jours.get(jour, (0, 0, None))
-                jours[jour] = (clics + (l.get("Clicks") or 0), impressions + (l.get("Impressions") or 0), None)
-        brutes = [l.get("AvgImpressionPosition") for l in lignes_pages + lignes_recherches
-                  if isinstance(l, dict) and (l.get("Impressions") or 0) > 0]
-        echelle = 1 if any(isinstance(v, (int, float)) and 0 < v < BING_POSITION for v in brutes) else BING_POSITION
-        pages, recherches = semaines_bing(lignes_pages, echelle), semaines_bing(lignes_recherches, echelle)
-        semaines = journal.setdefault(hote, {})
-        lu = {"recherches": [], "pages": []}
-        # Les semaines et les périodes commencent au premier jour que donne Bing : un jour absent n'est
-        # compté comme vide qu'après.
-        if jours:
-            fin = max(jours)
-            noter_semaines(semaines, jours, max(lundi(min(jours)), lundi(fin) - timedelta(weeks=MOTEURS_SEMAINES)),
-                           lundi(fin), fin, garder_positions=True)
-            lu.update(debut=fin - timedelta(days=PERIODE - 1), fin=fin)
-            lu["total"] = cumul(jours, lu["debut"], fin)
-            avant = lu["debut"] - timedelta(days=PERIODE)
-            lu["avant"] = cumul(jours, avant, lu["debut"] - timedelta(days=1)) if min(jours) <= avant else None
-        # Bing date chaque semaine du lendemain de son dernier jour (un samedi pour la semaine du samedi
-        # au vendredi, d'après ceux qui se servent de son API) : sa position compte pour la semaine, du
-        # lundi au dimanche, qui contient ce dernier jour.
-        for jour, lignes in pages.items():
-            semaine, position = semaines.get(lundi(jour - timedelta(days=1)).isoformat()), position_moyenne(lignes)
-            if semaine is not None and position is not None:
-                semaine["position"] = position
-        dernieres = sorted(pages)[-4:]
-        if "total" in lu:
-            lu["total"]["position"] = position_moyenne([l for j in dernieres for l in pages[j]])
-        lu["pages"] = premieres(regrouper(l for j in dernieres for l in pages[j]))
-        lu["recherches"] = premieres(regrouper(l for j in sorted(recherches)[-4:] for l in recherches[j]))
-        lus[hote] = lu
     return lus, manquants
 
 
 def moteurs_non_lus(reglages):
     sites, propriete = sites_suivis(reglages)
     return {"sites": sites, "propriete": propriete, "google": None, "bing": None, "manquants": {},
-            "erreur_google": None, "erreur_bing": None}
+            "erreur_google": None, "erreur_bing": None, "inspecter": pages_inspectees(reglages),
+            "erreur_inspection": None, "alertes": [], "marque": motif_marque(reglages)}
 
 
 def inattendue(nom, erreur):
@@ -4189,17 +4450,166 @@ def inattendue(nom, erreur):
     return f"{nom} a répondu d'une façon inattendue : à signaler à une session Claude."
 
 
-def lire_moteurs(reglages, journal, maintenant):
-    """Google et Bing, s'ils sont reliés : chiffres lus (ou None) et message d'erreur éventuel."""
+def etat_inspection(reponse, ancien, jour):
+    """État d'une page d'après l'API d'inspection d'URL. Indexée : verdict PASS (« Valide ») ; non
+    indexée : NEUTRAL (« Exclue ») ou FAIL (« Erreur ») ; sinon, l'état précédent reste. depuis : jour
+    du dernier changement d'état."""
+    resultat = reponse.get("inspectionResult") or {}
+    index = resultat.get("indexStatusResult") or {}
+    verdict = index.get("verdict") or "VERDICT_UNSPECIFIED"
+    indexee = {"PASS": True, "NEUTRAL": False, "FAIL": False}.get(verdict, ancien.get("indexee"))
+    return {"verdict": verdict, "couverture": index.get("coverageState") or "",
+            "exploration": index.get("lastCrawlTime"), "canonique": index.get("googleCanonical"),
+            "lien": resultat.get("inspectionResultLink"), "indexee": indexee, "date": jour,
+            "depuis": ancien["depuis"] if ancien.get("depuis") and ancien.get("indexee") == indexee else jour}
+
+
+def inspecter(jeton, propriete, adresses, journal, jour):
+    """Inspection d'URL de Search Console pour chaque page de l'échantillon (2 000 par jour et par
+    propriété au plus ; une par page et par passage) : verdict, état de couverture, dernière
+    exploration, page canonique choisie par Google, gardés dans le journal avec leur date. Rend les
+    changements d'état [(adresse, ancien, nouveau)] et l'erreur qui a arrêté l'inspection : les pages
+    déjà inspectées gardent leur nouvel état, et leurs changements partent quand même."""
+    for adresse in [a for a in journal if a not in adresses]:
+        del journal[adresse]  # page retirée de l'échantillon
+    changements = []
+    for adresse in adresses:
+        try:
+            reponse = appel_search_console(jeton, propriete, {"inspectionUrl": adresse, "siteUrl": propriete,
+                                                              "languageCode": "fr-FR"}, INSPECTION_API)
+            ancien = journal.get(adresse) or {}
+            nouveau = etat_inspection(reponse, ancien, jour)
+        except MoteurErreur as erreur:
+            return changements, str(erreur)
+        except (KeyError, TypeError, ValueError, AttributeError) as erreur:
+            return changements, inattendue("L'inspection d'URL de Search Console", erreur)
+        journal[adresse] = nouveau
+        if isinstance(ancien.get("indexee"), bool) and isinstance(nouveau["indexee"], bool) \
+                and ancien["indexee"] != nouveau["indexee"]:
+            changements.append((adresse, ancien, nouveau))
+    return changements, None
+
+
+def etat_google(semaines, precedent):
+    """État d'un site dans la recherche web de Google, d'après sa dernière semaine complète : « visible »
+    s'il y est apparu ; « chute » s'il n'y est pas apparu alors que la moyenne des quatre semaines
+    précédentes dépassait CHUTE_SEUIL, ou depuis une chute ; « absent » sinon (site jamais vraiment
+    apparu). None tant qu'aucune semaine n'est complète."""
+    completes = [c for c in sorted(semaines) if semaines[c].get("complete")]
+    if not completes:
+        return None
+    avant = [semaines[c].get("impressions") or 0 for c in completes[-5:-1]]
+    moyenne = sum(avant) / len(avant) if avant else 0
+    impressions = semaines[completes[-1]].get("impressions") or 0
+    etat = ("visible" if impressions else "chute" if precedent == "chute" or moyenne > CHUTE_SEUIL else "absent")
+    return {"etat": etat, "semaine": completes[-1], "impressions": impressions, "moyenne": round(moyenne, 1)}
+
+
+def ticket(titre, paragraphes_, fermer=None):
+    """Alerte pour la tâche Site : titre et corps (Markdown) du ticket GitHub ; fermer : titre du ticket
+    d'alerte que cette bonne nouvelle ferme, s'il est encore ouvert."""
+    pied = ("Ce ticket a été ouvert par la tâche Site, qui relit Google chaque nuit ; GitHub vous en prévient "
+            "par courriel. Une alerte se ferme toute seule, avec un message, quand tout rentre dans l'ordre ; "
+            "vous pouvez aussi la fermer vous-même (**Close issue**). En détail : [Que faire quand une alerte "
+            f"arrive]({DEPOT}/{GUIDE_ALERTES}), rubrique « Alerte de référencement ».")
+    return {"titre": titre, "corps": "\n\n".join([*paragraphes_, pied]), **({"fermer": fermer} if fermer else {})}
+
+
+def titre_chute(hote):
+    return f"Alerte référencement : {hote} a disparu de Google"
+
+
+def titre_desindexee(adresse):
+    return f"Alerte référencement : Google n'indexe plus {adresse}"
+
+
+def alerte_google(hote, ancien, nouveau, tableau):
+    """Ticket d'un changement d'état d'un site dans Google (etat_google), ou None."""
+    semaine = date_fr(date.fromisoformat(nouveau["semaine"]))
+    if nouveau["etat"] == "chute" and ancien.get("etat") != "chute":
+        return ticket(titre_chute(hote), [
+            f"**Ce qui se passe.** La semaine du {semaine}, les pages de {hote} ne sont apparues aucune fois dans "
+            "la recherche web de Google, alors qu'elles y apparaissaient en moyenne "
+            f"{chiffre(round(nouveau['moyenne']), 'fr')} fois par semaine les quatre semaines d'avant. Google les a "
+            "sans doute retirées de ses résultats.",
+            f"**Que faire.**\n\n1. Ouvrir le [tableau de bord]({tableau}), rubrique « Moteurs de recherche » : il "
+            "dit, pour quelques pages inspectées chaque nuit, si Google les garde.\n2. Dans [Search Console]"
+            "(https://search.google.com/search-console), ouvrir **Indexation** → **Pages**, et faire une capture "
+            "d'écran.\n3. Confier ce ticket et la capture à une session Claude. D'ici là, ne rien changer au site, "
+            "et ne pas cliquer sur « Valider la correction »."])
+    if nouveau["etat"] == "visible" and ancien.get("etat") == "chute":
+        return ticket(f"Bonne nouvelle : {hote} réapparaît dans Google", [
+            f"La semaine du {semaine}, les pages de {hote} sont apparues {chiffre(nouveau['impressions'], 'fr')} "
+            "fois dans la recherche web de Google, après une absence. Rien à faire."], titre_chute(hote))
+    return None
+
+
+def alerte_page(adresse, ancien, nouveau, propriete):
+    """Ticket d'une page de l'échantillon sortie de l'index de Google, ou revenue."""
+    lien = nouveau.get("lien") or ("https://search.google.com/search-console/inspect?resource_id="
+                                   + quote(propriete, safe="") + "&id=" + quote(adresse, safe=""))
+    etat = f" (« {nouveau['couverture']} »)" if nouveau.get("couverture") else ""
+    if nouveau["indexee"]:
+        return ticket(f"Bonne nouvelle : Google indexe de nouveau {adresse}", [
+            f"Cette nuit, l'inspection d'URL de Search Console dit que Google a de nouveau cette page dans son "
+            f"index{etat}. Rien à faire."], titre_desindexee(adresse))
+    exploration = (f" Google l'a lue pour la dernière fois le {date_fr(date.fromisoformat(nouveau['exploration'][:10]))}."
+                   if nouveau.get("exploration") else "")
+    return ticket(titre_desindexee(adresse), [
+        f"**Ce qui se passe.** Cette nuit, l'inspection d'URL de Search Console dit que Google n'a plus cette page "
+        f"dans son index{etat}, alors qu'elle y était au passage du {date_fr(date.fromisoformat(ancien['date']))}."
+        + exploration,
+        f"**Que faire.**\n\n1. [Ouvrir l'inspection de cette page dans Search Console]({lien}).\n2. Pour une page "
+        "importante (accueil, galeries, mémoire) : cliquer sur **Demander une indexation**. Google n'en accepte que "
+        "quelques-unes par jour.\n3. Si plusieurs pages tombent la même nuit, ou si ce ticket est encore ouvert "
+        "dans une semaine, le confier à une session Claude, avec une capture d'écran de l'inspection."])
+
+
+def alertes_moteurs(resultat, journal, changements, jour, tableau):
+    """Alertes du passage, aux seuls changements d'état : chute ou retour d'un site dans Google (quand
+    Google a été lu), pages de l'échantillon sorties de l'index ou revenues. La première nuit, sans état
+    précédent, n'en donne aucune."""
+    alertes = []
+    if resultat["google"] is not None:
+        etats = journal.setdefault("etats", {})
+        for site in resultat["sites"]:
+            hote = nom_site(site)
+            ancien = etats.get(hote) or {}
+            nouveau = etat_google(((journal.get("google") or {}).get(hote) or {}).get("web") or {}, ancien.get("etat"))
+            if not nouveau:
+                continue
+            nouveau["depuis"] = ancien["depuis"] if ancien.get("etat") == nouveau["etat"] and ancien.get("depuis") else jour
+            etats[hote] = nouveau
+            if ancien:
+                alertes.append(alerte_google(hote, ancien, nouveau, tableau))
+    alertes += [alerte_page(adresse, ancien, nouveau, resultat["propriete"]) for adresse, ancien, nouveau in changements]
+    return [a for a in alertes if a]
+
+
+def ecrire_alertes(alertes):
+    """Alertes du passage (_alertes/alertes.json), que la tâche Site change en tickets GitHub ; aucun
+    fichier sans alerte."""
+    if ALERTES.exists():
+        ALERTES.unlink()
+    if alertes:
+        ALERTES.parent.mkdir(parents=True, exist_ok=True)
+        ALERTES.write_text(json.dumps(alertes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def lire_moteurs(reglages, journal, maintenant, tableau=""):
+    """Google et Bing, s'ils sont reliés : chiffres lus (ou None), messages d'erreur éventuels, état des
+    pages inspectées et alertes du passage (tableau : adresse du tableau de bord, pour les tickets)."""
     resultat = moteurs_non_lus(reglages)
     sites, propriete = resultat["sites"], resultat["propriete"]
+    motif, aujourdhui = resultat["marque"], aujourdhui_pacifique(maintenant)
+    changements = []
     jeton = os.environ.get("SEARCH_CONSOLE_JETON", "").strip()
     if jeton and not propriete:
         resultat["erreur_google"] = "Aucune propriété Search Console dans site.ini (rubrique [moteurs], réglage search_console)."
     elif jeton and sites:
         try:
-            resultat["google"] = lire_google(jeton, propriete, sites, journal.setdefault("google", {}),
-                                             aujourdhui_pacifique(maintenant))
+            resultat["google"] = lire_google(jeton, propriete, sites, journal.setdefault("google", {}), aujourdhui,
+                                             motif)
         except MoteurErreur as erreur:
             resultat["erreur_google"] = str(erreur)
         except (KeyError, IndexError, TypeError, ValueError, AttributeError) as erreur:
@@ -4210,14 +4620,20 @@ def lire_moteurs(reglages, journal, maintenant):
             "Google a refusé la clé du secret SEARCH_CONSOLE_CLE : clé supprimée ou mal copiée, API « IAM Service "
             "Account Credentials » non activée, ou rôle « Créateur de jetons du compte de service » manquant (mode "
             "d'emploi, étapes A2 à A4 ; détail dans le journal de la tâche Site).")
+    if jeton and propriete and resultat["inspecter"]:
+        changements, resultat["erreur_inspection"] = inspecter(
+            jeton, propriete, resultat["inspecter"], journal.setdefault("inspection", {}), maintenant.date().isoformat())
     cle = os.environ.get("BING_WEBMASTER_CLE", "").strip()
     if cle and sites:
         try:
-            resultat["bing"], resultat["manquants"] = lire_bing(cle, sites, journal.setdefault("bing", {}))
+            resultat["bing"], resultat["manquants"] = lire_bing(cle, sites, journal.setdefault("bing", {}), motif,
+                                                                aujourdhui)
         except MoteurErreur as erreur:
             resultat["erreur_bing"] = str(erreur)
         except (KeyError, IndexError, TypeError, ValueError, AttributeError) as erreur:
             resultat["erreur_bing"] = inattendue("Bing Webmaster Tools", erreur)
+    elaguer_detail(journal, aujourdhui)
+    resultat["alertes"] = alertes_moteurs(resultat, journal, changements, maintenant.date().isoformat(), tableau)
     return resultat
 
 
@@ -4417,9 +4833,121 @@ def tableau_resume(sources):
             f"<tbody>{corps}</tbody></table></div>")
 
 
+def semaines_detail(semaines):
+    """Les quatre dernières semaines, jusqu'à la dernière complète (ou, si son détail n'est pas encore lu,
+    la dernière qui a le sien) : [(lundi, semaine ou {})], de la plus ancienne à la plus récente ; rien
+    tant qu'aucune semaine n'a de détail."""
+    completes = [c for c in sorted(semaines) if semaines[c].get("complete")]
+    lues = [c for c in completes if "pages" in semaines[c]]
+    if not lues:
+        return []
+    derniere = semaines[completes[-1]]
+    fin = date.fromisoformat(completes[-1] if "pages" in derniere or not derniere.get("impressions") else lues[-1])
+    return [(fin - timedelta(weeks=i), semaines.get((fin - timedelta(weeks=i)).isoformat()) or {}) for i in range(3, -1, -1)]
+
+
+def part_hors_marque(semaines):
+    """Cellule de la part hors marque sur quatre semaines (semaines_detail) : « 62 % », avec les
+    impressions des recherches données ; « — » sans chiffres."""
+    parts = [s["hors_marque"] for _, s in semaines if s.get("hors_marque")]
+    total = sum(t for _, t in parts)
+    if not total:
+        return "—"
+    return (f"{round(sum(h for h, _ in parts) / total * 100)} %"
+            f'<span class="tb-sous">sur {chiffre(total, "fr")} impression{"s" if total > 1 else ""}</span>')
+
+
+def recherches_semaine(semaine, motif, partage=False, nombre=15):
+    """Recherches d'une semaine (détail de l'historique), les recherches de marque signalées ; partage :
+    site Bing de tout le domaine, dont les recherches ne se séparent pas par site."""
+    if partage:
+        return ('<p class="tb-doux">Bing ne sépare pas les recherches de ce site : son site Bing couvre tout le '
+                "domaine.</p>")
+    if not semaine.get("recherches"):
+        return "<p class=\"tb-doux\">Aucune cette semaine-là.</p>"
+    return tableau_chiffres(["Recherche", "#Clics", "#Impressions", "~#Position"], [
+        [e(nom) + (' <span class="tb-sous">marque</span>' if de_marque(nom, motif) else ""), valeur(clics),
+         valeur(impressions), decimale(position)] for nom, clics, impressions, position in semaine["recherches"][:nombre]],
+        "tb-liste")
+
+
+def bloc_recherches(sources, motif):
+    """Part hors marque des quatre dernières semaines et recherches de la dernière, source par source
+    (titre, semaines du journal)."""
+    lignes, cases = [], []
+    for titre, semaines in sources:
+        quatre = semaines_detail(semaines)
+        if not quatre:
+            continue
+        debut, fin = quatre[0][0], quatre[-1][0] + timedelta(days=6)
+        lignes.append([e(titre), part_hors_marque(quatre),
+                       f"du {date_fr(debut, courte=True)} au {date_fr(fin, courte=True, annee=True)}"])
+        # Seules les semaines d'un site Bing de tout le domaine ont leurs pages sans leurs recherches.
+        partage = any("pages" in s and "recherches" not in s for s in semaines.values())
+        cases.append(case(f"{titre}, semaine du {date_fr(quatre[-1][0], courte=True)}",
+                          recherches_semaine(quatre[-1][1], motif, partage)))
+    if not lignes:
+        return ""
+    return ('<h4>Recherches hors marque, quatre dernières semaines</h4>'
+            + tableau_chiffres(["Source", "#Hors marque", "~Semaines"], lignes)
+            + '<p class="tb-note">Part des impressions venues de recherches qui ne nomment ni Karl Forterre ni ses '
+            "livres (ligne marque de site.ini) : des inconnus qui trouvent le site. Elle porte sur les recherches "
+            "que donne le moteur ; Google tait les plus rares.</p>"
+            '<h4>Les recherches de la dernière semaine</h4><div class="tb-trio">' + "".join(cases) + "</div>")
+
+
+def etat_page(etat):
+    """Cellule d'état d'une page inspectée : indexée ou non, avec l'état de couverture que donne Google et,
+    s'il en a choisi une autre, la page qu'il lui préfère."""
+    libelle = {True: "Indexée", False: "Non indexée"}.get(etat.get("indexee"), "Inconnu")
+    precision = e(etat.get("couverture") or "")
+    canonique = etat.get("canonique")
+    if canonique and canonique.rstrip("/") != (etat.get("adresse") or "").rstrip("/"):
+        precision += f" ; Google lui préfère {e(canonique)}"
+    return f'<strong>{libelle}</strong>' + (f'<span class="tb-sous">{precision}</span>' if precision else "")
+
+
+def jour_court(texte):
+    """« 2026-12-03T10:15:00Z » → « 3 déc. 2026 » ; « — » sans date."""
+    try:
+        return date_fr(date.fromisoformat((texte or "")[:10]), courte=True, annee=True)
+    except ValueError:
+        return "—"
+
+
+def bloc_inspection(moteurs, inspection, etats):
+    """Pages de l'échantillon, inspectées chaque nuit par l'API d'inspection d'URL de Search Console, et
+    sites tombés de Google : ce qui donne l'alerte en un ou deux jours."""
+    blocs = [f'<p class="tb-alerte">{e(hote)} n\'apparaît plus dans la recherche web de Google depuis la semaine du '
+             f'{date_fr(date.fromisoformat(etat["semaine"]))} : un ticket d\'alerte est ouvert sur GitHub '
+             f'({lien_depot(GUIDE_ALERTES, "que faire")}).</p>'
+             for hote, etat in sorted(etats.items()) if etat.get("etat") == "chute"]
+    if not moteurs["inspecter"]:
+        return "".join(blocs)
+    lignes = []
+    for adresse in moteurs["inspecter"]:
+        etat = dict(inspection.get(adresse) or {}, adresse=adresse)
+        lien = f'<a href="{e(adresse)}">{e(chemin_page(adresse))}</a><span class="tb-sous">{e(nom_site(adresse))}</span>'
+        if "date" not in etat:
+            lignes.append([lien, '<span class="tb-doux">pas encore inspectée</span>', "", "", ""])
+            continue
+        lignes.append([lien, etat_page(etat), jour_court(etat.get("depuis")), jour_court(etat.get("exploration")),
+                       jour_court(etat.get("date"))])
+    blocs.append("<h3>Pages inspectées chaque nuit</h3>"
+                 + tableau_chiffres(["Page", "État dans Google", "~Depuis", "~Dernière lecture par Google",
+                                     "~Inspectée le"], lignes, "tb-liste")
+                 + '<p class="tb-note">Inspection d\'URL de Search Console, chaque nuit (ligne inspecter de site.ini). '
+                 "Quand une page sort de l'index de Google, ou qu'un site n'y apparaît plus de toute une semaine, la "
+                 "tâche Site ouvre un ticket sur GitHub, qui prévient par courriel ; un autre message suit son retour. "
+                 + f'<a href="{DEPOT}/issues?q=label%3Aalerte-referencement">Les alertes sur GitHub</a>.</p>')
+    return "".join(blocs)
+
+
 def section_moteurs(g, moteurs, journal, par_id):
-    """Rubrique « Moteurs de recherche » : pour chaque site, Google (recherche web et images à part) et
-    Bing côte à côte. Rend son HTML et les rappels : moteur non relié ou refusé, site absent de Bing."""
+    """Rubrique « Moteurs de recherche » : en tête, les pages inspectées chaque nuit et les sites tombés de
+    Google ; puis, pour chaque site, Google (recherche web et images à part) et Bing côte à côte, avec la
+    part hors marque et les recherches de la dernière semaine. Rend son HTML et les rappels : moteur non
+    relié ou refusé, site absent de Bing."""
     rappels, alertes = [], []
     google, bing, manquants = moteurs["google"], moteurs["bing"], moteurs["manquants"]
     journal_google, journal_bing = journal.get("google", {}), journal.get("bing", {})
@@ -4441,6 +4969,10 @@ def section_moteurs(g, moteurs, journal, par_id):
         elif not deja:
             rappels.append(f"{nom} n'est pas encore relié au tableau de bord : il lui faut {quoi}, rangée dans le "
                            f"secret {secret} du dépôt ({mode}).")
+    inspection = journal.get("inspection", {})
+    if moteurs["erreur_inspection"]:
+        (alertes if inspection else rappels).append(
+            lier(moteurs["erreur_inspection"]) + (" États du dernier passage réussi." if inspection else ""))
     raisons = {"absent": "absent de Bing Webmaster Tools", "pas encore vérifié": "pas encore vérifié dans Bing Webmaster Tools",
                "refusé": "refusé par Bing, qui ne le dit pas vérifié"}
     for hote, raison in manquants.items():
@@ -4466,7 +4998,9 @@ def section_moteurs(g, moteurs, journal, par_id):
         bloc = [f'<h3 class="tb-site">{e(hote)}</h3><h4>Les 28 derniers jours</h4>' + tableau_resume(sources)
                 + '<p class="tb-note">Sous chaque chiffre, l\'écart avec les 28 jours d\'avant. Google : chiffres '
                 "définitifs, en journées de Californie ; Bing : toutes recherches confondues (web, images, vidéos, "
-                "actualités, Copilot).</p>"]
+                "actualités, Copilot)"
+                + (f", d'après les seules pages de {e(hote)} et semaine par semaine : son site Bing couvre tout le "
+                   "domaine" if (b_lu or {}).get("partage") else "") + ".</p>"]
 
         # Clics par semaine : Google (web et images) et Bing côte à côte.
         par_type = {type_: semaines_montrees(g_semaines.get(type_, {})) for type_ in TYPES_GOOGLE}
@@ -4500,7 +5034,9 @@ def section_moteurs(g, moteurs, journal, par_id):
             lues = [c for c in colonnes if c[3]]
             if lues:
                 bloc.append('<h4>Les 10 recherches qui amènent le plus de clics</h4><div class="tb-trio">'
-                            + "".join(case(titre, tableau_premieres(lu.get("recherches"), "Recherche", e))
+                            + "".join(case(titre, tableau_premieres(lu.get("recherches"), "Recherche", e)
+                                           if not lu.get("partage") else '<p class="tb-doux">Bing ne sépare pas les '
+                                           "recherches de ce site : son site Bing couvre tout le domaine.</p>")
                                       for titre, _, _, lu in lues) + "</div>")
                 bloc.append('<h4>Les 10 pages qui amènent le plus de clics</h4><div class="tb-trio">'
                             + "".join(case(titre, tableau_premieres(lu.get("pages"), "Page",
@@ -4509,10 +5045,14 @@ def section_moteurs(g, moteurs, journal, par_id):
                 bloc.append('<p class="tb-note">Google : sur les 28 derniers jours ; Bing : sur les quatre dernières '
                             "semaines qu'il a comptées. Google tait les recherches trop rares, pour préserver "
                             "l'anonymat de ceux qui les font.</p>")
+        bloc.append(bloc_recherches([(titre, g_semaines.get(type_, {})) for type_, titre in TYPES_GOOGLE.items()]
+                                    + [("Bing", journal_bing.get(hote, {}))], moteurs["marque"]))
         blocs.append("".join(bloc))
 
-    if blocs:
-        corps = "".join(f'<p class="tb-alerte">{a}</p>' for a in alertes) + "".join(blocs)
+    surveillance = bloc_inspection(moteurs, inspection, journal.get("etats", {})) if (
+        inspection or journal_google or google) else ""
+    if blocs or surveillance:
+        corps = "".join(f'<p class="tb-alerte">{a}</p>' for a in alertes) + surveillance + "".join(blocs)
     else:
         corps = ("<p>Les apparitions et les clics des deux sites dans Google et dans Bing s'affichent ici dès que "
                  "Search Console et Bing Webmaster Tools sont reliés au tableau de bord (" + mode + ") ; en attendant, "
@@ -4525,6 +5065,42 @@ def section_moteurs(g, moteurs, journal, par_id):
               "et les impressions que donne Bing comptent déjà ceux de Copilot.</p>")
     return ('<section class="tb-section" id="moteurs" aria-labelledby="t-moteurs">'
             '<h2 id="t-moteurs">Moteurs de recherche</h2>' + corps + "</section>"), rappels
+
+
+def section_site_auteur(g, gc, semaines_gc, code):
+    """Rubrique « Site d'auteur » : visites de karlforterre.fr, que le même compte GoatCounter compte à
+    part (chemins préfixés de son hôte)."""
+    hote = nom_site(g.site.get("site_personnel", "")) or "karlforterre.fr"
+    auteur = (gc or {}).get("auteur") or {}
+    semaines = [(date.fromisoformat(s), v) for s, v in semaines_gc if "visites_auteur" in v]
+    debut = next((i for i, (_, v) in enumerate(semaines) if v["visites_auteur"]), None)
+    blocs = []
+    if auteur.get("visites") or debut is not None:
+        semaines = semaines[debut or 0:]
+        if gc:
+            blocs.append('<div class="tb-tuiles">' + tuile("Visites, 7 derniers jours", auteur.get("visites")) + "</div>")
+        if semaines:
+            blocs.append('<div class="tb-graphes">' + graphe("Visites par semaine", [(j, v["visites_auteur"]) for j, v in semaines],
+                                                           colonnes=True, note="semaine en cours incomplète") + "</div>")
+            blocs.append('<h3>Semaine après semaine</h3>' + tableau_chiffres(["Semaine du", "#Visites"], [
+                [date_fr(j, courte=True, annee=True) + ("" if v.get("complete") else " (en cours)"),
+                 valeur(v["visites_auteur"])] for j, v in reversed(semaines)]))
+        if gc:
+            blocs.append('<div class="tb-colonnes-texte"><div><h3>Provenance, 7 derniers jours</h3>'
+                         + tableau_chiffres(["Venues de", "#Visites"], [[e(f), valeur(n)] for f, n in auteur["provenance"]])
+                         + '</div><div><h3>Provenance depuis le début du compteur</h3>'
+                         + tableau_chiffres(["Venues de", "#Visites"],
+                                            [[e(f), valeur(n)] for f, n in auteur["provenance_debut"]])
+                         + '</div><div><h3>Pages les plus vues, 7 derniers jours</h3>'
+                         + tableau_chiffres(["Page", "#Visites"], [
+                             [f'<a href="https://{e(p)}">{e(t or p)}</a>', valeur(n)] for p, t, n in auteur["pages"]])
+                         + "</div></div>")
+    else:
+        blocs.append(f"<p>Les visites de {e(hote)} s'affichent ici dès que son compteur GoatCounter est posé, sur le "
+                     f"même compte que le site photo ({e(code) or 'karlforterre'}.goatcounter.com), et que le tableau "
+                     "de bord est relié à GoatCounter.</p>")
+    return (f'<section class="tb-section" id="auteur" aria-labelledby="t-auteur"><h2 id="t-auteur">Site d\'auteur '
+            f'<span class="tb-sous">{e(hote)}</span></h2>' + "".join(blocs) + "</section>")
 
 
 def page_tableau(g, releve, historique, gc, erreur_gc, par_id, fiches, maintenant, moteurs=None):
@@ -4739,6 +5315,8 @@ def page_tableau(g, releve, historique, gc, erreur_gc, par_id, fiches, maintenan
                         f'en attendant, ils se lisent sur <a href="https://{e(code)}.goatcounter.com">{e(code)}.goatcounter.com</a>.</p>'
                         "</section>")
 
+    section_auteur = section_site_auteur(g, gc, semaines_gc, code)
+
     # Moteurs de recherche : Google Search Console et Bing Webmaster Tools, pour les deux sites.
     moteurs = moteurs or moteurs_non_lus(g.reglages)
     section_recherche, rappels_moteurs = section_moteurs(g, moteurs, historique.get("moteurs", {}), par_id)
@@ -4796,9 +5374,10 @@ def page_tableau(g, releve, historique, gc, erreur_gc, par_id, fiches, maintenan
            if rappels else "")
         + '<nav class="tb-sommaire" aria-label="Sections"><a href="#pexels">Pexels</a>'
         + ('<a href="#photos">Photos</a><a href="#toutes">Toutes les photos</a>' if releve else "")
-        + '<a href="#site">Site photo</a><a href="#moteurs">Moteurs de recherche</a><a href="#pinterest">Pinterest</a>'
+        + '<a href="#site">Site photo</a><a href="#auteur">Site d\'auteur</a><a href="#moteurs">Moteurs de recherche</a>'
+        '<a href="#pinterest">Pinterest</a>'
         '<a href="#ia">Assistants IA</a><a href="#detail">Détail</a></nav></section>'
-        + section_pexels + section_photos + section_site + section_recherche
+        + section_pexels + section_photos + section_site + section_auteur + section_recherche
         + '<section class="tb-section" id="pinterest" aria-labelledby="t-pinterest"><h2 id="t-pinterest">Pinterest</h2>'
         + section_pinterest + "</section>"
         + '<section class="tb-section" id="ia" aria-labelledby="t-ia"><h2 id="t-ia">Assistants IA</h2>'
@@ -5262,12 +5841,16 @@ def main():
     code_gc = reglages["site"].get("goatcounter", "").strip()
     if jeton and code_gc:
         try:
-            gc = lire_goatcounter(code_gc, jeton, historique["goatcounter"], maintenant)
+            gc = lire_goatcounter(code_gc, jeton, historique["goatcounter"], maintenant,
+                                  nom_site(reglages["site"].get("site_personnel", "")))
         except GoatCounterErreur as erreur:
             erreur_gc = str(erreur)
-    moteurs = lire_moteurs(reglages, historique["moteurs"], maintenant)
+    moteurs = lire_moteurs(reglages, historique["moteurs"], maintenant,
+                           adr.absolue(adr.chemin("fr", "tableau")) + "#moteurs")
     if args.enregistrer_historique:
         enregistrer_historique(historique)
+        # Les alertes ne partent qu'avec l'historique qui garde les états : une seule fois chacune.
+        ecrire_alertes(moteurs["alertes"])
     rappels = page_tableau(g, releve, historique, gc, erreur_gc, par_id, fiches, maintenant, moteurs)
     a_faire, validees, ecartees = ecrire_publications(adr, maintenant)
     # IndexNow : la clé, publique, est publiée à la racine du site ; les moteurs y vérifient
@@ -5309,6 +5892,13 @@ def main():
         etat = (f"{len(lus)} site(s) lu(s)" + (f", sans chiffres pour {', '.join(manquants)}" if manquants else "") + "."
                 if lus is not None else erreur or f"non relié ({secret}).")
         print(f"Moteurs de recherche, {nom} : {etat}")
+    inspectees = len(historique["moteurs"].get("inspection", {}))
+    print(f"Inspection d'URL : {len(moteurs['inspecter'])} page(s) dans l'échantillon"
+          + (f", {moteurs['erreur_inspection']}" if moteurs["erreur_inspection"] else f", {inspectees} état(s) connu(s)")
+          + f" ; {len(moteurs['alertes'])} alerte(s) de référencement"
+          + (" (_alertes/alertes.json)." if args.enregistrer_historique and moteurs["alertes"] else "."))
+    for alerte in moteurs["alertes"]:
+        print(f"  {alerte['titre']}")
     print(f"Publications pour Telepex : {a_faire} à faire, {validees} validée(s) depuis moins de "
           f"{VALIDEES_GARDEES} jours" + (f" ; laissées de côté (illisibles, incomplètes, ou ni RedNote ni "
                                         f"Facebook) : {', '.join(ecartees)}." if ecartees else "."))

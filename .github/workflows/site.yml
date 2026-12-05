@@ -5,8 +5,10 @@
 # (vitrine/donnees/). Le tableau de bord lit GoatCounter avec la clé du secret
 # GOATCOUNTER_JETON, Google Search Console avec la clé du compte de service du secret
 # SEARCH_CONSOLE_CLE et Bing Webmaster Tools avec celle du secret BING_WEBMASTER_CLE ;
-# sans elles, le site se construit quand même. Une fois le site en ligne, les pages
-# nouvelles, modifiées ou supprimées sont signalées aux moteurs de recherche par IndexNow
+# sans elles, le site se construit quand même. Quand Google cesse de montrer un site ou
+# d'indexer une page surveillée, un ticket GitHub « alerte-referencement » prévient Karl par
+# courriel (docs/gestion-des-erreurs.md). Une fois le site en ligne, les pages nouvelles,
+# modifiées ou supprimées sont signalées aux moteurs de recherche par IndexNow
 # (referencement/README.md).
 name: Site
 
@@ -29,6 +31,12 @@ concurrency:
 jobs:
   construire:
     runs-on: ubuntu-latest
+    # Les droits du haut, et celui d'ouvrir les tickets d'alerte (issues).
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+      issues: write
     steps:
       # Toujours la dernière version de main, qui contient les journaux du passage précédent.
       - uses: actions/checkout@v4
@@ -66,8 +74,49 @@ jobs:
           BING_WEBMASTER_CLE: ${{ secrets.BING_WEBMASTER_CLE }}
         run: python3 vitrine/build.py --enregistrer-parutions --indexnow --enregistrer-historique
 
-      - name: Enregistrer les fiches Pexels et les journaux
+      # Alertes de référencement (docs/gestion-des-erreurs.md) : build.py n'écrit _alertes/alertes.json
+      # qu'avec --enregistrer-historique, et seulement aux changements d'état. Un ticket par alerte,
+      # sauf si un ticket ouvert porte déjà ce titre ; GitHub en prévient Karl par courriel. Une bonne
+      # nouvelle ferme, avec un message, le ticket d'alerte qu'elle concerne (ou s'ouvre à part s'il
+      # n'est plus ouvert). Si l'étape échoue, le site se publie quand même, mais l'historique, qui
+      # garde les états, n'est pas enregistré : l'alerte repart la nuit suivante.
+      - name: Ouvrir les tickets d'alerte de référencement
+        id: tickets
+        if: hashFiles('_alertes/alertes.json') != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/labels" -f name=alerte-referencement -f color=d93f0b \
+            -f description="Alerte du tableau de bord : référencement" > /dev/null 2>&1 || true
+          ouverts=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" \
+            --jq '.[] | select(.pull_request == null) | "\(.number)\t\(.title)"')
+          numero() { printf '%s\n' "$ouverts" | awk -F '\t' -v t="$1" '$2 == t { print $1; exit }'; }
+          jq -c '.[]' _alertes/alertes.json | while read -r alerte; do
+            titre=$(jq -r .titre <<< "$alerte")
+            fermer=$(jq -r '.fermer // ""' <<< "$alerte")
+            cible=""
+            if [ -n "$fermer" ]; then cible=$(numero "$fermer"); fi
+            if [ -n "$cible" ]; then
+              jq '{body: (.titre + "\n\n" + .corps)}' <<< "$alerte" \
+                | gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$cible/comments" --input - > /dev/null
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$cible" -f state=closed -f state_reason=completed > /dev/null
+              echo "Ticket $cible fermé : $titre"
+            elif [ -n "$(numero "$titre")" ]; then
+              echo "Déjà ouvert : $titre"
+            else
+              jq '{title: .titre, body: .corps, labels: ["alerte-referencement"]}' <<< "$alerte" \
+                | gh api -X POST "repos/$GITHUB_REPOSITORY/issues" --input - > /dev/null
+              echo "Ticket ouvert : $titre"
+            fi
+          done
+
+      - name: Enregistrer les fiches Pexels et les journaux
+        env:
+          TICKETS: ${{ steps.tickets.outcome }}
+        run: |
+          # Tickets d'alerte non ouverts : l'historique reste tel qu'avant, et tout y est relu demain.
+          if [ "$TICKETS" = "failure" ]; then git checkout -- vitrine/donnees/historique.json; fi
           if [ -n "$(git status --porcelain vitrine/donnees)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
