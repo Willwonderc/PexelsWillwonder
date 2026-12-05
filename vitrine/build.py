@@ -4919,8 +4919,7 @@ def bloc_inspection(moteurs, inspection, etats):
     """Pages de l'échantillon, inspectées chaque nuit par l'API d'inspection d'URL de Search Console, et
     sites tombés de Google : ce qui donne l'alerte en un ou deux jours."""
     blocs = [f'<p class="tb-alerte">{e(hote)} n\'apparaît plus dans la recherche web de Google depuis la semaine du '
-             f'{date_fr(date.fromisoformat(etat["semaine"]))} : un ticket d\'alerte est ouvert sur GitHub '
-             f'({lien_depot(GUIDE_ALERTES, "que faire")}).</p>'
+             f'{date_fr(date.fromisoformat(etat["semaine"]))} ({lien_depot(GUIDE_ALERTES, "que faire")}).</p>'
              for hote, etat in sorted(etats.items()) if etat.get("etat") == "chute"]
     if not moteurs["inspecter"]:
         return "".join(blocs)
