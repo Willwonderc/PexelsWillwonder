@@ -548,7 +548,20 @@ Souvenirs et repères de Karl pour les récits :
   - Photos sur Pexels : Gijón (la Laboral), la Galice (dont le coucher de soleil du soir
     de l'éclipse), Irun, le Béarn et Bordeaux (les fontaines de la place des
     Quinconces) ; presque rien de Bilbao (deux vues industrielles).
+  - Lieux confirmés par Karl le 5 décembre 2026, d'après son carnet de voyage : les photos de
+    ruisseaux, de rochers et de statues moussues de Gijón (39881110 à 39881122) sont du
+    Jardín Botánico Atlántico, visité le même jour que la Laboral (l'aquarium et le musée du
+    chemin de fer, le lendemain) ; les arcades, le couloir voûté bleu, l'escalier à oculus et
+    la bibliothèque (39872028 à 39872031, 39670619) sont dans la Laboral ; les photos d'église
+    de la série du chemin de Saint-Jacques sont de L'Hôpital-Saint-Blaise, en Soule (le
+    6 décembre : celles de la vallée d'Ossau datent des deux jours près de Pau, les 17 et
+    18 août).
   - Ne citer ni les dépenses, ni les hébergements, ni d'autres proches.
+- Vosges : une partie de sa famille vit près d'Épinal (dit le 6 décembre 2026). Les récits
+  peuvent l'écrire ainsi, sans nommer le village ; Moyemont ne se cite que comme lieu de la
+  photo du chemin creux (13087478).
+- Lieux confirmés par Karl le 5 décembre 2026 : la photo « Garnier » (32419034) a été prise
+  à l'exposition du Pilori, à Niort.
 - Lieux confirmés par Karl le 28 septembre 2026 : le TGV vu d'en haut (photo 19047681)
   est en gare de Poitiers ; le phare du Loup (34894953) et le phare de la Grande-Île
   (34894970) sont aux îles Chausey. L'homme à lunettes du portrait 38536479 n'est pas à
