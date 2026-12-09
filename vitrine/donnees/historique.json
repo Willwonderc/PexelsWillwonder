@@ -253,15 +253,15 @@
     "depuis": "2026-12-05",
     "etat": "visible",
     "impressions": 13,
-    "moyenne": 19.0,
-    "semaine": "2026-11-23"
+    "moyenne": 18.0,
+    "semaine": "2026-11-30"
    },
    "photos.karlforterre.fr": {
-    "depuis": "2026-12-05",
-    "etat": "chute",
-    "impressions": 0,
-    "moyenne": 91.5,
-    "semaine": "2026-11-23"
+    "depuis": "2026-12-09",
+    "etat": "visible",
+    "impressions": 1,
+    "moyenne": 45.8,
+    "semaine": "2026-11-30"
    }
   },
   "google": {
@@ -458,9 +458,14 @@
      },
      "2026-11-30": {
       "clics": 0,
-      "complete": false,
+      "complete": true,
+      "hors_marque": [0, 0],
       "impressions": 2,
-      "position": 64.5
+      "pages": [
+       ["/", 0, 2, 64.5]
+      ],
+      "position": 64.5,
+      "recherches": []
      },
      "2026-12-07": {
       "clics": 0,
@@ -708,15 +713,26 @@
      },
      "2026-11-30": {
       "clics": 0,
-      "complete": false,
+      "complete": true,
+      "hors_marque": [1, 2],
       "impressions": 13,
-      "position": 16.1
+      "pages": [
+       ["/memoire/", 0, 5, 6.2],
+       ["/", 0, 3, 3.3],
+       ["/en/", 0, 3, 51.7],
+       ["/en/memoire/", 0, 2, 6.5]
+      ],
+      "position": 16.1,
+      "recherches": [
+       ["forterre", 0, 1, 1],
+       ["james bearn linkedin", 0, 1, 78]
+      ]
      },
      "2026-12-07": {
       "clics": 0,
       "complete": false,
-      "impressions": 12,
-      "position": 14.6
+      "impressions": 15,
+      "position": 12.5
      }
     }
    },
@@ -1022,7 +1038,7 @@
      },
      "2026-11-30": {
       "clics": 0,
-      "complete": false,
+      "complete": true,
       "impressions": 0,
       "position": null
      },
@@ -1373,9 +1389,14 @@
      },
      "2026-11-30": {
       "clics": 0,
-      "complete": false,
+      "complete": true,
+      "hors_marque": [0, 0],
       "impressions": 1,
-      "position": 10.0
+      "pages": [
+       ["/zh/galleries/architecture-patrimoine/", 0, 1, 10]
+      ],
+      "position": 10.0,
+      "recherches": []
      },
      "2026-12-07": {
       "clics": 0,
@@ -1394,7 +1415,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-12-09T05:47:19Z",
     "indexee": true,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=uMw2CncutFHuZokEXR0RIA&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=HKdKeOg8iacPLXax7Ffpcg&utm_medium=link&utm_source=api",
     "verdict": "PASS"
    },
    "https://karlforterre.fr/en/memoire/": {
@@ -1404,7 +1425,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-29T22:23:46Z",
     "indexee": true,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=3LXT-CsWSs7H1ibTSKp4Iw&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=ateTi6I7LYuJfW-4tvhweQ&utm_medium=link&utm_source=api",
     "verdict": "PASS"
    },
    "https://karlforterre.fr/memoire/": {
@@ -1414,7 +1435,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-18T22:37:06Z",
     "indexee": true,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=8VZJRhgeEBZwx5ElN8Shsw&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=Ht_Sy60maX3kxzOdqW_vMw&utm_medium=link&utm_source=api",
     "verdict": "PASS"
    },
    "https://photos.karlforterre.fr/": {
@@ -1424,7 +1445,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-15T13:18:39Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=42xczcAiFMx5QGHGpkZC1A&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=8lJ430SRqI8wKghAEWC7zw&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/galeries/": {
@@ -1434,7 +1455,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-10T03:56:43Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=9QOh_KNTIDMG_OI9CtTZWg&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=d3eC1JChUb05dcGyO5MZZg&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/galeries/niort/": {
@@ -1444,7 +1465,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-10T21:22:31Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=kcS4aDDZWe0Asb3HVn-TMA&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=xIUZKjm6DZRfdq8IcXnpMQ&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/photo/39423921/": {
@@ -1454,7 +1475,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-10-25T20:55:14Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=j2qcRk9o7baMKBGEocf6zQ&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=60ImD7CCk18yMKEKsPbntQ&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/series/jardins-villandry/": {
@@ -1464,7 +1485,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-11T20:59:43Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=CDXC9SJ-DjeVGWjIEpZLrg&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=ffEOUqcELdwmyLqeO31MLA&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    }
   }
