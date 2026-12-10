@@ -1,7 +1,7 @@
 {
- "_note": "Rubrique « Mes photos utilisées dans le monde », version 4A, mise à jour du 5 décembre 2026. Parutions confirmées (tiers) du registre de traçabilité de Karl, session S36 (paquet du 5 décembre 2026), regroupées par photo Pexels. Lieux des médias et titres courts : voir A-VERIFIER.md. « villes » rattache un lieu à son pays ; « positions_pays » place l’étiquette de chaque pays sur le globe. Les images sont servies par Pexels.",
- "date": "5 décembre 2026",
- "total": 73,
+ "_note": "Rubrique « Mes photos utilisées dans le monde », version 4A, mise à jour du 10 décembre 2026. Parutions confirmées (tiers) du registre de traçabilité de Karl : session S36 (paquet du 5 décembre 2026), puis sessions S37 à S55 (classeur du 7 décembre 2026), ajoutées par lots (lots faits : 1 sur 10), regroupées par photo Pexels. Lieux des médias et titres courts : voir A-VERIFIER.md. « villes » rattache un lieu à son pays ; « positions_pays » place l’étiquette de chaque pays sur le globe. Les images sont servies par Pexels.",
+ "date": "10 décembre 2026",
+ "total": 79,
  "pays": [
   "Allemagne",
   "Belgique",
@@ -19,7 +19,7 @@
   "Royaume-Uni",
   "États-Unis"
  ],
- "en_ligne": 27,
+ "en_ligne": 33,
  "villes": {
   "Alpes-Maritimes": "France",
   "Angoulême": "France",
@@ -145,6 +145,29 @@
    "lettre": "A"
   },
   {
+   "nom": "Artia13",
+   "support": "Site d’information",
+   "parutions": [
+    {
+     "usage": "USE-076",
+     "photo": "40274380"
+    },
+    {
+     "usage": "USE-077",
+     "photo": "40274380"
+    },
+    {
+     "usage": "USE-078",
+     "photo": "40274380"
+    },
+    {
+     "usage": "USE-080",
+     "photo": "39386271"
+    }
+   ],
+   "lettre": "A"
+  },
+  {
    "nom": "Biograpex",
    "support": "Site de guides",
    "parutions": [
@@ -261,6 +284,28 @@
     {
      "usage": "USE-073",
      "photo": "38694051"
+    }
+   ],
+   "lettre": "F"
+  },
+  {
+   "nom": "Flight Deal Spot",
+   "support": "Comparateur de vols",
+   "parutions": [
+    {
+     "usage": "USE-079",
+     "photo": "19047688"
+    }
+   ],
+   "lettre": "F"
+  },
+  {
+   "nom": "FlightConnect",
+   "support": "Comparateur de vols",
+   "parutions": [
+    {
+     "usage": "USE-075",
+     "photo": "19047688"
     }
    ],
    "lettre": "F"
@@ -1315,6 +1360,34 @@
      },
      "raconte": null,
      "langue": "fr"
+    },
+    {
+     "id": "USE-075",
+     "nom": "FlightConnect",
+     "support": "Comparateur de vols",
+     "texte": "Site anglophone de comparaison de vols et de destinations. Photo de rue à Poitiers en tête d’une page de comparaison de vols au départ de Poitiers.",
+     "titre": "Cheap flights from Poitiers",
+     "date": "",
+     "url": "https://flightconnect.co/flights/from-poitiers/",
+     "hote": "flightconnect.co",
+     "lien": "Voir la page de FlightConnect",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    },
+    {
+     "id": "USE-079",
+     "nom": "Flight Deal Spot",
+     "support": "Comparateur de vols",
+     "texte": "Site anglophone de repérage et de comparaison d’offres de vols. Page de recherche de vols pour Poitiers, illustrée par une photo de la rue à Poitiers.",
+     "titre": "Flights to Poitiers",
+     "date": "",
+     "url": "https://www.flightdealspot.com/destinations/france-fr/poitiers-pis",
+     "hote": "flightdealspot.com",
+     "lien": "Voir la page de Flight Deal Spot",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
     }
    ]
   },
@@ -1783,6 +1856,107 @@
      },
      "raconte": null,
      "langue": "pl"
+    }
+   ]
+  },
+  {
+   "id": "40274380",
+   "libelle": "L’abbaye d’Évron sous le ciel bleu",
+   "titre": "Évron",
+   "ratio": 1.4999,
+   "vignette": "https://images.pexels.com/photos/40274380/pexels-photo-40274380.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/40274380/pexels-photo-40274380.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/40274380/",
+   "site": "https://photos.karlforterre.fr/photo/40274380/",
+   "origine": {
+    "nom": "Évron",
+    "lat": 48.157,
+    "lon": -0.403,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#3b85f7",
+     "sur": "#121212",
+     "contraste": 5.25
+    },
+    {
+     "c": "#d8a95a",
+     "sur": "#121212",
+     "contraste": 8.69
+    },
+    {
+     "c": "#063989",
+     "sur": "#ffffff",
+     "contraste": 10.75
+    },
+    {
+     "c": "#76aaf9",
+     "sur": "#121212",
+     "contraste": 7.93
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-027",
+     "nom": "Échos Tricolores",
+     "support": "Site d’information",
+     "texte": "Site numérique francophone consacré à la politique, à la société et aux régions. Photo d’un bâtiment historique d’Évron en couverture d’un article sur le nettoyage de façades à Château-Gontier.",
+     "titre": "À Château-Gontier, le drone révolutionne le nettoyage des façades et toits",
+     "date": "20 octobre 2026",
+     "url": "https://echostricolores.fr/a-chateau-gontier-le-drone-revolutionne-le-nettoyage-des-facades-et-to/",
+     "hote": "echostricolores.fr",
+     "lien": "Lire l’article d’Échos Tricolores",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "site francophone consacré à la politique, à la société et aux régions, domaine .fr"
+     },
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-076",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualités, analyses et informations régionales. Article sur une école de pâtisserie à Yssingeaux illustré dans le corps par une vue d’architecture à Évron ; lieux distincts.",
+     "titre": "Yssingeaux en Haute-Loire : la plus grande école de pâtisserie du monde attire 2 000 étudiants chaque année.",
+     "date": "",
+     "url": "https://artia13.city/yssingeaux-en-haute-loire-la-plus-grande-ecole-de-patisserie-du-monde-attire-2-000-etudiants-chaque-annee/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-077",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualités, analyses et informations régionales. Article sur une proposition relative aux élus locaux en Mayenne, illustré dans le corps par une vue d’Évron.",
+     "titre": "Raphaël Glucksmann propose un « Conseil des territoires » pour renforcer le pouvoir des élus locaux en Mayenne",
+     "date": "",
+     "url": "https://artia13.city/raphael-glucksmann-propose-un-conseil-des-territoires-pour-renforcer-le-pouvoir-des-elus-locaux-en-mayenne/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-078",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualités, analyses et informations régionales. Article sur la relance d’une enquête à Laval, illustré dans le corps par une vue d’Évron ; la photo d’en-tête est différente.",
+     "titre": "Trente ans après une disparition, l’enquête relancée à Laval en Mayenne",
+     "date": "",
+     "url": "https://artia13.city/trente-ans-apres-la-disparition-de-sophie-cheenne-lenquete-relancee-a-laval-en-mayenne/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
     }
    ]
   },
@@ -2523,65 +2697,6 @@
       "lat": 46.6,
       "lon": 2.4,
       "indice": "agence présentée par ses implantations en France, en français"
-     },
-     "raconte": null,
-     "langue": "fr"
-    }
-   ]
-  },
-  {
-   "id": "40274380",
-   "libelle": "L’abbaye d’Évron sous le ciel bleu",
-   "titre": "Évron",
-   "ratio": 1.4999,
-   "vignette": "https://images.pexels.com/photos/40274380/pexels-photo-40274380.jpeg?auto=compress&cs=tinysrgb&w=600",
-   "grande": "https://images.pexels.com/photos/40274380/pexels-photo-40274380.jpeg?auto=compress&cs=tinysrgb&w=1300",
-   "pexels": "https://www.pexels.com/photo/40274380/",
-   "site": "https://photos.karlforterre.fr/photo/40274380/",
-   "origine": {
-    "nom": "Évron",
-    "lat": 48.157,
-    "lon": -0.403,
-    "indice": "titre de la photo"
-   },
-   "palette": [
-    {
-     "c": "#3b85f7",
-     "sur": "#121212",
-     "contraste": 5.25
-    },
-    {
-     "c": "#d8a95a",
-     "sur": "#121212",
-     "contraste": 8.69
-    },
-    {
-     "c": "#063989",
-     "sur": "#ffffff",
-     "contraste": 10.75
-    },
-    {
-     "c": "#76aaf9",
-     "sur": "#121212",
-     "contraste": 7.93
-    }
-   ],
-   "usages": [
-    {
-     "id": "USE-027",
-     "nom": "Échos Tricolores",
-     "support": "Site d’information",
-     "texte": "Site numérique francophone consacré à la politique, à la société et aux régions. Photo d’un bâtiment historique d’Évron en couverture d’un article sur le nettoyage de façades à Château-Gontier.",
-     "titre": "À Château-Gontier, le drone révolutionne le nettoyage des façades et toits",
-     "date": "20 octobre 2026",
-     "url": "https://echostricolores.fr/a-chateau-gontier-le-drone-revolutionne-le-nettoyage-des-facades-et-to/",
-     "hote": "echostricolores.fr",
-     "lien": "Lire l’article d’Échos Tricolores",
-     "lieu": {
-      "nom": "France",
-      "lat": 46.6,
-      "lon": 2.4,
-      "indice": "site francophone consacré à la politique, à la société et aux régions, domaine .fr"
      },
      "raconte": null,
      "langue": "fr"
@@ -3481,6 +3596,60 @@
      },
      "raconte": null,
      "langue": "de"
+    }
+   ]
+  },
+  {
+   "id": "39386271",
+   "libelle": "Statue de la fontaine du monument aux Girondins, sculptures et éclaboussures, à Bordeaux",
+   "titre": "Bordeaux",
+   "ratio": 1.5002,
+   "vignette": "https://images.pexels.com/photos/39386271/pexels-photo-39386271.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/39386271/pexels-photo-39386271.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/39386271/",
+   "site": "https://photos.karlforterre.fr/photo/39386271/",
+   "origine": {
+    "nom": "Bordeaux",
+    "lat": 44.845,
+    "lon": -0.576,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#5094e2",
+     "sur": "#121212",
+     "contraste": 5.95
+    },
+    {
+     "c": "#a54127",
+     "sur": "#ffffff",
+     "contraste": 6.2
+    },
+    {
+     "c": "#14447a",
+     "sur": "#ffffff",
+     "contraste": 9.82
+    },
+    {
+     "c": "#84b4eb",
+     "sur": "#121212",
+     "contraste": 8.66
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-080",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualité, d’analyses et d’informations régionales. Article sur le mentorat des jeunes, illustré par une fontaine du monument dit « aux Girondins », à Bordeaux.",
+     "titre": "Mentorat : une clé pour ouvrir de nouvelles perspectives aux jeunes en quête d’avenir",
+     "date": "",
+     "url": "https://artia13.city/mentorat-une-cle-pour-ouvrir-de-nouvelles-perspectives-aux-jeunes-en-quete-davenir/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
     }
    ]
   }

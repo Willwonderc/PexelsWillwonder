@@ -46,3 +46,16 @@ Marquage : [C] constaté dans le registre ; [S] supposé par la session.
 6. **Aucun lieu « raconté »** n'est ajouté pour les parutions nouvelles (les trois d'origine restent).
 7. **La lettrine d'« Irun »** est un I sans empattement : dans l'éclat, elle se lit comme une barre blanche. À juger à l'œil par Karl.
 8. **Non essayé** : Safari et un iPhone réel ; la tenue du globe à 73 arcs sur un téléphone modeste (il est nettement plus lent à dessiner dans un navigateur sans carte graphique).
+
+## Mise à jour par lots, depuis le 10 décembre 2026
+
+Marquage : [C] constaté dans le registre ; [S] supposé par la session.
+
+Lot 1 (USE-075 à USE-080) :
+
+1. **Lieu des médias** [S] : FlightConnect et Flight Deal Spot (sites anglophones) et Artia13 (site francophone, domaine .city) sont dits « en ligne, lieu non établi », faute d'indication de pays dans le registre.
+2. **Type de média** [S] : « Comparateur de vols » (FlightConnect, Flight Deal Spot), « Site d'information » (Artia13), d'après la présentation du registre.
+3. **Titre retouché** : USE-078, le nom de la personne disparue est retiré du titre de l'article (« Trente ans après une disparition, l'enquête relancée à Laval en Mayenne »), le dépôt étant public.
+4. **Notice retouchée** : USE-080, « le monument aux Girondins » devient « une fontaine du monument dit « aux Girondins » », selon la ligne éditoriale du site.
+5. **Photo nouvelle** : 39386271, titre court « Bordeaux », lieu de prise tiré du titre de la photo.
+6. **Dates** [C] : le classeur S55 n'a pas de date de parution ; les six notices n'en ont pas.
