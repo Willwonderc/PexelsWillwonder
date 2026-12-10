@@ -74,4 +74,17 @@ Source : le paquet remis par Karl le 5 décembre 2026 (registre confirmé de la 
 - Contrôle : `controle/scenario.py`, 87 contrôles réussis sur 87 contre le site construit. Deux retouches du scénario, imposées par un globe plus chargé dans un navigateur sans carte graphique : un navigateur neuf par contexte, et le clic « Passer l'ouverture » envoyé directement à la page.
 - Liens : 68 des 73 adresses répondent à une demande automatique ; Idealista/news (2), NR Magazine et Warszawa z bliska (2) la refusent (code 403) et s'ouvrent dans un navigateur, d'après les preuves du registre.
 
-Refaire une mise à jour : partir du registre le plus récent de Karl ; compléter les tables de `sources/outils/mise-a-jour-2026-12-05.py` (pour chaque parution nouvelle : type de média, lieu ou « en ligne », langue, libellé du lien ; pour chaque photo nouvelle : titre court et lieu de prise, palette par `palette.py`) ; le lancer ; construire comme plus haut ; lancer le scénario ; montrer l'aperçu à Karl avant toute mise en ligne.
+Refaire une mise à jour complète (pour les lots du classeur S55, voir plus bas) : partir du registre le plus récent de Karl ; compléter les tables de `sources/outils/mise-a-jour-2026-12-05.py` (pour chaque parution nouvelle : type de média, lieu ou « en ligne », langue, libellé du lien ; pour chaque photo nouvelle : titre court et lieu de prise, palette par `palette.py`) ; le lancer ; construire comme plus haut ; lancer le scénario ; montrer l'aperçu à Karl avant toute mise en ligne.
+
+## Mise à jour par lots, depuis le 10 décembre 2026
+
+Source : le classeur de suivi S55 de Karl (7 décembre 2026, feuille « Usages »), qui compte 125 usages confirmés. Les 52 parutions absentes de la rubrique (USE-075 à USE-126, sessions S37 à S55) entrent en 10 lots, à la demande de Karl, un lot à la fois, dans l'ordre du registre : lots 1 et 2 de 6 parutions, lots 3 à 10 de 5. Le découpage est dans `sources/outils/mise-a-jour-par-lots.py`.
+
+- Lot 1 (10 décembre 2026) : USE-075 à USE-080 ; FlightConnect et Flight Deal Spot (comparateurs de vols, photo de Poitiers), Artia13 (site d'information, quatre articles, photos d'Évron et de Bordeaux). La rubrique passe à 36 photos, 79 parutions et 63 médias. Contrôle : 87 sur 87.
+- Le classeur ne donne pas de date de parution : les notices de ces lots n'en ont pas.
+
+Ajouter le lot suivant : compléter dans `sources/outils/mise-a-jour-par-lots.py` les tables `NOUVELLES` (chaque parution du lot) et `PHOTOS` (chaque photo nouvelle, palette par `palette.py`), puis, depuis la racine du dépôt :
+
+    python3 -I vitrine/rubrique-monde/sources/outils/mise-a-jour-par-lots.py <classeur S55 .xlsx> <palettes.json> <numéro du lot>
+
+construire comme plus haut, lancer le scénario, puis montrer l'aperçu à Karl.
