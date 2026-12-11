@@ -37,7 +37,9 @@ LOTS = {
 
 FR = (46.6, 2.4)
 # clé -> (nom, lat, lon, indice, pays), pour les médias dont le lieu est établi
-LIEUX = {}
+LIEUX = {
+    'fr-zaplo': ('France', *FR, '« collectif français » (registre)', 'France'),
+}
 # Position de l'étiquette des pays qui n'en ont pas encore sur le globe.
 POSITIONS = {}
 
@@ -51,6 +53,11 @@ NOUVELLES = {
     'USE-080': ARTIA[:4] + ('Site francophone d’actualité, d’analyses et d’informations régionales. Article sur le mentorat des jeunes, '
                             'illustré par une fontaine du monument dit « aux Girondins », à Bordeaux.',),
     'USE-079': (VOLS, None, 'en', 'Voir la page de Flight Deal Spot', None),
+    # Lot 2
+    'USE-081': ARTIA, 'USE-082': ARTIA, 'USE-083': ARTIA, 'USE-084': ARTIA, 'USE-085': ARTIA,
+    'USE-086': ('Agence web', 'fr-zaplo', 'fr', 'Voir la page de Zaplo Studio',
+                'Collectif français proposant des sites web, des outils IA et du référencement local. Page de services pour Angers, '
+                'illustrée par une photo de l’église Notre-Dame-des-Victoires.'),
 }
 # Titre de page retouché : jamais le nom d'un particulier (règle du dépôt public).
 TITRES = {
@@ -61,6 +68,9 @@ TITRES = {
 T = 'titre de la photo'
 PHOTOS = {
     '39386271': ('Bordeaux', 'Bordeaux', 44.845, -0.576, T),
+    # Lot 2
+    '34894953': ('Chausey', 'Chausey', 48.870, -1.822, 'phare du Loup, aux îles Chausey (confirmé par Karl le 28 septembre 2026)'),
+    '32053231': ('Angers', 'Angers', 47.471, -0.551, T),
 }
 
 

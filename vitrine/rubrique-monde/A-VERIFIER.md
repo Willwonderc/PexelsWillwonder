@@ -59,3 +59,10 @@ Lot 1 (USE-075 à USE-080) :
 4. **Notice retouchée** : USE-080, « le monument aux Girondins » devient « une fontaine du monument dit « aux Girondins » », selon la ligne éditoriale du site.
 5. **Photo nouvelle** : 39386271, titre court « Bordeaux », lieu de prise tiré du titre de la photo.
 6. **Dates** [C] : le classeur S55 n'a pas de date de parution ; les six notices n'en ont pas.
+
+Lot 2 (USE-081 à USE-086) :
+
+1. **Lieu des médias** : Artia13 reste « en ligne, lieu non établi » [S] ; Zaplo Studio est posé en France, comme sa parution de novembre (USE-015), le registre le présentant comme un « collectif français » [C].
+2. **Notice retouchée** : USE-086, le registre dit que la page d'Angers est illustrée par « la cathédrale Saint-Maurice » (d'après le texte anglais de Pexels) ; la photo 32053231 montre, selon son titre sur le site, l'église Notre-Dame-des-Victoires d'Angers. La notice le dit ainsi.
+3. **Photos nouvelles** : 34894953, titre court « Chausey » (phare du Loup, confirmé par Karl le 28 septembre 2026) ; 32053231, titre court « Angers », lieu tiré du titre de la photo.
+4. **Sujets des articles** : deux articles d'Artia13 utilisent le phare du Loup pour illustrer l'actualité lointaine (le détroit d'Ormuz, un naufrage au large du Sénégal) ; les notices reprennent le contexte du registre, sans commentaire.

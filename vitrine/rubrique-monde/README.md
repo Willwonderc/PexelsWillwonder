@@ -81,6 +81,7 @@ Refaire une mise à jour complète (pour les lots du classeur S55, voir plus bas
 Source : le classeur de suivi S55 de Karl (7 décembre 2026, feuille « Usages »), qui compte 125 usages confirmés. Les 52 parutions absentes de la rubrique (USE-075 à USE-126, sessions S37 à S55) entrent en 10 lots, à la demande de Karl, un lot à la fois, dans l'ordre du registre : lots 1 et 2 de 6 parutions, lots 3 à 10 de 5. Le découpage est dans `sources/outils/mise-a-jour-par-lots.py`.
 
 - Lot 1 (10 décembre 2026) : USE-075 à USE-080 ; FlightConnect et Flight Deal Spot (comparateurs de vols, photo de Poitiers), Artia13 (site d'information, quatre articles, photos d'Évron et de Bordeaux). La rubrique passe à 36 photos, 79 parutions et 63 médias. Contrôle : 87 sur 87.
+- Lot 2 (11 décembre 2026) : USE-081 à USE-086 ; Artia13 (cinq articles, photos du phare du Loup, des halles de Niort et d'Évron), Zaplo Studio (page d'Angers). Deux photos nouvelles : le phare du Loup (Chausey) et l'église Notre-Dame-des-Victoires d'Angers. La rubrique passe à 38 photos, 85 parutions, 63 médias.
 - Le classeur ne donne pas de date de parution : les notices de ces lots n'en ont pas.
 
 Ajouter le lot suivant : compléter dans `sources/outils/mise-a-jour-par-lots.py` les tables `NOUVELLES` (chaque parution du lot) et `PHOTOS` (chaque photo nouvelle, palette par `palette.py`), puis, depuis la racine du dépôt :
