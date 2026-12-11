@@ -1,7 +1,7 @@
 {
- "_note": "Rubrique « Mes photos utilisées dans le monde », version 4A, mise à jour du 10 décembre 2026. Parutions confirmées (tiers) du registre de traçabilité de Karl : session S36 (paquet du 5 décembre 2026), puis sessions S37 à S55 (classeur du 7 décembre 2026), ajoutées par lots (lots faits : 1 sur 10), regroupées par photo Pexels. Lieux des médias et titres courts : voir A-VERIFIER.md. « villes » rattache un lieu à son pays ; « positions_pays » place l’étiquette de chaque pays sur le globe. Les images sont servies par Pexels.",
+ "_note": "Rubrique « Mes photos utilisées dans le monde », version 4A, mise à jour du 10 décembre 2026. Parutions confirmées (tiers) du registre de traçabilité de Karl : session S36 (paquet du 5 décembre 2026), puis sessions S37 à S55 (classeur du 7 décembre 2026), ajoutées par lots (lots faits : 1, 2 sur 10), regroupées par photo Pexels. Lieux des médias et titres courts : voir A-VERIFIER.md. « villes » rattache un lieu à son pays ; « positions_pays » place l’étiquette de chaque pays sur le globe. Les images sont servies par Pexels.",
  "date": "10 décembre 2026",
- "total": 79,
+ "total": 85,
  "pays": [
   "Allemagne",
   "Belgique",
@@ -19,7 +19,7 @@
   "Royaume-Uni",
   "États-Unis"
  ],
- "en_ligne": 33,
+ "en_ligne": 38,
  "villes": {
   "Alpes-Maritimes": "France",
   "Angoulême": "France",
@@ -163,6 +163,26 @@
     {
      "usage": "USE-080",
      "photo": "39386271"
+    },
+    {
+     "usage": "USE-081",
+     "photo": "34894953"
+    },
+    {
+     "usage": "USE-082",
+     "photo": "40970962"
+    },
+    {
+     "usage": "USE-083",
+     "photo": "34894953"
+    },
+    {
+     "usage": "USE-084",
+     "photo": "40274380"
+    },
+    {
+     "usage": "USE-085",
+     "photo": "40274380"
     }
    ],
    "lettre": "A"
@@ -849,6 +869,10 @@
     {
      "usage": "USE-015",
      "photo": "34354424"
+    },
+    {
+     "usage": "USE-086",
+     "photo": "32053231"
     }
    ],
    "lettre": "Z"
@@ -1392,6 +1416,135 @@
    ]
   },
   {
+   "id": "40274380",
+   "libelle": "L’abbaye d’Évron sous le ciel bleu",
+   "titre": "Évron",
+   "ratio": 1.4999,
+   "vignette": "https://images.pexels.com/photos/40274380/pexels-photo-40274380.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/40274380/pexels-photo-40274380.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/40274380/",
+   "site": "https://photos.karlforterre.fr/photo/40274380/",
+   "origine": {
+    "nom": "Évron",
+    "lat": 48.157,
+    "lon": -0.403,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#3b85f7",
+     "sur": "#121212",
+     "contraste": 5.25
+    },
+    {
+     "c": "#d8a95a",
+     "sur": "#121212",
+     "contraste": 8.69
+    },
+    {
+     "c": "#063989",
+     "sur": "#ffffff",
+     "contraste": 10.75
+    },
+    {
+     "c": "#76aaf9",
+     "sur": "#121212",
+     "contraste": 7.93
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-027",
+     "nom": "Échos Tricolores",
+     "support": "Site d’information",
+     "texte": "Site numérique francophone consacré à la politique, à la société et aux régions. Photo d’un bâtiment historique d’Évron en couverture d’un article sur le nettoyage de façades à Château-Gontier.",
+     "titre": "À Château-Gontier, le drone révolutionne le nettoyage des façades et toits",
+     "date": "20 octobre 2026",
+     "url": "https://echostricolores.fr/a-chateau-gontier-le-drone-revolutionne-le-nettoyage-des-facades-et-to/",
+     "hote": "echostricolores.fr",
+     "lien": "Lire l’article d’Échos Tricolores",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "site francophone consacré à la politique, à la société et aux régions, domaine .fr"
+     },
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-076",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualités, analyses et informations régionales. Article sur une école de pâtisserie à Yssingeaux illustré dans le corps par une vue d’architecture à Évron ; lieux distincts.",
+     "titre": "Yssingeaux en Haute-Loire : la plus grande école de pâtisserie du monde attire 2 000 étudiants chaque année.",
+     "date": "",
+     "url": "https://artia13.city/yssingeaux-en-haute-loire-la-plus-grande-ecole-de-patisserie-du-monde-attire-2-000-etudiants-chaque-annee/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-077",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualités, analyses et informations régionales. Article sur une proposition relative aux élus locaux en Mayenne, illustré dans le corps par une vue d’Évron.",
+     "titre": "Raphaël Glucksmann propose un « Conseil des territoires » pour renforcer le pouvoir des élus locaux en Mayenne",
+     "date": "",
+     "url": "https://artia13.city/raphael-glucksmann-propose-un-conseil-des-territoires-pour-renforcer-le-pouvoir-des-elus-locaux-en-mayenne/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-078",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualités, analyses et informations régionales. Article sur la relance d’une enquête à Laval, illustré dans le corps par une vue d’Évron ; la photo d’en-tête est différente.",
+     "titre": "Trente ans après une disparition, l’enquête relancée à Laval en Mayenne",
+     "date": "",
+     "url": "https://artia13.city/trente-ans-apres-la-disparition-de-sophie-cheenne-lenquete-relancee-a-laval-en-mayenne/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-084",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualité, analyses et informations régionales. Article sur une chapelle à Saint-Jean-sur-Mayenne illustré par l’architecture d’Évron.",
+     "titre": "Une chapelle à Saint-Jean-sur-Mayenne rend hommage aux héros tombés lors de la Grande Guerre",
+     "date": "",
+     "url": "https://artia13.city/une-chapelle-a-saint-jean-sur-mayenne-rend-hommage-aux-heros-tombes-lors-de-la-grande-guerre/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-085",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualité, analyses et informations régionales. Article sur une offre d’emploi à Laval illustré par l’architecture d’Évron.",
+     "titre": "France Travail recrute un conseiller à Laval Ferrié en CDD de neuf mois, sans diplôme exigé",
+     "date": "",
+     "url": "https://artia13.city/france-travail-recrute-un-conseiller-a-laval-ferrie-en-cdd-de-neuf-mois-sans-diplome-exige/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
    "id": "38694057",
    "libelle": "Vue aérienne des parterres élaborés des jardins de Villandry",
    "titre": "Villandry",
@@ -1860,107 +2013,6 @@
    ]
   },
   {
-   "id": "40274380",
-   "libelle": "L’abbaye d’Évron sous le ciel bleu",
-   "titre": "Évron",
-   "ratio": 1.4999,
-   "vignette": "https://images.pexels.com/photos/40274380/pexels-photo-40274380.jpeg?auto=compress&cs=tinysrgb&w=600",
-   "grande": "https://images.pexels.com/photos/40274380/pexels-photo-40274380.jpeg?auto=compress&cs=tinysrgb&w=1300",
-   "pexels": "https://www.pexels.com/photo/40274380/",
-   "site": "https://photos.karlforterre.fr/photo/40274380/",
-   "origine": {
-    "nom": "Évron",
-    "lat": 48.157,
-    "lon": -0.403,
-    "indice": "titre de la photo"
-   },
-   "palette": [
-    {
-     "c": "#3b85f7",
-     "sur": "#121212",
-     "contraste": 5.25
-    },
-    {
-     "c": "#d8a95a",
-     "sur": "#121212",
-     "contraste": 8.69
-    },
-    {
-     "c": "#063989",
-     "sur": "#ffffff",
-     "contraste": 10.75
-    },
-    {
-     "c": "#76aaf9",
-     "sur": "#121212",
-     "contraste": 7.93
-    }
-   ],
-   "usages": [
-    {
-     "id": "USE-027",
-     "nom": "Échos Tricolores",
-     "support": "Site d’information",
-     "texte": "Site numérique francophone consacré à la politique, à la société et aux régions. Photo d’un bâtiment historique d’Évron en couverture d’un article sur le nettoyage de façades à Château-Gontier.",
-     "titre": "À Château-Gontier, le drone révolutionne le nettoyage des façades et toits",
-     "date": "20 octobre 2026",
-     "url": "https://echostricolores.fr/a-chateau-gontier-le-drone-revolutionne-le-nettoyage-des-facades-et-to/",
-     "hote": "echostricolores.fr",
-     "lien": "Lire l’article d’Échos Tricolores",
-     "lieu": {
-      "nom": "France",
-      "lat": 46.6,
-      "lon": 2.4,
-      "indice": "site francophone consacré à la politique, à la société et aux régions, domaine .fr"
-     },
-     "raconte": null,
-     "langue": "fr"
-    },
-    {
-     "id": "USE-076",
-     "nom": "Artia13",
-     "support": "Site d’information",
-     "texte": "Site francophone d’actualités, analyses et informations régionales. Article sur une école de pâtisserie à Yssingeaux illustré dans le corps par une vue d’architecture à Évron ; lieux distincts.",
-     "titre": "Yssingeaux en Haute-Loire : la plus grande école de pâtisserie du monde attire 2 000 étudiants chaque année.",
-     "date": "",
-     "url": "https://artia13.city/yssingeaux-en-haute-loire-la-plus-grande-ecole-de-patisserie-du-monde-attire-2-000-etudiants-chaque-annee/",
-     "hote": "artia13.city",
-     "lien": "Lire l’article d’Artia13",
-     "lieu": null,
-     "raconte": null,
-     "langue": "fr"
-    },
-    {
-     "id": "USE-077",
-     "nom": "Artia13",
-     "support": "Site d’information",
-     "texte": "Site francophone d’actualités, analyses et informations régionales. Article sur une proposition relative aux élus locaux en Mayenne, illustré dans le corps par une vue d’Évron.",
-     "titre": "Raphaël Glucksmann propose un « Conseil des territoires » pour renforcer le pouvoir des élus locaux en Mayenne",
-     "date": "",
-     "url": "https://artia13.city/raphael-glucksmann-propose-un-conseil-des-territoires-pour-renforcer-le-pouvoir-des-elus-locaux-en-mayenne/",
-     "hote": "artia13.city",
-     "lien": "Lire l’article d’Artia13",
-     "lieu": null,
-     "raconte": null,
-     "langue": "fr"
-    },
-    {
-     "id": "USE-078",
-     "nom": "Artia13",
-     "support": "Site d’information",
-     "texte": "Site francophone d’actualités, analyses et informations régionales. Article sur la relance d’une enquête à Laval, illustré dans le corps par une vue d’Évron ; la photo d’en-tête est différente.",
-     "titre": "Trente ans après une disparition, l’enquête relancée à Laval en Mayenne",
-     "date": "",
-     "url": "https://artia13.city/trente-ans-apres-la-disparition-de-sophie-cheenne-lenquete-relancee-a-laval-en-mayenne/",
-     "hote": "artia13.city",
-     "lien": "Lire l’article d’Artia13",
-     "lieu": null,
-     "raconte": null,
-     "langue": "fr"
-    }
-   ]
-  },
-  {
    "id": "23414381",
    "libelle": "Vue majestueuse des flèches néogothiques de l’église Saint-André au-dessus de Niort",
    "titre": "Niort",
@@ -2403,6 +2455,142 @@
      "url": "https://vivreentunisie.fr/pratique/location-voiture/djerba",
      "hote": "vivreentunisie.fr",
      "lien": "Lire le guide de Vivre en Tunisie",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "40970962",
+   "libelle": "Pignon de verre et horloge des Halles de Niort, en noir et blanc",
+   "titre": "Niort",
+   "ratio": 1.5001,
+   "vignette": "https://images.pexels.com/photos/40970962/pexels-photo-40970962.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/40970962/pexels-photo-40970962.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/40970962/",
+   "site": "https://photos.karlforterre.fr/photo/40970962/",
+   "origine": {
+    "nom": "Niort",
+    "lat": 46.323,
+    "lon": -0.464,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#1c1c1c",
+     "sur": "#ffffff",
+     "contraste": 17.04
+    },
+    {
+     "c": "#545454",
+     "sur": "#ffffff",
+     "contraste": 7.57
+    },
+    {
+     "c": "#969696",
+     "sur": "#121212",
+     "contraste": 6.33
+    },
+    {
+     "c": "#cdcdcd",
+     "sur": "#121212",
+     "contraste": 11.78
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-049",
+     "nom": "Hôtels Bruxelles",
+     "support": "Guide touristique",
+     "texte": "Guide francophone consacré aux quartiers, hôtels et visites de Bruxelles. Article sur le quartier Matongé de Bruxelles, illustré par les halles de Niort.",
+     "titre": "Matongé à Bruxelles : le quartier des tresses africaines",
+     "date": "15 novembre 2026",
+     "url": "https://hotels-bruxelles.fr/matonge-bruxelles-quartier-tresses-africaines/",
+     "hote": "hotels-bruxelles.fr",
+     "lien": "Lire le guide d’Hôtels Bruxelles",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-082",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualité, analyses et informations régionales. Article sur un marché de design à Bruxelles illustré par les halles de Niort.",
+     "titre": "Le Sablon Design Market s’invite à Bruxelles pour célébrer le design et le vintage contemporain",
+     "date": "",
+     "url": "https://artia13.city/le-sablon-design-market-sinvite-a-bruxelles-pour-celebrer-le-design-et-le-vintage-contemporain/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "34894953",
+   "libelle": "Le phare du Loup, solitaire dans la brume marine",
+   "titre": "Chausey",
+   "ratio": 1.5,
+   "vignette": "https://images.pexels.com/photos/34894953/pexels-photo-34894953.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/34894953/pexels-photo-34894953.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/34894953/",
+   "site": "https://photos.karlforterre.fr/photo/34894953/",
+   "origine": {
+    "nom": "Chausey",
+    "lat": 48.87,
+    "lon": -1.822,
+    "indice": "phare du Loup, aux îles Chausey (confirmé par Karl le 28 septembre 2026)"
+   },
+   "palette": [
+    {
+     "c": "#5aa1d8",
+     "sur": "#121212",
+     "contraste": 6.71
+    },
+    {
+     "c": "#a52751",
+     "sur": "#ffffff",
+     "contraste": 6.98
+    },
+    {
+     "c": "#1b4d74",
+     "sur": "#ffffff",
+     "contraste": 8.9
+    },
+    {
+     "c": "#8bbde4",
+     "sur": "#121212",
+     "contraste": 9.36
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-081",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualité, analyses et informations régionales. Article sur un nageur et le détroit d’Ormuz, illustré par le phare Le Loup en France.",
+     "titre": "Lewis Pugh nage dans le détroit d’Ormuz pour alerter sur les dégâts écologiques de la guerre",
+     "date": "",
+     "url": "https://artia13.city/lewis-pugh-nage-dans-le-detroit-dormuz-pour-alerter-sur-les-degats-ecologiques-de-la-guerre/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-083",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualité, analyses et informations régionales. Article sur un naufrage au large du Sénégal illustré par le phare Le Loup en France.",
+     "titre": "Naufrage de Loumpoul : 39 corps retrouvés alors que les départs vers les Canaries reprennent",
+     "date": "",
+     "url": "https://artia13.city/naufrage-de-loumpoul-39-corps-retrouves-alors-que-les-departs-vers-les-canaries-reprennent/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
      "lieu": null,
      "raconte": null,
      "langue": "fr"
@@ -2976,60 +3164,6 @@
      "lieu": null,
      "raconte": null,
      "langue": "en"
-    }
-   ]
-  },
-  {
-   "id": "40970962",
-   "libelle": "Pignon de verre et horloge des Halles de Niort, en noir et blanc",
-   "titre": "Niort",
-   "ratio": 1.5001,
-   "vignette": "https://images.pexels.com/photos/40970962/pexels-photo-40970962.jpeg?auto=compress&cs=tinysrgb&w=600",
-   "grande": "https://images.pexels.com/photos/40970962/pexels-photo-40970962.jpeg?auto=compress&cs=tinysrgb&w=1300",
-   "pexels": "https://www.pexels.com/photo/40970962/",
-   "site": "https://photos.karlforterre.fr/photo/40970962/",
-   "origine": {
-    "nom": "Niort",
-    "lat": 46.323,
-    "lon": -0.464,
-    "indice": "titre de la photo"
-   },
-   "palette": [
-    {
-     "c": "#1c1c1c",
-     "sur": "#ffffff",
-     "contraste": 17.04
-    },
-    {
-     "c": "#545454",
-     "sur": "#ffffff",
-     "contraste": 7.57
-    },
-    {
-     "c": "#969696",
-     "sur": "#121212",
-     "contraste": 6.33
-    },
-    {
-     "c": "#cdcdcd",
-     "sur": "#121212",
-     "contraste": 11.78
-    }
-   ],
-   "usages": [
-    {
-     "id": "USE-049",
-     "nom": "Hôtels Bruxelles",
-     "support": "Guide touristique",
-     "texte": "Guide francophone consacré aux quartiers, hôtels et visites de Bruxelles. Article sur le quartier Matongé de Bruxelles, illustré par les halles de Niort.",
-     "titre": "Matongé à Bruxelles : le quartier des tresses africaines",
-     "date": "15 novembre 2026",
-     "url": "https://hotels-bruxelles.fr/matonge-bruxelles-quartier-tresses-africaines/",
-     "hote": "hotels-bruxelles.fr",
-     "lien": "Lire le guide d’Hôtels Bruxelles",
-     "lieu": null,
-     "raconte": null,
-     "langue": "fr"
     }
    ]
   },
@@ -3648,6 +3782,65 @@
      "hote": "artia13.city",
      "lien": "Lire l’article d’Artia13",
      "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "32053231",
+   "libelle": "L’église Notre-Dame-des-Victoires d’Angers et ses assises de tuffeau et de schiste",
+   "titre": "Angers",
+   "ratio": 0.75,
+   "vignette": "https://images.pexels.com/photos/32053231/pexels-photo-32053231.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/32053231/pexels-photo-32053231.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/32053231/",
+   "site": "https://photos.karlforterre.fr/photo/32053231/",
+   "origine": {
+    "nom": "Angers",
+    "lat": 47.471,
+    "lon": -0.551,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#3b8df7",
+     "sur": "#121212",
+     "contraste": 5.65
+    },
+    {
+     "c": "#279ca5",
+     "sur": "#121212",
+     "contraste": 5.7
+    },
+    {
+     "c": "#063f89",
+     "sur": "#ffffff",
+     "contraste": 10.1
+    },
+    {
+     "c": "#76aff9",
+     "sur": "#121212",
+     "contraste": 8.27
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-086",
+     "nom": "Zaplo Studio",
+     "support": "Agence web",
+     "texte": "Collectif français proposant des sites web, des outils IA et du référencement local. Page de services pour Angers, illustrée par une photo de l’église Notre-Dame-des-Victoires.",
+     "titre": "Agence IA & web À Angers (49000) — Sites internet & SEO local · Zaplo Studio",
+     "date": "",
+     "url": "https://zaplostudio.com/implantations/agence-ia-angers",
+     "hote": "zaplostudio.com",
+     "lien": "Voir la page de Zaplo Studio",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "« collectif français » (registre)"
+     },
      "raconte": null,
      "langue": "fr"
     }
