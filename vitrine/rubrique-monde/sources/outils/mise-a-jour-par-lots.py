@@ -39,6 +39,7 @@ FR = (46.6, 2.4)
 # clé -> (nom, lat, lon, indice, pays), pour les médias dont le lieu est établi
 LIEUX = {
     'fr-zaplo': ('France', *FR, '« collectif français » (registre)', 'France'),
+    'belgique': ('Belgique', 50.6, 4.6, '« site belge néerlandophone » (registre)', 'Belgique'),
 }
 # Position de l'étiquette des pays qui n'en ont pas encore sur le globe.
 POSITIONS = {}
@@ -46,6 +47,8 @@ POSITIONS = {}
 # id -> (support, lieu ou None pour « en ligne, lieu non établi », langue, libellé du lien, texte retouché ou None)
 ARTIA = ('Site d’information', None, 'fr', 'Lire l’article d’Artia13', None)
 VOLS = 'Comparateur de vols'
+ZAPLO = ('Agence web', 'fr-zaplo', 'fr', 'Voir la page de Zaplo Studio', None)
+OPEN = ('Site d’information', 'belgique', 'nl', 'Lire l’article d’OpenNieuws', None)
 NOUVELLES = {
     # Lot 1
     'USE-075': (VOLS, None, 'en', 'Voir la page de FlightConnect', None),
@@ -58,6 +61,15 @@ NOUVELLES = {
     'USE-086': ('Agence web', 'fr-zaplo', 'fr', 'Voir la page de Zaplo Studio',
                 'Collectif français proposant des sites web, des outils IA et du référencement local. Page de services pour Angers, '
                 'illustrée par une photo de l’église Notre-Dame-des-Victoires.'),
+    # Lot 3
+    'USE-087': ZAPLO,
+    'USE-088': ZAPLO[:4] + ('Collectif français proposant des sites web, des outils IA et du référencement local. Page de services pour '
+                            'les Deux-Sèvres, illustrée par les flèches de l’église Saint-André de Niort.',),
+    'USE-089': ZAPLO,
+    'USE-090': OPEN[:4] + ('Site belge néerlandophone combinant actualité et discussion. Article sur une interruption du trafic ferroviaire '
+                           'entre la Belgique et les Pays-Bas, illustré par la photo d’un train en gare de Poitiers.',),
+    'USE-091': OPEN[:4] + ('Site belge néerlandophone combinant actualité et discussion. Article sur une collision près du tunnel sous la '
+                           'Manche, illustré par la même photo d’un train en gare de Poitiers, sans lien avec l’accident.',),
 }
 # Titre de page retouché : jamais le nom d'un particulier (règle du dépôt public).
 TITRES = {
@@ -71,6 +83,9 @@ PHOTOS = {
     # Lot 2
     '34894953': ('Chausey', 'Chausey', 48.870, -1.822, 'phare du Loup, aux îles Chausey (confirmé par Karl le 28 septembre 2026)'),
     '32053231': ('Angers', 'Angers', 47.471, -0.551, T),
+    # Lot 3
+    '33035661': ('Niort', 'Niort', 46.323, -0.464, T),
+    '35168742': ('Mayenne', 'Mayenne', 48.15, -0.65, 'titre de la photo (« en Mayenne », le département) ; point posé au centre du département'),
 }
 
 
