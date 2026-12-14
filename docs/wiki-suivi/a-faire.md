@@ -158,8 +158,8 @@ Villandry du 29 octobre, Laval, Nancy, la réplique de la statue de la Liberté 
   « Re: [Ticket#2026121110009319] … » : liens tous directs (vérifié dans le courriel envoyé).
   Deux phrases de la déclaration n'y sont pas (rester titulaire des droits, ne pas pouvoir
   retirer l'accord), mais elles figurent dans le courriel du 11 décembre, au même dossier. Si
-  l'équipe les demande, les renvoyer. Le brouillon Gmail inutilisé, aux liens Google, est à
-  supprimer.
+  l'équipe les demande, les renvoyer. Le brouillon Gmail inutilisé, aux liens Google, a été
+  supprimé le 14 décembre, à la demande de Karl.
 - Quelques jours après l'envoi : vérifier sur chacun des cinq fichiers que
   `{{Permission pending|…}}` est remplacé par `{{PermissionTicket|id=2026121110009319|…}}`.
 
@@ -176,9 +176,12 @@ Commons peut les supprimer à partir du **23 décembre** environ.
 | `Poitiers - hôtel de ville - 2021.jpg` | 10327809 | CC BY-SA 4.0 | allemand |
 | `Angoulême - musée de la bande dessinée, anciens chais - 2022.jpg` | 12076681 | CC BY-SA 4.0 | italien |
 
-Décision de Karl attendue (14 décembre) : les ajouter à la réponse du dossier
-2026121110009319, ou leur écrire à part (proposé : une réponse dans le dossier
-2026112310007845, sans mélanger deux numéros de dossier dans un courriel).
+Un courriel est indispensable : l'équipe n'applique un numéro de dossier qu'aux fichiers nommés
+dans un courriel, et ces quatre-là ne figurent dans aucun. Retirer le modèle les exposerait au
+même marquage « No permission since » que les cinq fichiers du 11 décembre. Proposé le
+14 décembre : un complément au dossier 2026121110009319, en cours de traitement (objet
+« Re: [Ticket#2026121110009319] Quatre autres photos de User:Karl Forterre (aussi publiées sur
+Pexels) »), texte vérifié prêt à copier en tête de l'artefact « Vos photos dans Wikipédia ».
 Courriel envoyé le : **à remplir** ; quelques jours après, vérifier le modèle de chaque fichier.
 
 `Niort - hôtel de ville, façade - 2026.jpg` (versée le 29 octobre, CC0) n'a pas de modèle
