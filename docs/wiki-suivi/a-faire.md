@@ -1,5 +1,12 @@
 # Ce qu'il reste à faire : la procédure
 
+> **À faire d'abord (14 décembre 2026)** : renvoyer à l'équipe VRT de Commons la déclaration du
+> dossier 2026121110009319, cette fois avec des liens directs. Destinataire, objet et texte prêt à
+> coller : `docs/wiki-suivi/courriel-a-envoyer.txt`, aussi en tête du PDF de suivi
+> (`vos-photos-dans-wikipedia.pdf`), et en texte brut à l'adresse
+> `https://raw.githubusercontent.com/Willwonderc/PexelsWillwonder/main/docs/wiki-suivi/courriel-a-envoyer.txt`.
+> Puis, avant le 23 décembre, écrire pour les quatre fichiers sans dossier (section 5.4).
+
 Point du 13 novembre 2026. Tout ce qui suit se fait connecté au compte « Karl Forterre »,
 valable sur toutes les Wikipédias, sur Commons et sur Wikidata. Les sessions Claude
 préparent ; elles ne publient jamais à la place de Karl.
@@ -147,8 +154,9 @@ Villandry du 29 octobre, Laval, Nancy, la réplique de la statue de la Liberté 
   - `Bescat - église Saint-Lizier - 2026.jpg` (Pexels 39228273, CC BY-SA 4.0).
 - 14 décembre : Otto Ottensen demande « les liens sans tout ce bazar de Google autour » : ceux
   du courriel du 11 décembre étaient entourés de redirections Google. Le brouillon Gmail du
-  14 décembre en contient encore : ne pas l'envoyer tel quel, mais y coller le texte propre
-  donné en session (mêmes noms, liens directs).
+  14 décembre en contient encore : ne pas l'envoyer tel quel, mais y coller le texte de
+  `courriel-a-envoyer.txt` (mêmes noms, liens directs). Une fois le courriel parti, une session
+  note la date ci-dessous, supprime ce fichier et relance `fabriquer.py` : l'encart quitte le PDF.
 - Réponse envoyée le : **à remplir**.
 - Quelques jours après l'envoi : vérifier sur chacun des cinq fichiers que
   `{{Permission pending|…}}` est remplacé par `{{PermissionTicket|id=2026121110009319|…}}`.

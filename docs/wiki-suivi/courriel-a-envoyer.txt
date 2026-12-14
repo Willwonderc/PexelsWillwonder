@@ -1,0 +1,53 @@
+# Courriel à envoyer d'abord. fabriquer.py le met en tête du PDF de suivi (vos-photos-dans-wikipedia.pdf).
+# Une fois le courriel envoyé, une session note la date dans a-faire.md (section 5), supprime ce
+# fichier et relance fabriquer.py. Les lignes « Nom : texte » avant le trait --- s'affichent au-dessus
+# du courriel ; tout ce qui suit le trait est le texte à coller.
+À : permissions-fr@wikimedia.org
+Objet : Re: [Ticket#2026121110009319] Autorisation pour cinq photos de User:Karl Forterre sur Wikimedia Commons (aussi publiées sur Pexels)
+Pourquoi : le 14 décembre, l'équipe a demandé les liens sans les redirections Google ajoutées par Gmail. Le brouillon Gmail du 14 décembre les contient encore : ne pas l'envoyer tel quel.
+Comment : ouvrir le brouillon, effacer tout son texte, coller celui ci-dessous, vérifier qu'un lien commence par https://commons.wikimedia.org, puis envoyer. Ne jamais copier un lien depuis un courriel reçu dans Gmail.
+Ensuite : avant le 23 décembre, un autre courriel pour les quatre fichiers versés le 23 novembre, couverts par aucun dossier (a-faire.md, section 5.4).
+---
+Bonjour,
+
+Je vous prie de m'excuser pour ces liens illisibles. Voici de nouveau ma déclaration, avec les liens directs.
+
+Je soussigné, Karl Forterre, déclare être l'auteur et l'unique titulaire des droits d'auteur des photographies suivantes. Je les ai téléversées sur Wikimedia Commons sous mon compte Karl Forterre (https://commons.wikimedia.org/wiki/User:Karl_Forterre), et je les publie aussi sur Pexels sous mon compte https://www.pexels.com/@karl-forterre-28489473 :
+
+1. Gijón - Universidad Laboral, façade en noir et blanc - 2026.jpg
+https://commons.wikimedia.org/wiki/File:Gij%C3%B3n_-_Universidad_Laboral%2C_fa%C3%A7ade_en_noir_et_blanc_-_2026.jpg
+Sur Pexels : https://www.pexels.com/photo/39670628/
+
+2. Gijón - Universidad Laboral, tour et coupole - 2026.jpg
+https://commons.wikimedia.org/wiki/File:Gij%C3%B3n_-_Universidad_Laboral%2C_tour_et_coupole_-_2026.jpg
+Sur Pexels : https://www.pexels.com/photo/39670623/
+
+3. Évron - abbaye Notre-Dame, tour et bâtiments conventuels - 2026.jpg
+https://commons.wikimedia.org/wiki/File:%C3%89vron_-_abbaye_Notre-Dame%2C_tour_et_b%C3%A2timents_conventuels_-_2026.jpg
+Sur Pexels : https://www.pexels.com/photo/40274380/
+
+4. Niort - la ville et les flèches de Saint-André - 2024.jpg
+https://commons.wikimedia.org/wiki/File:Niort_-_la_ville_et_les_fl%C3%A8ches_de_Saint-Andr%C3%A9_-_2024.jpg
+Sur Pexels : https://www.pexels.com/photo/23414382/
+
+5. Bescat - église Saint-Lizier - 2026.jpg
+https://commons.wikimedia.org/wiki/File:Bescat_-_%C3%A9glise_Saint-Lizier_-_2026.jpg
+Sur Pexels : https://www.pexels.com/photo/39228273/
+
+J'accepte de publier ces œuvres sous la licence libre Creative Commons Attribution - Partage dans les mêmes conditions 4.0 International (CC BY-SA 4.0). Les fichiers 3 et 4 sont en outre publiés sous la licence Creative Commons Attribution 4.0 International (CC BY 4.0), comme l'indiquent leurs pages.
+
+Je reconnais donner ainsi à quiconque le droit d'utiliser ces œuvres, y compris dans un produit commercial, et de les modifier selon ses besoins, à condition de respecter les termes de la licence et les autres lois applicables.
+
+Je sais que cet accord ne se limite pas à Wikipédia ni aux sites qui lui sont liés.
+
+Je sais que je reste titulaire des droits d'auteur et que je garde le droit d'être crédité conformément à la licence choisie. Les modifications apportées par d'autres ne me seront pas attribuées.
+
+Je sais que je ne peux pas retirer cet accord, et que le contenu peut être conservé ou non sur un projet Wikimedia.
+
+Je téléverse régulièrement sur Commons, sous ce même compte, des photos que je publie aussi sur Pexels. Si c'est possible, je vous remercie de rattacher cette autorisation à mon compte, pour qu'elle vaille aussi pour mes autres fichiers et mes prochains téléversements.
+
+Merci pour votre aide.
+
+Karl Forterre
+Photographe, auteur des photographies
+14 décembre 2026
