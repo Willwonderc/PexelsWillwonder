@@ -105,37 +105,74 @@ Sur ces deux fiches, le bloc de licence figure deux fois. Pour chacune : ouvrir 
 Sur https://www.wikidata.org/wiki/Q114002070, propriété « image », la date jointe à la photo
 vaut « 22 » (an 22). « Modifier » → la remplacer par `22 juillet 2025` → publier.
 
-## 5. Courriel à l'équipe VRT de Commons
+## 5. Autorisations de Commons (équipe VRT, permissions-fr@wikimedia.org)
 
-**Envoyé le 23 novembre 2026** par Karl (réponse au dossier 2026092910011941, à
-permissions-fr@wikimedia.org) pour les sept fichiers en attente et le phare du Loup, en
-demandant que l'autorisation couvre aussi les prochains versements de son profil Pexels.
-Reste à vérifier, dans quelques jours, que l'équipe a remplacé « Permission pending » par le
-ticket sur chaque fichier. Les photos versées après le 23 novembre suivront la même voie.
+Point du 14 décembre 2026, vérifié fichier par fichier sur Commons. Une photo publiée sur
+Pexels avant d'être versée sur Commons demande une autorisation écrite : sans elle, un
+contributeur peut la marquer, et Commons la supprimer au bout d'un mois environ. L'équipe l'a
+rappelé le 23 novembre : elle **ne peut pas enregistrer d'autorisation pour les versements à
+venir**. Chaque nouveau versement d'une photo déjà sur Pexels demande donc son courriel, dans
+les jours qui suivent.
 
-**Urgent (vérifié le 23 novembre)** : sept fichiers portent encore `{{Permission pending}}`
-sans ticket ; les trois vues de Villandry depuis le 29 octobre, soit 30 jours le
-28 novembre, délai après lequel Commons peut les supprimer. Ajouter aussi
-`Îles Chausey - phare du Loup dans la brume - 2025.jpg`, publiée sur Pexels mais sans modèle
-ni ticket, et, une fois versées, `Poitiers - hôtel de ville - 2021.jpg` et les photos de
-l'étape 3.
+Dans chaque courriel, écrire les liens à la main ou les copier depuis la barre d'adresse de
+Commons, **jamais depuis un courriel reçu dans Gmail** : Gmail les entoure alors d'une
+redirection `https://www.google.com/url?q=…`, que l'équipe refuse.
 
-Répondre au courriel de l'équipe VRT (dossier n° 2026092910011941, l'autorisation du
-29 septembre) en ajoutant les noms des fichiers déjà sur Pexels versés depuis, encore marqués
-`{{Permission pending}}` :
+### 5.1 Dossier 2026092910011941 : réglé
 
-- les trois vues de Villandry versées le 29 octobre (`Villandry - jardin d'ornement, Amour passionné - 2026.jpg`,
-  `Villandry - potager décoratif vu d'en haut - 2026.jpg`, `Villandry - jardin d'eau et château - 2026.jpg`) ;
-- `Pic de Ger - 2026.jpg` et, une fois versée, sa version retouchée
-  `Pic de Ger - versant nord au téléobjectif - 2026.jpg` (étapes et cases :
-  `articles/cases-pic-de-ger.txt`) ;
-- `Îles Chausey - phare du Loup dans la brume - 2025.jpg` ;
-- `Laval - viaduc, arches et passerelle - 2022.jpg` ;
-- `Nancy - basilique Saint-Epvre, façade - 2022.jpg` ;
-- `Poitiers - réplique de la statue de la Liberté - 2023.jpg` ;
-- et, une fois versées, les trois photos de l'étape 3.
+Autorisation du 29 septembre. Les 18 fichiers versés ce jour-là portent
+`{{PermissionTicket|id=2026092910011941}}`.
 
-Sans cette confirmation, Commons peut supprimer un fichier au bout d'un mois environ.
+### 5.2 Dossier 2026112310007845 : réglé
+
+Courriel du 23 novembre (« Permissions Karl Forterre »), ouvert comme un nouveau dossier ; le
+même texte, envoyé une minute plus tard dans le dossier 2026092910011941, n'a pas eu de
+réponse. Accepté le jour même par Otto Ottensen (Mussklprozz sur Commons) pour huit fichiers,
+qui portent `{{PermissionTicket|id=2026112310007845|user=Mussklprozz}}` : les trois vues de
+Villandry du 29 octobre, Laval, Nancy, la réplique de la statue de la Liberté de Poitiers,
+`Pic de Ger - 2026.jpg` et le phare du Loup.
+
+### 5.3 Dossier 2026121110009319 : réponse à envoyer
+
+- 11 décembre : ForeverFlying marque cinq fichiers « No permission since ». Karl écrit à
+  l'équipe, puis remplace le marquage par `{{Permission pending|year=2026|month=December|day=11}}`
+  (vérifié le 14 décembre).
+- Les cinq fichiers (noms, liens et licences vérifiés le 14 décembre) :
+  - `Gijón - Universidad Laboral, façade en noir et blanc - 2026.jpg` (Pexels 39670628, CC BY-SA 4.0) ;
+  - `Gijón - Universidad Laboral, tour et coupole - 2026.jpg` (Pexels 39670623, CC BY-SA 4.0) ;
+  - `Évron - abbaye Notre-Dame, tour et bâtiments conventuels - 2026.jpg` (Pexels 40274380,
+    CC BY-SA 4.0 et CC BY 4.0) ;
+  - `Niort - la ville et les flèches de Saint-André - 2024.jpg` (Pexels 23414382, CC BY-SA 4.0
+    et CC BY 4.0) ;
+  - `Bescat - église Saint-Lizier - 2026.jpg` (Pexels 39228273, CC BY-SA 4.0).
+- 14 décembre : Otto Ottensen demande « les liens sans tout ce bazar de Google autour » : ceux
+  du courriel du 11 décembre étaient entourés de redirections Google. Le brouillon Gmail du
+  14 décembre en contient encore : ne pas l'envoyer tel quel, mais y coller le texte propre
+  donné en session (mêmes noms, liens directs).
+- Réponse envoyée le : **à remplir**.
+- Quelques jours après l'envoi : vérifier sur chacun des cinq fichiers que
+  `{{Permission pending|…}}` est remplacé par `{{PermissionTicket|id=2026121110009319|…}}`.
+
+### 5.4 Quatre fichiers sans dossier : urgent
+
+Versés le 23 novembre au soir, après l'acceptation du dossier 2026112310007845, ils portent
+`{{Permission pending}}` sans date ni numéro de dossier, et chacun illustre déjà un article.
+Commons peut les supprimer à partir du **23 décembre** environ.
+
+| Fichier | Pexels | Licence | Articles |
+|---|---|---|---|
+| `Pic de Ger - versant nord au téléobjectif - 2026.jpg` | 39212543 | CC BY 4.0 | anglais, basque, polonais |
+| `Niort - place Saint-Jean sous le givre - 2026.jpg` | 40949842 | CC BY-SA 4.0 | « Niort » (français, partie « Climat ») |
+| `Poitiers - hôtel de ville - 2021.jpg` | 10327809 | CC BY-SA 4.0 | allemand |
+| `Angoulême - musée de la bande dessinée, anciens chais - 2022.jpg` | 12076681 | CC BY-SA 4.0 | italien |
+
+Décision de Karl attendue (14 décembre) : les ajouter à la réponse du dossier
+2026121110009319, ou leur écrire à part (proposé : une réponse dans le dossier
+2026112310007845, sans mélanger deux numéros de dossier dans un courriel).
+Courriel envoyé le : **à remplir** ; quelques jours après, vérifier le modèle de chaque fichier.
+
+`Niort - hôtel de ville, façade - 2026.jpg` (versée le 29 octobre, CC0) n'a pas de modèle
+d'autorisation : elle n'est que sur Commons, rien à faire.
 
 ## 5 bis. Hôtel de ville de Poitiers : proposer une photo plus récente
 
