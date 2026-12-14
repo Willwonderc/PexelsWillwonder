@@ -121,6 +121,7 @@ rappelé le 23 novembre : elle **ne peut pas enregistrer d'autorisation pour les
 venir**. Chaque nouveau versement d'une photo déjà sur Pexels demande donc son courriel, dans
 les jours qui suivent.
 
+Méthode complète : `docs/wiki-route.md`, « Autorisations de Commons : la méthode à retenir ».
 Dans chaque courriel, écrire les liens à la main ou les copier depuis la barre d'adresse de
 Commons, **jamais depuis un courriel reçu dans Gmail** : Gmail les entoure alors d'une
 redirection `https://www.google.com/url?q=…`, que l'équipe refuse.
