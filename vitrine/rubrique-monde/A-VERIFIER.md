@@ -72,3 +72,12 @@ Lot 3 (USE-087 à USE-091) :
 1. **Lieu des médias** : Zaplo Studio en France et OpenNieuws en Belgique, comme leurs parutions précédentes (USE-015, USE-028) [C].
 2. **Notices retouchées** : USE-088, la remarque du registre sur le site (qui appelle l'église Saint-André « cathédrale ») est retirée, comme pour les notices du 5 décembre ; USE-090 et USE-091, « un train photographié par Karl » devient « la photo d'un train en gare de Poitiers » (lieu confirmé par Karl le 28 septembre 2026).
 3. **Photos nouvelles** : 33035661, titre court « Niort », lieu tiré du titre de la photo ; 35168742, titre court « Mayenne », le titre de la photo ne nommant que le département : point posé au centre de la Mayenne [S].
+
+Lot 4 (USE-092 à USE-096) :
+
+1. **Lieu des médias** : Échos Tricolores en France, comme sa parution précédente (USE-027) [C] ; Solar Post Cap Lights, Yeppa et Monuvista « en ligne, lieu non établi » [S] ; Ozan Gökuç posé à Istanbul, le registre le présentant comme un « site professionnel turc » et le titre de la page nommant Nişantaşı, quartier d'Istanbul [S]. La Turquie est un pays nouveau sur le globe.
+2. **Nom affiché** : Ozan Gökuç est le site professionnel d'un médecin, à son nom ; Karl a validé le 16 décembre 2026 qu'il paraisse sous ce nom.
+3. **Notices retouchées** : USE-092, la remarque du registre sur la légende de l'article (des vitrines dégradées que la photo ne montre pas) devient « illustré par la vue d'une rue de la ville, qui ne montre pas l'événement » ; USE-094, la remarque du registre (« la photo ne démontre pas que ce bateau se trouve dans la forêt ») est retirée : la photo montre, selon son titre, une barque à Villandry ; USE-093, USE-095 et USE-096, notices alignées sur celles des mêmes médias (USE-035, USE-061) ou sur le titre de la photo (la Melpomène d'Enrique Barros).
+4. **Support** [S] : Yeppa en « Guide de voyage » (plateforme de voyage), Ozan Gökuç en « Cabinet médical ».
+5. **Photos nouvelles** : 38688489, titre court « Villandry » ; 40036567, titre court « Bilbao », lieux tirés du titre des photos.
+6. **Crédit** : Monuvista crédite la photo « Karl Forterre, CC BY 4.0, via Wikimedia Commons », comme ses parutions USE-061 et USE-066 ; la notice ne le dit pas, comme les autres reprises depuis Commons.

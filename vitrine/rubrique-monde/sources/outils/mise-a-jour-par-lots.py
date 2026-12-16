@@ -40,9 +40,13 @@ FR = (46.6, 2.4)
 LIEUX = {
     'fr-zaplo': ('France', *FR, '« collectif français » (registre)', 'France'),
     'belgique': ('Belgique', 50.6, 4.6, '« site belge néerlandophone » (registre)', 'Belgique'),
+    # Lot 4
+    'fr-echos': ('France', *FR, 'site francophone consacré à la politique, à la société et aux régions, domaine .fr', 'France'),
+    'istanbul': ('Istanbul', 41.05, 28.99, '« site professionnel turc » (registre) ; Nişantaşı, quartier d’Istanbul, '
+                 'dans le titre de la page', 'Turquie'),
 }
 # Position de l'étiquette des pays qui n'en ont pas encore sur le globe.
-POSITIONS = {}
+POSITIONS = {'Turquie': [39.0, 35.2]}
 
 # id -> (support, lieu ou None pour « en ligne, lieu non établi », langue, libellé du lien, texte retouché ou None)
 ARTIA = ('Site d’information', None, 'fr', 'Lire l’article d’Artia13', None)
@@ -70,6 +74,22 @@ NOUVELLES = {
                            'entre la Belgique et les Pays-Bas, illustré par la photo d’un train en gare de Poitiers.',),
     'USE-091': OPEN[:4] + ('Site belge néerlandophone combinant actualité et discussion. Article sur une collision près du tunnel sous la '
                            'Manche, illustré par la même photo d’un train en gare de Poitiers, sans lien avec l’accident.',),
+    # Lot 4 (médias déjà présents : mêmes support, lieu, langue et libellé que leurs notices existantes)
+    'USE-092': ('Site d’information', 'fr-echos', 'fr', 'Lire l’article d’Échos Tricolores',
+                'Site numérique francophone consacré à la politique, à la société et aux régions. Article sur une manifestation à '
+                'Poitiers, illustré par la vue d’une rue de la ville, qui ne montre pas l’événement.'),
+    'USE-093': ('Site marchand', None, 'en', 'Lire l’article de Solar Post Cap Lights',
+                'Site marchand anglophone de lampes solaires pour poteaux, avec des guides et FAQ. Photo du reflet d’un lampadaire et de '
+                'fleurs à Niort, dans un guide sur les lampes d’une même allée qui ne s’allument pas toutes.'),
+    'USE-094': ('Guide de voyage', None, 'en', 'Voir la page de Yeppa',
+                'Plateforme de voyage présentant des destinations et des idées de visite. Page sur la forêt domaniale de Villandry et '
+                'les étangs de Guesnes, illustrée par une barque amarrée sur les berges, à Villandry.'),
+    'USE-095': ('Cabinet médical', 'istanbul', 'tr', 'Lire l’article d’Ozan Gökuç',
+                'Site professionnel d’un médecin turc, avec des informations sur les soins esthétiques. Article sur le prix d’un soin '
+                'esthétique, illustré par le visage de la Melpomène d’Enrique Barros, à Bilbao.'),
+    'USE-096': ('Guide touristique', None, 'fr', 'Lire le guide de Monuvista',
+                'Guide touristique en ligne consacré aux monuments et voyages en France. Guide du château de Villandry, illustré par le '
+                'carré de l’Amour passionné de ses jardins.'),
 }
 # Titre de page retouché : jamais le nom d'un particulier (règle du dépôt public).
 TITRES = {
@@ -86,6 +106,9 @@ PHOTOS = {
     # Lot 3
     '33035661': ('Niort', 'Niort', 46.323, -0.464, T),
     '35168742': ('Mayenne', 'Mayenne', 48.15, -0.65, 'titre de la photo (« en Mayenne », le département) ; point posé au centre du département'),
+    # Lot 4
+    '38688489': ('Villandry', 'Villandry', 47.34, 0.514, T),
+    '40036567': ('Bilbao', 'Bilbao', 43.263, -2.935, T),
 }
 
 

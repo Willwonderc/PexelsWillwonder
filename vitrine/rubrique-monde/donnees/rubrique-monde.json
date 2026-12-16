@@ -1,7 +1,7 @@
 {
- "_note": "Rubrique « Mes photos utilisées dans le monde », version 4A, mise à jour du 10 décembre 2026. Parutions confirmées (tiers) du registre de traçabilité de Karl : session S36 (paquet du 5 décembre 2026), puis sessions S37 à S55 (classeur du 7 décembre 2026), ajoutées par lots (lots faits : 1, 2, 3 sur 10), regroupées par photo Pexels. Lieux des médias et titres courts : voir A-VERIFIER.md. « villes » rattache un lieu à son pays ; « positions_pays » place l’étiquette de chaque pays sur le globe. Les images sont servies par Pexels.",
+ "_note": "Rubrique « Mes photos utilisées dans le monde », version 4A, mise à jour du 10 décembre 2026. Parutions confirmées (tiers) du registre de traçabilité de Karl : session S36 (paquet du 5 décembre 2026), puis sessions S37 à S55 (classeur du 7 décembre 2026), ajoutées par lots (lots faits : 1, 2, 3, 4 sur 10), regroupées par photo Pexels. Lieux des médias et titres courts : voir A-VERIFIER.md. « villes » rattache un lieu à son pays ; « positions_pays » place l’étiquette de chaque pays sur le globe. Les images sont servies par Pexels.",
  "date": "10 décembre 2026",
- "total": 90,
+ "total": 95,
  "pays": [
   "Allemagne",
   "Belgique",
@@ -17,14 +17,16 @@
   "Pologne",
   "Portugal",
   "Royaume-Uni",
+  "Turquie",
   "États-Unis"
  ],
- "en_ligne": 38,
+ "en_ligne": 41,
  "villes": {
   "Alpes-Maritimes": "France",
   "Angoulême": "France",
   "Dallas, Texas": "États-Unis",
   "Deux-Sèvres": "France",
+  "Istanbul": "Turquie",
   "La Rochelle": "France",
   "Lansingerland": "Pays-Bas",
   "Málaga": "Espagne",
@@ -89,6 +91,10 @@
   "Royaume-Uni": [
    51.25,
    -0.42
+  ],
+  "Turquie": [
+   39.0,
+   35.2
   ],
   "États-Unis": [
    32.78,
@@ -238,6 +244,10 @@
     {
      "usage": "USE-027",
      "photo": "40274380"
+    },
+    {
+     "usage": "USE-092",
+     "photo": "19047688"
     }
    ],
    "lettre": "E"
@@ -514,6 +524,10 @@
     {
      "usage": "USE-066",
      "photo": "38694055"
+    },
+    {
+     "usage": "USE-096",
+     "photo": "38694055"
     }
    ],
    "lettre": "M"
@@ -588,6 +602,17 @@
     {
      "usage": "USE-091",
      "photo": "19047681"
+    }
+   ],
+   "lettre": "O"
+  },
+  {
+   "nom": "Ozan Gökuç",
+   "support": "Cabinet médical",
+   "parutions": [
+    {
+     "usage": "USE-095",
+     "photo": "40036567"
     }
    ],
    "lettre": "O"
@@ -679,6 +704,10 @@
    "parutions": [
     {
      "usage": "USE-035",
+     "photo": "38279684"
+    },
+    {
+     "usage": "USE-093",
      "photo": "38279684"
     }
    ],
@@ -866,6 +895,17 @@
     {
      "usage": "USE-038",
      "photo": "38694057"
+    }
+   ],
+   "lettre": "Y"
+  },
+  {
+   "nom": "Yeppa",
+   "support": "Guide de voyage",
+   "parutions": [
+    {
+     "usage": "USE-094",
+     "photo": "38688489"
     }
    ],
    "lettre": "Y"
@@ -1279,6 +1319,20 @@
      },
      "raconte": null,
      "langue": "en"
+    },
+    {
+     "id": "USE-096",
+     "nom": "Monuvista",
+     "support": "Guide touristique",
+     "texte": "Guide touristique en ligne consacré aux monuments et voyages en France. Guide du château de Villandry, illustré par le carré de l’Amour passionné de ses jardins.",
+     "titre": "Château de Villandry : les plus célèbres jardins de la Loire",
+     "date": "",
+     "url": "https://www.monuvista.com/fr/monuments/chateau-de-villandry/",
+     "hote": "monuvista.com",
+     "lien": "Lire le guide de Monuvista",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
     }
    ]
   },
@@ -1432,6 +1486,25 @@
      "lieu": null,
      "raconte": null,
      "langue": "en"
+    },
+    {
+     "id": "USE-092",
+     "nom": "Échos Tricolores",
+     "support": "Site d’information",
+     "texte": "Site numérique francophone consacré à la politique, à la société et aux régions. Article sur une manifestation à Poitiers, illustré par la vue d’une rue de la ville, qui ne montre pas l’événement.",
+     "titre": "Poitiers sous tension : quand une manifestation pacifique bascule dans la violence",
+     "date": "",
+     "url": "https://echostricolores.fr/poitiers-sous-tension-quand-une-manifestation-pacifique-bascule-dans-l/",
+     "hote": "echostricolores.fr",
+     "lien": "Lire l’article d’Échos Tricolores",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "site francophone consacré à la politique, à la société et aux régions, domaine .fr"
+     },
+     "raconte": null,
+     "langue": "fr"
     }
    ]
   },
@@ -2675,6 +2748,74 @@
    ]
   },
   {
+   "id": "38279684",
+   "libelle": "Reflet artistique de fleurs et d’un lampadaire dans l’eau, effet onirique sous un ciel dégagé",
+   "titre": "Niort",
+   "ratio": 1.5,
+   "vignette": "https://images.pexels.com/photos/38279684/pexels-photo-38279684.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/38279684/pexels-photo-38279684.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/38279684/",
+   "site": "https://photos.karlforterre.fr/photo/38279684/",
+   "origine": {
+    "nom": "Niort",
+    "lat": 46.323,
+    "lon": -0.464,
+    "indice": "texte de la photo sur le site : « la Sèvre niortaise, à Niort »"
+   },
+   "palette": [
+    {
+     "c": "#398eee",
+     "sur": "#121212",
+     "contraste": 5.6
+    },
+    {
+     "c": "#27a562",
+     "sur": "#121212",
+     "contraste": 5.93
+    },
+    {
+     "c": "#37a527",
+     "sur": "#121212",
+     "contraste": 5.86
+    },
+    {
+     "c": "#27a2a5",
+     "sur": "#121212",
+     "contraste": 6.06
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-035",
+     "nom": "Solar Post Cap Lights",
+     "support": "Site marchand",
+     "texte": "Site marchand anglophone de lampes solaires pour poteaux, avec des guides et FAQ. Photo du reflet d’un lampadaire et de fleurs à Niort, dans un guide sur l’éclairage solaire.",
+     "titre": "Solar Post Cap Light Brightness FAQ: Lumens, SMD LEDs, and Coverage Answered",
+     "date": "7 septembre 2026",
+     "url": "https://solarpostcaplights.com/blog/solar-post-cap-light-brightness-faq",
+     "hote": "solarpostcaplights.com",
+     "lien": "Lire l’article de Solar Post Cap Lights",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    },
+    {
+     "id": "USE-093",
+     "nom": "Solar Post Cap Lights",
+     "support": "Site marchand",
+     "texte": "Site marchand anglophone de lampes solaires pour poteaux, avec des guides et FAQ. Photo du reflet d’un lampadaire et de fleurs à Niort, dans un guide sur les lampes d’une même allée qui ne s’allument pas toutes.",
+     "titre": "Only Some Caps in a Run Are Lighting Up: Diagnosing an Uneven Post Line",
+     "date": "",
+     "url": "https://solarpostcaplights.com/blog/only-some-solar-post-caps-lighting-up-in-a-run",
+     "hote": "solarpostcaplights.com",
+     "lien": "Lire l’article de Solar Post Cap Lights",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    }
+   ]
+  },
+  {
    "id": "13102252",
    "libelle": "Croissant de lune dans un ciel crépusculaire aux dégradés sereins",
    "titre": "La lune",
@@ -2965,60 +3106,6 @@
      },
      "raconte": null,
      "langue": "fr"
-    }
-   ]
-  },
-  {
-   "id": "38279684",
-   "libelle": "Reflet artistique de fleurs et d’un lampadaire dans l’eau, effet onirique sous un ciel dégagé",
-   "titre": "Niort",
-   "ratio": 1.5,
-   "vignette": "https://images.pexels.com/photos/38279684/pexels-photo-38279684.jpeg?auto=compress&cs=tinysrgb&w=600",
-   "grande": "https://images.pexels.com/photos/38279684/pexels-photo-38279684.jpeg?auto=compress&cs=tinysrgb&w=1300",
-   "pexels": "https://www.pexels.com/photo/38279684/",
-   "site": "https://photos.karlforterre.fr/photo/38279684/",
-   "origine": {
-    "nom": "Niort",
-    "lat": 46.323,
-    "lon": -0.464,
-    "indice": "texte de la photo sur le site : « la Sèvre niortaise, à Niort »"
-   },
-   "palette": [
-    {
-     "c": "#398eee",
-     "sur": "#121212",
-     "contraste": 5.6
-    },
-    {
-     "c": "#27a562",
-     "sur": "#121212",
-     "contraste": 5.93
-    },
-    {
-     "c": "#37a527",
-     "sur": "#121212",
-     "contraste": 5.86
-    },
-    {
-     "c": "#27a2a5",
-     "sur": "#121212",
-     "contraste": 6.06
-    }
-   ],
-   "usages": [
-    {
-     "id": "USE-035",
-     "nom": "Solar Post Cap Lights",
-     "support": "Site marchand",
-     "texte": "Site marchand anglophone de lampes solaires pour poteaux, avec des guides et FAQ. Photo du reflet d’un lampadaire et de fleurs à Niort, dans un guide sur l’éclairage solaire.",
-     "titre": "Solar Post Cap Light Brightness FAQ: Lumens, SMD LEDs, and Coverage Answered",
-     "date": "7 septembre 2026",
-     "url": "https://solarpostcaplights.com/blog/solar-post-cap-light-brightness-faq",
-     "hote": "solarpostcaplights.com",
-     "lien": "Lire l’article de Solar Post Cap Lights",
-     "lieu": null,
-     "raconte": null,
-     "langue": "en"
     }
    ]
   },
@@ -4038,6 +4125,119 @@
      },
      "raconte": null,
      "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "38688489",
+   "libelle": "Charmante barque ancienne amarrée sur les berges tranquilles de Villandry",
+   "titre": "Villandry",
+   "ratio": 1.5002,
+   "vignette": "https://images.pexels.com/photos/38688489/pexels-photo-38688489.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/38688489/pexels-photo-38688489.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/38688489/",
+   "site": "https://photos.karlforterre.fr/photo/38688489/",
+   "origine": {
+    "nom": "Villandry",
+    "lat": 47.34,
+    "lon": 0.514,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#3b85f7",
+     "sur": "#121212",
+     "contraste": 5.25
+    },
+    {
+     "c": "#90d85a",
+     "sur": "#121212",
+     "contraste": 10.84
+    },
+    {
+     "c": "#27a576",
+     "sur": "#121212",
+     "contraste": 6.0
+    },
+    {
+     "c": "#d85a8c",
+     "sur": "#121212",
+     "contraste": 5.14
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-094",
+     "nom": "Yeppa",
+     "support": "Guide de voyage",
+     "texte": "Plateforme de voyage présentant des destinations et des idées de visite. Page sur la forêt domaniale de Villandry et les étangs de Guesnes, illustrée par une barque amarrée sur les berges, à Villandry.",
+     "titre": "Forêt Domaniale de Villandry & the Guesnes Ponds",
+     "date": "",
+     "url": "https://yeppa.com/tips/villandry-foret-domaniale-de-villandry-the-guesnes-ponds",
+     "hote": "yeppa.com",
+     "lien": "Voir la page de Yeppa",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    }
+   ]
+  },
+  {
+   "id": "40036567",
+   "libelle": "Visage de la Melpomène d’Enrique Barros, à Bilbao",
+   "titre": "Bilbao",
+   "ratio": 1.5,
+   "vignette": "https://images.pexels.com/photos/40036567/pexels-photo-40036567.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/40036567/pexels-photo-40036567.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/40036567/",
+   "site": "https://photos.karlforterre.fr/photo/40036567/",
+   "origine": {
+    "nom": "Bilbao",
+    "lat": 43.263,
+    "lon": -2.935,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#6ca527",
+     "sur": "#121212",
+     "contraste": 6.29
+    },
+    {
+     "c": "#37a527",
+     "sur": "#121212",
+     "contraste": 5.86
+    },
+    {
+     "c": "#27a55e",
+     "sur": "#121212",
+     "contraste": 5.91
+    },
+    {
+     "c": "#5a7cd8",
+     "sur": "#121212",
+     "contraste": 4.74
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-095",
+     "nom": "Ozan Gökuç",
+     "support": "Cabinet médical",
+     "texte": "Site professionnel d’un médecin turc, avec des informations sur les soins esthétiques. Article sur le prix d’un soin esthétique, illustré par le visage de la Melpomène d’Enrique Barros, à Bilbao.",
+     "titre": "Endolift Fiyatları Neye Göre Değişir? Nişantaşı Rehberi",
+     "date": "",
+     "url": "https://ozangokuc.com/endolift-lazer-fiyatlari/",
+     "hote": "ozangokuc.com",
+     "lien": "Lire l’article d’Ozan Gökuç",
+     "lieu": {
+      "nom": "Istanbul",
+      "lat": 41.05,
+      "lon": 28.99,
+      "indice": "« site professionnel turc » (registre) ; Nişantaşı, quartier d’Istanbul, dans le titre de la page"
+     },
+     "raconte": null,
+     "langue": "tr"
     }
    ]
   }
