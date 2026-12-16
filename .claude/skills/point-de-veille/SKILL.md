@@ -51,7 +51,8 @@ leur suppression possible, et Mastodon muet six jours de suite alors que ses tâ
 5. Un courriel à l'équipe VRT est nécessaire : le préparer selon la méthode de
    `docs/wiki-route.md` (« Autorisations de Commons ») et le placer, avec son bouton
    Copier, en tête de l'artefact « Vos photos dans Wikipédia » (ALFRED le republie depuis
-   le Mac : vérifier que l'encart « autorisations » y est toujours).
+   le Mac : vérifier que l'encart « autorisations » y est toujours). Jamais de brouillon
+   avec l'outil Gmail : il change les liens en redirections Google.
 
 ## 2. Photo du jour
 

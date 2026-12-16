@@ -167,11 +167,14 @@ demande son courriel.
    Commons et son lien Pexels, la licence affichée sur sa page, puis « Photographe, auteur
    des photographies » et la date. Avant de la donner à Karl, vérifier sur Commons chaque
    nom, chaque lien (il ouvre la bonne page) et chaque licence.
-3. **Des liens directs, toujours.** Les écrire, ou les copier depuis la barre d'adresse de
-   Commons ou depuis le texte préparé en session, **jamais depuis un courriel reçu dans
-   Gmail**, qui les entoure d'une redirection `https://www.google.com/url?q=…`. L'équipe a
-   refusé ces liens le 14 décembre (« sans tout ce bazar de Google autour »). Avant
-   d'envoyer, survoler un lien : il commence par `https://commons.wikimedia.org`.
+3. **Des liens directs, toujours.** Karl colle lui-même le texte préparé en session dans un
+   nouveau courriel (bouton Copier de l'artefact). **Aucune session ne prépare de brouillon
+   avec l'outil Gmail** : il remplace chaque lien par une redirection
+   `https://www.google.com/url?q=…` (constaté le 16 décembre 2026 ; c'est ce qui avait abîmé
+   le courriel du 11 décembre). Jamais non plus de lien copié depuis un courriel reçu dans
+   Gmail, pour la même raison. L'équipe a refusé ces liens le 14 décembre (« sans tout ce
+   bazar de Google autour »). Avant d'envoyer, survoler un lien : il commence par
+   `https://commons.wikimedia.org`.
 4. **Un seul numéro de dossier par courriel.** Pour compléter un dossier, répondre avec
    `[Ticket#…]` dans l'objet ; pour un nouveau lot, écrire un nouveau courriel, qui ouvre
    un nouveau dossier. Ne demander ni autorisation pour l'avenir ni rattachement au compte.

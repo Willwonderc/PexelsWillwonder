@@ -254,7 +254,8 @@ GitHub. Plan complet : `docs/plan.md` ; feuille de route du site et de la promot
   on ne retire jamais une ligne de `wikipedia.csv`, même si un autre contributeur enlève la
   photo de l'article : on le signale seulement à Karl.
   Autorisations de Commons (équipe VRT) : toute photo déjà sur Pexels demande son courriel,
-  liens directs, jamais copiés depuis Gmail, texte remonté en tête du suivi (artefact « Vos
+  liens directs, jamais copiés depuis Gmail ni passés par un brouillon de l'outil Gmail (il les
+  change en redirections Google), texte remonté en tête du suivi (artefact « Vos
   photos dans Wikipédia » et PDF) ; méthode dans `docs/wiki-route.md`, dossiers dans
   `docs/wiki-suivi/a-faire.md` (section 5).
 - Logo KF’ : `vitrine/statique/logo.svg` (vectorisé, `currentColor`) et

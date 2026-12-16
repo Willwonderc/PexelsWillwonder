@@ -119,9 +119,11 @@ venir**. Chaque nouveau versement d'une photo déjà sur Pexels demande donc son
 les jours qui suivent.
 
 Méthode complète : `docs/wiki-route.md`, « Autorisations de Commons : la méthode à retenir ».
-Dans chaque courriel, écrire les liens à la main ou les copier depuis la barre d'adresse de
-Commons, **jamais depuis un courriel reçu dans Gmail** : Gmail les entoure alors d'une
-redirection `https://www.google.com/url?q=…`, que l'équipe refuse.
+Dans chaque courriel, Karl colle lui-même le texte préparé en session : **jamais de
+brouillon préparé par une session avec l'outil Gmail, ni de lien copié depuis un courriel
+reçu**. Les deux changent les liens en redirections `https://www.google.com/url?q=…`, que
+l'équipe refuse (le courriel du 11 décembre partait d'un tel brouillon ; constaté le
+16 décembre sur un nouveau brouillon, aussitôt supprimé).
 
 Point de veille du 16 décembre (complet, `docs/wiki-suivi/veille_commons.py`) : 36 fichiers
 relus, 26 avec leur dossier, 9 en attente (les 5 du 11 décembre et les 4 du 23 novembre), 1
