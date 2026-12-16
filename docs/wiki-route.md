@@ -149,6 +149,47 @@ L'exemple de l'hôtel de ville de Niort (29 octobre 2026) :
   de ce qu'elle montre (l'escalier d'accès), sans toucher à l'infobox.
 - La notoriété d'une photo ailleurs (Pexels) n'est jamais un argument sur Wikipédia.
 
+## Autorisations de Commons : la méthode à retenir (équipe VRT)
+
+Leçons du 23 novembre, du 11 et du 14 décembre 2026. Une photo publiée sur Pexels avant
+Commons passe pour une photo déjà publiée ailleurs : sans autorisation enregistrée, un
+contributeur la marque « No permission since » (cinq fichiers le 11 décembre, par
+ForeverFlying) et Commons peut la supprimer au bout de sept jours. La remarque de l'équipe
+du 23 novembre (« pas nécessairement besoin d'une autorisation » pour ses propres photos,
+sauf si quelqu'un doute de la paternité) ne protège donc pas une photo déjà sur Pexels.
+L'équipe ne peut pas non plus enregistrer d'autorisation pour l'avenir : chaque versement
+demande son courriel.
+
+1. **Verser** la photo avec `{{subst:PP}}` dans le champ « permission » (le modèle prend la
+   date seul) et, dans la description, le lien de la photo sur Pexels.
+2. **Préparer le courriel (session)**, dans les jours qui suivent et avant trente jours :
+   la déclaration du modèle COM:CONSENT, pour chaque fichier son nom exact, son lien
+   Commons et son lien Pexels, la licence affichée sur sa page, puis « Photographe, auteur
+   des photographies » et la date. Avant de la donner à Karl, vérifier sur Commons chaque
+   nom, chaque lien (il ouvre la bonne page) et chaque licence.
+3. **Des liens directs, toujours.** Karl colle lui-même le texte préparé en session dans un
+   nouveau courriel (bouton Copier de l'artefact). **Aucune session ne prépare de brouillon
+   avec l'outil Gmail** : il remplace chaque lien par une redirection
+   `https://www.google.com/url?q=…` (constaté le 16 décembre 2026 ; c'est ce qui avait abîmé
+   le courriel du 11 décembre). Jamais non plus de lien copié depuis un courriel reçu dans
+   Gmail, pour la même raison. L'équipe a refusé ces liens le 14 décembre (« sans tout ce
+   bazar de Google autour »). Avant d'envoyer, survoler un lien : il commence par
+   `https://commons.wikimedia.org`.
+4. **Un seul numéro de dossier par courriel.** Pour compléter un dossier, répondre avec
+   `[Ticket#…]` dans l'objet ; pour un nouveau lot, écrire un nouveau courriel, qui ouvre
+   un nouveau dossier. Ne demander ni autorisation pour l'avenir ni rattachement au compte.
+5. **Remonter le courriel en tête du suivi.** La session met le texte prêt à coller en tête
+   du suivi que Karl lit : encart « À faire d'abord » de l'artefact « Vos photos dans
+   Wikipédia » (avec un bouton Copier) et du PDF (`docs/wiki-suivi/courriel-a-envoyer.txt`,
+   lu par `fabriquer.py`). Karl l'envoie ; la session n'envoie jamais rien elle-même.
+6. **Suivre.** Noter la date d'envoi et le numéro de dossier dans
+   `docs/wiki-suivi/a-faire.md` (section 5) ; quelques jours plus tard, vérifier sur chaque
+   fichier que le modèle est devenu `{{PermissionTicket|id=…}}`, puis retirer l'encart.
+   `docs/wiki-suivi/veille_commons.py` relit d'un coup l'état de tous les fichiers et leur
+   présence dans les articles (point de veille, `.claude/skills/point-de-veille/`). Un
+   fichier marqué « No permission since » : remplacer le marquage par `{{subst:PP}}` et
+   répondre au dossier sans attendre.
+
 ## Bonnes manières avec les serveurs de Wikimédia
 
 - Une demande toutes les 8 à 15 secondes, avec un User-Agent qui donne un contact

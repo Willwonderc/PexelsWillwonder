@@ -7,15 +7,14 @@
 name: Photo du jour
 
 on:
-  # GitHub lance les tâches programmées avec des heures de retard : de 5 à 8 heures le
-  # matin et d'environ 4 heures 30 l'après-midi, du 27 septembre au 3 octobre 2026. Chaque
-  # publication a donc un passage avancé, qui attend l'heure prévue s'il arrive en avance,
-  # et un passage de secours à l'heure prévue, qui ne publie que ce qui manque encore.
+  # GitHub lance les tâches programmées avec des heures de retard : de 4 à 8 heures fin
+  # septembre 2026, de 9 à 16 heures en décembre. Aucun passage n'est donc lié à un
+  # réseau : chacun regarde l'heure à laquelle il arrive et publie ce qui manque ce
+  # jour-là, en attendant l'heure prévue s'il est en avance (5 heures 30 au plus).
+  # Quatre passages par jour, étalés, pour qu'il en arrive toujours un à temps.
   schedule:
-    # Bluesky et Instagram à 6 h 47 UTC : 8 h 47 à Paris en été, 7 h 47 en hiver.
     - cron: "17 1 * * *"
     - cron: "47 6 * * *"
-    # Mastodon à 15 h 47 UTC : 17 h 47 à Paris en été, 11 h 47 à New York.
     - cron: "47 10 * * *"
     - cron: "47 15 * * *"
   workflow_dispatch:
@@ -30,69 +29,81 @@ concurrency:
 jobs:
   publier:
     runs-on: ubuntu-latest
-    # 5 heures 30 d'attente au plus, puis la publication.
+    # 5 heures 30 d'attente au plus, puis les publications.
     timeout-minutes: 355
     steps:
-      # Un passage avancé arrivé avant l'heure prévue l'attend ; arrivé après, il publie
-      # tout de suite. Lancée à la main (Run workflow), la tâche n'attend pas.
-      - name: Attendre l'heure de publication
-        env:
-          PASSAGE: ${{ github.event.schedule }}
-        run: |
-          case "$PASSAGE" in
-            "17 1 * * *"|"47 6 * * *") heure="06:47" ;;
-            "47 10 * * *"|"47 15 * * *") heure="15:47" ;;
-            *) exit 0 ;;
-          esac
-          attente=$(( $(date -u -d "today $heure" +%s) - $(date -u +%s) ))
-          # Un passage de la veille, que GitHub lance après minuit (le passage de 15 h 47 l'a
-          # fait le 24 novembre 2026 à 2 h 35), croirait devoir attendre l'heure du jour même
-          # et bloquerait les passages suivants jusqu'à sa limite de temps. L'attente utile
-          # la plus longue étant de 5 h 30 (1 h 17 → 6 h 47), au-delà de 6 heures il s'arrête :
-          # les passages du jour feront la publication.
-          if [ "$attente" -gt 21600 ]; then
-            echo "Passage de la veille, arrivé après minuit : rien à faire."
-            echo "PASSAGE_PERIME=1" >> "$GITHUB_ENV"
-            exit 0
-          fi
-          if [ "$attente" -gt 0 ]; then
-            echo "En avance : attente de $(( attente / 60 )) minutes, jusqu'à $heure UTC."
-            sleep "$attente"
-          fi
-
-      # Toujours la dernière version de main, qui contient le journal du passage précédent.
       - uses: actions/checkout@v4
-        if: env.PASSAGE_PERIME != '1'
         with:
           ref: main
 
+      # Heures prévues, en UTC : Bluesky et Instagram à 6 h 47 (7 h 47 à Paris en hiver),
+      # au plus fort de la communauté #UnJourUnePhoto ; Mastodon à 15 h 47 (16 h 47 à Paris,
+      # 10 h 47 à New York), quand son public anglophone est éveillé. Le programme sait ce
+      # qui est déjà publié aujourd'hui (date UTC) et ne publie jamais deux fois.
+      # Mastodon est resté muet six jours en décembre 2026 : ses passages, lancés après
+      # minuit, étaient abandonnés comme « passages de la veille ». D'où cette règle : tout
+      # passage publie Bluesky et Instagram dès 6 h 47, puis Mastodon dès 15 h 47.
       - name: Publier la photo du jour
-        if: env.PASSAGE_PERIME != '1'
         env:
           BLUESKY_IDENTIFIANT: ${{ secrets.BLUESKY_IDENTIFIANT }}
           BLUESKY_MOT_DE_PASSE_APPLI: ${{ secrets.BLUESKY_MOT_DE_PASSE_APPLI }}
           MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
           MASTODON_JETON: ${{ secrets.MASTODON_JETON }}
           INSTAGRAM_JETON: ${{ secrets.INSTAGRAM_JETON }}
-          PASSAGE: ${{ github.event.schedule }}
-        # Lancée à la main (Run workflow), la tâche publie sur tous les réseaux qui n'ont
-        # pas encore eu leur photo du jour.
+          EVENEMENT: ${{ github.event_name }}
         run: |
-          case "$PASSAGE" in
-            "17 1 * * *"|"47 6 * * *") python3 reseaux/photo_du_jour.py --reseaux bluesky,instagram ;;
-            "47 10 * * *"|"47 15 * * *") python3 reseaux/photo_du_jour.py --reseaux mastodon ;;
-            *) python3 reseaux/photo_du_jour.py ;;
-          esac
+          MATIN="06:47"        # Bluesky et Instagram
+          APRES_MIDI="15:47"   # Mastodon
+          ATTENTE_MAX=19800    # 5 heures 30, en secondes
+          statut=0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      # Même si un réseau a échoué, garder la trace de ce que les autres ont publié.
-      - name: Enregistrer le journal des publications
-        if: always() && env.PASSAGE_PERIME != '1'
-        run: |
-          if [ -n "$(git status --porcelain reseaux/photo-du-jour.json)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add reseaux/photo-du-jour.json
-            git commit -m "Photo du jour publiée"
+          secondes_avant() { echo $(( $(date -u -d "today $1" +%s) - $(date -u +%s) )); }
+
+          # Garder la trace de ce qui est publié, même si un réseau a échoué.
+          enregistrer() {
+            if [ -n "$(git status --porcelain reseaux/photo-du-jour.json)" ]; then
+              git add reseaux/photo-du-jour.json
+              git commit -m "Photo du jour publiée"
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          }
+
+          # Repartir du dernier journal de main (une attente a pu durer des heures), publier,
+          # enregistrer.
+          publier() {
             git pull --rebase origin main
-            git push origin HEAD:main
+            python3 reseaux/photo_du_jour.py "$@" || statut=1
+            enregistrer
+          }
+
+          # Lancée à la main (Run workflow) : tout ce qui manque, tout de suite.
+          if [ "$EVENEMENT" != "schedule" ]; then
+            publier
+            exit "$statut"
           fi
+
+          attente=$(secondes_avant "$MATIN")
+          if [ "$attente" -gt "$ATTENTE_MAX" ]; then
+            echo "Arrivé vers minuit, trop tôt pour attendre $MATIN UTC : un passage suivant publiera."
+            exit 0
+          fi
+          if [ "$attente" -gt 0 ]; then
+            echo "En avance : attente de $(( attente / 60 )) minutes, jusqu'à $MATIN UTC."
+            sleep "$attente"
+          fi
+          publier --reseaux bluesky,instagram
+
+          attente=$(secondes_avant "$APRES_MIDI")
+          if [ "$attente" -gt "$ATTENTE_MAX" ]; then
+            echo "Mastodon : trop tôt pour attendre $APRES_MIDI UTC, un passage suivant publiera."
+            exit "$statut"
+          fi
+          if [ "$attente" -gt 0 ]; then
+            echo "Mastodon : attente de $(( attente / 60 )) minutes, jusqu'à $APRES_MIDI UTC."
+            sleep "$attente"
+          fi
+          publier --reseaux mastodon
+          exit "$statut"

@@ -1,7 +1,7 @@
 {
- "_note": "Rubrique « Mes photos utilisées dans le monde », version 4A, mise à jour du 10 décembre 2026. Parutions confirmées (tiers) du registre de traçabilité de Karl : session S36 (paquet du 5 décembre 2026), puis sessions S37 à S55 (classeur du 7 décembre 2026), ajoutées par lots (lots faits : 1, 2 sur 10), regroupées par photo Pexels. Lieux des médias et titres courts : voir A-VERIFIER.md. « villes » rattache un lieu à son pays ; « positions_pays » place l’étiquette de chaque pays sur le globe. Les images sont servies par Pexels.",
+ "_note": "Rubrique « Mes photos utilisées dans le monde », version 4A, mise à jour du 10 décembre 2026. Parutions confirmées (tiers) du registre de traçabilité de Karl : session S36 (paquet du 5 décembre 2026), puis sessions S37 à S55 (classeur du 7 décembre 2026), ajoutées par lots (lots faits : 1, 2, 3 sur 10), regroupées par photo Pexels. Lieux des médias et titres courts : voir A-VERIFIER.md. « villes » rattache un lieu à son pays ; « positions_pays » place l’étiquette de chaque pays sur le globe. Les images sont servies par Pexels.",
  "date": "10 décembre 2026",
- "total": 85,
+ "total": 90,
  "pays": [
   "Allemagne",
   "Belgique",
@@ -580,6 +580,14 @@
     {
      "usage": "USE-028",
      "photo": "19047681"
+    },
+    {
+     "usage": "USE-090",
+     "photo": "19047681"
+    },
+    {
+     "usage": "USE-091",
+     "photo": "19047681"
     }
    ],
    "lettre": "O"
@@ -873,6 +881,18 @@
     {
      "usage": "USE-086",
      "photo": "32053231"
+    },
+    {
+     "usage": "USE-087",
+     "photo": "34500384"
+    },
+    {
+     "usage": "USE-088",
+     "photo": "33035661"
+    },
+    {
+     "usage": "USE-089",
+     "photo": "35168742"
     }
    ],
    "lettre": "Z"
@@ -1545,6 +1565,165 @@
    ]
   },
   {
+   "id": "19047681",
+   "libelle": "Vue aérienne en noir et blanc d’un train en gare, symbole du transport urbain",
+   "titre": "Poitiers",
+   "ratio": 1.5,
+   "vignette": "https://images.pexels.com/photos/19047681/pexels-photo-19047681.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/19047681/pexels-photo-19047681.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/19047681/",
+   "site": "https://photos.karlforterre.fr/photo/19047681/",
+   "origine": {
+    "nom": "Poitiers",
+    "lat": 46.58,
+    "lon": 0.34,
+    "indice": "galerie « Poitiers et son pays pictave »"
+   },
+   "palette": [
+    {
+     "c": "#1c1c1c",
+     "sur": "#ffffff",
+     "contraste": 17.04
+    },
+    {
+     "c": "#545454",
+     "sur": "#ffffff",
+     "contraste": 7.57
+    },
+    {
+     "c": "#969696",
+     "sur": "#121212",
+     "contraste": 6.33
+    },
+    {
+     "c": "#cdcdcd",
+     "sur": "#121212",
+     "contraste": 11.78
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-006",
+     "nom": "Merca2",
+     "support": "Presse économique",
+     "texte": "Média numérique espagnol d’actualité économique et d’entreprises. Image de tête d’un article en espagnol sur la reconstruction de la ligne Madrid–Séville.",
+     "titre": "Adif ya puede reconstruir la línea Madrid-Sevilla: la jueza del siniestro de Urda da luz verde",
+     "date": "20 novembre 2026",
+     "url": "https://www.merca2.es/2026/11/20/adif-linea-madrid-sevilla-reconstruccion-2512824/",
+     "hote": "merca2.es",
+     "lien": "Lire l’article de Merca2",
+     "lieu": {
+      "nom": "Espagne",
+      "lat": 40.2,
+      "lon": -3.7,
+      "indice": "« média numérique espagnol » (registre)"
+     },
+     "raconte": {
+      "nom": "Ligne Madrid–Séville",
+      "lat": 38.9,
+      "lon": -4.6,
+      "indice": "article sur la reconstruction de la ligne (registre)"
+     },
+     "langue": "es"
+    },
+    {
+     "id": "USE-020",
+     "nom": "Vesper",
+     "support": "Média d’actualité",
+     "texte": "Site multilingue publiant des synthèses d’actualité internationale assistées par intelligence artificielle. Train en noir et blanc illustrant un résumé d’un article de Nikkei Asia sur le ferroviaire au Vietnam.",
+     "titre": "Vietnam’s Vingroup signs $1bn bullet train deal with Siemens",
+     "date": "23 septembre 2026",
+     "url": "https://www.vespernews.com/en/news/f8616d4d-cd9b-453a-86b7-446ba0994a4d",
+     "hote": "vespernews.com",
+     "lien": "Lire l’article de Vesper",
+     "lieu": null,
+     "raconte": {
+      "nom": "Viêt Nam",
+      "lat": 16.0,
+      "lon": 107.5,
+      "indice": "résumé d'un article sur le ferroviaire au Vietnam (registre)"
+     },
+     "langue": "en"
+    },
+    {
+     "id": "USE-028",
+     "nom": "OpenNieuws",
+     "support": "Site d’information",
+     "texte": "Site belge néerlandophone qui associe articles d’actualité et espace de discussion ; il présente ici une synthèse avec ses sources. La photo du train en noir et blanc, prise à Poitiers, illustre en tête un article sur un accident ferroviaire à Eindhoven.",
+     "titre": "Nederlander (49) dood, Belg (37) zwaargewond na aanrijding met trein in Eindhoven",
+     "date": "15 novembre 2026",
+     "url": "https://opennieuws.be/nieuws/belg-zwaargewond-na-aanrijding-met-trein-in-eindhoven/",
+     "hote": "opennieuws.be",
+     "lien": "Lire l’article d’OpenNieuws",
+     "lieu": {
+      "nom": "Belgique",
+      "lat": 50.6,
+      "lon": 4.6,
+      "indice": "« site belge néerlandophone » (registre)"
+     },
+     "raconte": null,
+     "langue": "nl"
+    },
+    {
+     "id": "USE-045",
+     "nom": "Wiadomości PRO",
+     "support": "Site d’information",
+     "texte": "Site polonais d’actualité générale. Article sur la nomination du dirigeant du projet Port Polska, illustré par un train en noir et blanc.",
+     "titre": "Piotr Borys nowym prezesem CPK. Pokieruje spółką Port Polska",
+     "date": "30 octobre 2026",
+     "url": "https://www.wiadomosci.pro/artykul/wpr-20261030-110218-pl-piotr-borys-nowym-prezesem-cpk-rada-nadz",
+     "hote": "wiadomosci.pro",
+     "lien": "Lire l’article de Wiadomości PRO",
+     "lieu": {
+      "nom": "Pologne",
+      "lat": 52.0,
+      "lon": 19.4,
+      "indice": "« site polonais d’actualité générale » (registre)"
+     },
+     "raconte": null,
+     "langue": "pl"
+    },
+    {
+     "id": "USE-090",
+     "nom": "OpenNieuws",
+     "support": "Site d’information",
+     "texte": "Site belge néerlandophone combinant actualité et discussion. Article sur une interruption du trafic ferroviaire entre la Belgique et les Pays-Bas, illustré par la photo d’un train en gare de Poitiers.",
+     "titre": "Spoorverbindingen België-Nederland woensdag volledig plat door staking — OpenNieuws",
+     "date": "",
+     "url": "https://opennieuws.be/nieuws/spoorverbindingen-belgie-nederland-woensdag-volledig-plat-door-staking/",
+     "hote": "opennieuws.be",
+     "lien": "Lire l’article d’OpenNieuws",
+     "lieu": {
+      "nom": "Belgique",
+      "lat": 50.6,
+      "lon": 4.6,
+      "indice": "« site belge néerlandophone » (registre)"
+     },
+     "raconte": null,
+     "langue": "nl"
+    },
+    {
+     "id": "USE-091",
+     "nom": "OpenNieuws",
+     "support": "Site d’information",
+     "texte": "Site belge néerlandophone combinant actualité et discussion. Article sur une collision près du tunnel sous la Manche, illustré par la même photo d’un train en gare de Poitiers, sans lien avec l’accident.",
+     "titre": "Meerdere gewonden na botsing goederentrein en minibus bij Kanaaltunnel — OpenNieuws",
+     "date": "",
+     "url": "https://opennieuws.be/nieuws/meerdere-gewonden-na-botsing-goederentrein-en-minibus-bij-kanaaltunnel/",
+     "hote": "opennieuws.be",
+     "lien": "Lire l’article d’OpenNieuws",
+     "lieu": {
+      "nom": "Belgique",
+      "lat": 50.6,
+      "lon": 4.6,
+      "indice": "« site belge néerlandophone » (registre)"
+     },
+     "raconte": null,
+     "langue": "nl"
+    }
+   ]
+  },
+  {
    "id": "38694057",
    "libelle": "Vue aérienne des parterres élaborés des jardins de Villandry",
    "titre": "Villandry",
@@ -1772,6 +1951,25 @@
      "lieu": null,
      "raconte": null,
      "langue": "en"
+    },
+    {
+     "id": "USE-087",
+     "nom": "Zaplo Studio",
+     "support": "Agence web",
+     "texte": "Collectif français proposant des sites web, des outils IA et du référencement local. Page de services pour Cognac illustrée par la mairie de Cognac.",
+     "titre": "Agence IA & web À Cognac (16100) — Sites internet & SEO local · Zaplo Studio",
+     "date": "",
+     "url": "https://zaplostudio.com/implantations/agence-ia-cognac",
+     "hote": "zaplostudio.com",
+     "lien": "Voir la page de Zaplo Studio",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "« collectif français » (registre)"
+     },
+     "raconte": null,
+     "langue": "fr"
     }
    ]
   },
@@ -1888,127 +2086,6 @@
      },
      "raconte": null,
      "langue": "fr"
-    }
-   ]
-  },
-  {
-   "id": "19047681",
-   "libelle": "Vue aérienne en noir et blanc d’un train en gare, symbole du transport urbain",
-   "titre": "Poitiers",
-   "ratio": 1.5,
-   "vignette": "https://images.pexels.com/photos/19047681/pexels-photo-19047681.jpeg?auto=compress&cs=tinysrgb&w=600",
-   "grande": "https://images.pexels.com/photos/19047681/pexels-photo-19047681.jpeg?auto=compress&cs=tinysrgb&w=1300",
-   "pexels": "https://www.pexels.com/photo/19047681/",
-   "site": "https://photos.karlforterre.fr/photo/19047681/",
-   "origine": {
-    "nom": "Poitiers",
-    "lat": 46.58,
-    "lon": 0.34,
-    "indice": "galerie « Poitiers et son pays pictave »"
-   },
-   "palette": [
-    {
-     "c": "#1c1c1c",
-     "sur": "#ffffff",
-     "contraste": 17.04
-    },
-    {
-     "c": "#545454",
-     "sur": "#ffffff",
-     "contraste": 7.57
-    },
-    {
-     "c": "#969696",
-     "sur": "#121212",
-     "contraste": 6.33
-    },
-    {
-     "c": "#cdcdcd",
-     "sur": "#121212",
-     "contraste": 11.78
-    }
-   ],
-   "usages": [
-    {
-     "id": "USE-006",
-     "nom": "Merca2",
-     "support": "Presse économique",
-     "texte": "Média numérique espagnol d’actualité économique et d’entreprises. Image de tête d’un article en espagnol sur la reconstruction de la ligne Madrid–Séville.",
-     "titre": "Adif ya puede reconstruir la línea Madrid-Sevilla: la jueza del siniestro de Urda da luz verde",
-     "date": "20 novembre 2026",
-     "url": "https://www.merca2.es/2026/11/20/adif-linea-madrid-sevilla-reconstruccion-2512824/",
-     "hote": "merca2.es",
-     "lien": "Lire l’article de Merca2",
-     "lieu": {
-      "nom": "Espagne",
-      "lat": 40.2,
-      "lon": -3.7,
-      "indice": "« média numérique espagnol » (registre)"
-     },
-     "raconte": {
-      "nom": "Ligne Madrid–Séville",
-      "lat": 38.9,
-      "lon": -4.6,
-      "indice": "article sur la reconstruction de la ligne (registre)"
-     },
-     "langue": "es"
-    },
-    {
-     "id": "USE-020",
-     "nom": "Vesper",
-     "support": "Média d’actualité",
-     "texte": "Site multilingue publiant des synthèses d’actualité internationale assistées par intelligence artificielle. Train en noir et blanc illustrant un résumé d’un article de Nikkei Asia sur le ferroviaire au Vietnam.",
-     "titre": "Vietnam’s Vingroup signs $1bn bullet train deal with Siemens",
-     "date": "23 septembre 2026",
-     "url": "https://www.vespernews.com/en/news/f8616d4d-cd9b-453a-86b7-446ba0994a4d",
-     "hote": "vespernews.com",
-     "lien": "Lire l’article de Vesper",
-     "lieu": null,
-     "raconte": {
-      "nom": "Viêt Nam",
-      "lat": 16.0,
-      "lon": 107.5,
-      "indice": "résumé d'un article sur le ferroviaire au Vietnam (registre)"
-     },
-     "langue": "en"
-    },
-    {
-     "id": "USE-028",
-     "nom": "OpenNieuws",
-     "support": "Site d’information",
-     "texte": "Site belge néerlandophone qui associe articles d’actualité et espace de discussion ; il présente ici une synthèse avec ses sources. La photo du train en noir et blanc, prise à Poitiers, illustre en tête un article sur un accident ferroviaire à Eindhoven.",
-     "titre": "Nederlander (49) dood, Belg (37) zwaargewond na aanrijding met trein in Eindhoven",
-     "date": "15 novembre 2026",
-     "url": "https://opennieuws.be/nieuws/belg-zwaargewond-na-aanrijding-met-trein-in-eindhoven/",
-     "hote": "opennieuws.be",
-     "lien": "Lire l’article d’OpenNieuws",
-     "lieu": {
-      "nom": "Belgique",
-      "lat": 50.6,
-      "lon": 4.6,
-      "indice": "« site belge néerlandophone » (registre)"
-     },
-     "raconte": null,
-     "langue": "nl"
-    },
-    {
-     "id": "USE-045",
-     "nom": "Wiadomości PRO",
-     "support": "Site d’information",
-     "texte": "Site polonais d’actualité générale. Article sur la nomination du dirigeant du projet Port Polska, illustré par un train en noir et blanc.",
-     "titre": "Piotr Borys nowym prezesem CPK. Pokieruje spółką Port Polska",
-     "date": "30 octobre 2026",
-     "url": "https://www.wiadomosci.pro/artykul/wpr-20261030-110218-pl-piotr-borys-nowym-prezesem-cpk-rada-nadz",
-     "hote": "wiadomosci.pro",
-     "lien": "Lire l’article de Wiadomości PRO",
-     "lieu": {
-      "nom": "Pologne",
-      "lat": 52.0,
-      "lon": 19.4,
-      "indice": "« site polonais d’actualité générale » (registre)"
-     },
-     "raconte": null,
-     "langue": "pl"
     }
    ]
   },
@@ -3833,6 +3910,124 @@
      "titre": "Agence IA & web À Angers (49000) — Sites internet & SEO local · Zaplo Studio",
      "date": "",
      "url": "https://zaplostudio.com/implantations/agence-ia-angers",
+     "hote": "zaplostudio.com",
+     "lien": "Voir la page de Zaplo Studio",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "« collectif français » (registre)"
+     },
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "33035661",
+   "libelle": "Les flèches jumelles de l’église Saint-André de Niort, encadrées de verdure en été",
+   "titre": "Niort",
+   "ratio": 0.6667,
+   "vignette": "https://images.pexels.com/photos/33035661/pexels-photo-33035661.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/33035661/pexels-photo-33035661.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/33035661/",
+   "site": "https://photos.karlforterre.fr/photo/33035661/",
+   "origine": {
+    "nom": "Niort",
+    "lat": 46.323,
+    "lon": -0.464,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#0982d7",
+     "sur": "#121212",
+     "contraste": 4.63
+    },
+    {
+     "c": "#74b616",
+     "sur": "#121212",
+     "contraste": 7.53
+    },
+    {
+     "c": "#27a566",
+     "sur": "#121212",
+     "contraste": 5.94
+    },
+    {
+     "c": "#76c3f9",
+     "sur": "#121212",
+     "contraste": 9.76
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-088",
+     "nom": "Zaplo Studio",
+     "support": "Agence web",
+     "texte": "Collectif français proposant des sites web, des outils IA et du référencement local. Page de services pour les Deux-Sèvres, illustrée par les flèches de l’église Saint-André de Niort.",
+     "titre": "Agence IA & web Dans les Deux-Sèvres (79) — Sites internet & SEO local · Zaplo Studio",
+     "date": "",
+     "url": "https://zaplostudio.com/implantations/agence-ia-deux-sevres",
+     "hote": "zaplostudio.com",
+     "lien": "Voir la page de Zaplo Studio",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "« collectif français » (registre)"
+     },
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "35168742",
+   "libelle": "Tour-horloge en pierre entourée de verdure luxuriante, en Mayenne",
+   "titre": "Mayenne",
+   "ratio": 0.6667,
+   "vignette": "https://images.pexels.com/photos/35168742/pexels-photo-35168742.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/35168742/pexels-photo-35168742.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/35168742/",
+   "site": "https://photos.karlforterre.fr/photo/35168742/",
+   "origine": {
+    "nom": "Mayenne",
+    "lat": 48.15,
+    "lon": -0.65,
+    "indice": "titre de la photo (« en Mayenne », le département) ; point posé au centre du département"
+   },
+   "palette": [
+    {
+     "c": "#c4b208",
+     "sur": "#121212",
+     "contraste": 8.67
+    },
+    {
+     "c": "#5a99d8",
+     "sur": "#121212",
+     "contraste": 6.23
+    },
+    {
+     "c": "#5ad8c6",
+     "sur": "#121212",
+     "contraste": 10.77
+    },
+    {
+     "c": "#f9ed76",
+     "sur": "#121212",
+     "contraste": 15.53
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-089",
+     "nom": "Zaplo Studio",
+     "support": "Agence web",
+     "texte": "Collectif français proposant des sites web, des outils IA et du référencement local. Page de services pour la Mayenne illustrée par une tour-horloge.",
+     "titre": "Agence IA & web En Mayenne (53) — Sites internet & SEO local · Zaplo Studio",
+     "date": "",
+     "url": "https://zaplostudio.com/implantations/agence-ia-mayenne",
      "hote": "zaplostudio.com",
      "lien": "Voir la page de Zaplo Studio",
      "lieu": {

@@ -101,7 +101,8 @@ Où sert chaque jeton connu :
 
 | Message | Ce que cela veut dire | Que faire |
 |---|---|---|
-| Pas de photo ce matin | GitHub lance ses tâches avec 4 à 8 heures de retard ; des passages de secours suivent dans la journée. | Attendre le soir. Toujours rien le lendemain : voir la croix rouge ci-dessus. |
+| Pas de photo ce matin | GitHub lance ses tâches avec des heures de retard (jusqu'à 16 heures en décembre 2026) ; chacun des quatre passages du jour publie ce qui manque. | Attendre le soir. Toujours rien le lendemain : voir la croix rouge ci-dessus. |
+| Un réseau sans publication plusieurs jours, sans croix rouge | Des passages arrivés trop tard ont pu être abandonnés (c'est ce qui a rendu Mastodon muet du 9 au 14 décembre 2026, corrigé le 16). | Demander un point de veille à une session : elle lit le journal des passages et trouve la cause. |
 | Instagram, « code 190 » (*Session has expired*) | Le jeton Instagram a expiré, parce que la tâche « Jeton Instagram » a échoué. | Refaire le jeton : `reseaux/README.md`, étape 5.6. |
 
 ## Wikipédia et Commons
@@ -110,7 +111,8 @@ Où sert chaque jeton connu :
 |---|---|---|
 | Une photo retirée d'un article (notification « modification annulée », ou contrôle de la semaine) | Un autre contributeur a fait un autre choix. | Ne **jamais** la remettre : ce serait une guerre d'édition. Lire la raison dans l'historique de l'article, puis prévenir une session, qui la note « Refusée » dans le suivi. Pour en parler : un message poli sur la page de discussion de l'article, comme pour l'hôtel de ville de Niort. |
 | Un message sur votre page de discussion | Un contributeur vous écrit. | Le lire et répondre poliment, en signant `~~~~`. Une session peut préparer la réponse. |
-| Un courriel de l'équipe VRT, ou un `{{Permission pending}}` qui dure | Commons attend la confirmation de votre autorisation pour des photos déjà sur Pexels. Sans elle, le fichier peut être supprimé au bout d'environ un mois. | Répondre au courriel de l'équipe VRT, en ajoutant les noms des nouveaux fichiers. |
+| Un courriel de l'équipe VRT, ou un `{{Permission pending}}` qui dure | Commons attend la confirmation de votre autorisation pour des photos déjà sur Pexels. Sans elle, le fichier peut être supprimé au bout d'environ un mois. | Envoyer le courriel qu'une session prépare et place en tête du suivi (« Vos photos dans Wikipédia »), avec le bouton Copier. Des liens directs seulement : coller soi-même le texte dans un nouveau courriel, jamais un brouillon préparé par une session avec l'outil Gmail ni un lien copié depuis un courriel reçu, qui deviennent des redirections Google que l'équipe refuse (14 décembre 2026). Méthode : `docs/wiki-route.md`, « Autorisations de Commons ». |
+| « No permission since » sur un fichier (notification de Commons) | Un contributeur a trouvé la photo sur Pexels sans autorisation enregistrée : le fichier peut être supprimé au bout de sept jours. Arrivé le 11 décembre 2026 pour cinq fichiers. | Vite : remplacer le marquage par `{{subst:PP}}` (une session donne le texte à coller), puis envoyer le courriel d'autorisation qu'elle prépare. |
 | « Deletion request » (demande de suppression) sur Commons | Quelqu'un propose d'effacer un fichier, souvent pour une question de droits (œuvre ou bâtiment récent en France). | Pas de panique : la discussion dure au moins une semaine. Envoyer le lien à une session, qui prépare une réponse. |
 | L'article a perdu tout son texte après votre modification | Une case de partie a été collée dans l'éditeur de la page entière. | **Historique** de l'article → **annuler** sur votre modification → publier. C'est arrivé le 28 octobre 2026 sur « Moyemont », rétabli en une modification. |
 | Wikipédia refuse d'enregistrer | Un filtre a bloqué la modification, par exemple pour un lien interdit. | Ne pas insister : envoyer une capture à une session. |

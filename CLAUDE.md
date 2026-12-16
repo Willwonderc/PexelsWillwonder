@@ -126,9 +126,11 @@ GitHub. Plan complet : `docs/plan.md` ; feuille de route du site et de la promot
   vérifie tout, puis fusionne elle-même sa pull request, avec l'accord donné par Karl le
   30 septembre 2026 (sauf vérification en échec : elle le prévient). Heures : Bluesky et
   Instagram à 6 h 47 UTC,
-  Mastodon à 15 h 47 UTC (`--reseaux`) ; GitHub lançant ses tâches programmées avec 4 à
-  8 heures de retard, un passage avancé (1 h 17 et 10 h 47 UTC) attend l'heure prévue,
-  et un passage de secours à l'heure prévue publie ce qui manque. Un jour sans ligne,
+  Mastodon à 15 h 47 UTC (`--reseaux`) ; GitHub lançant ses tâches programmées avec des
+  heures de retard (de 9 à 16 heures en décembre 2026), aucun des quatre passages du jour
+  (1 h 17, 6 h 47, 10 h 47, 15 h 47 UTC) n'est lié à un réseau : chacun publie ce qui manque
+  ce jour-là, Bluesky et Instagram dès 6 h 47, Mastodon dès 15 h 47, en attendant l'heure
+  s'il est en avance (5 heures 30 au plus). Un jour sans ligne,
   texte automatique (langue de `vitrine/site.ini`, rubrique `[photo_du_jour]`). Jamais de
   « j'aime », d'abonnements ni de réponses automatiques. Essai sans publier : `--essai` (`--jour`, `--calendrier`,
   `--a-venir N --reseau R`).
@@ -251,10 +253,19 @@ GitHub. Plan complet : `docs/plan.md` ; feuille de route du site et de la promot
   affichée dans l'article) avant d'être notée publiée, puis ajoutée aussitôt à `wikipedia.csv` ;
   on ne retire jamais une ligne de `wikipedia.csv`, même si un autre contributeur enlève la
   photo de l'article : on le signale seulement à Karl.
+  Autorisations de Commons (équipe VRT) : toute photo déjà sur Pexels demande son courriel,
+  liens directs, jamais copiés depuis Gmail ni passés par un brouillon de l'outil Gmail (il les
+  change en redirections Google), texte remonté en tête du suivi (artefact « Vos
+  photos dans Wikipédia » et PDF) ; méthode dans `docs/wiki-route.md`, dossiers dans
+  `docs/wiki-suivi/a-faire.md` (section 5).
 - Logo KF’ : `vitrine/statique/logo.svg` (vectorisé, `currentColor`) et
   `vitrine/statique/logo-kf.webp` (original texturé).
 - Alertes et erreurs (Search Console, GitHub et ses jetons, photo du jour, Wikipédia) : que
   faire, en termes simples, dans `docs/gestion-des-erreurs.md`, à tenir à jour (PDF pour Karl).
+  Point de veille (demandé par Karl le 16 décembre 2026) : contrôle en lecture seule de la
+  santé de tout ce qui tourne (Wikipédia et Commons, photo du jour, GitHub, sites) et analyse
+  des tendances ; procédure dans la skill `.claude/skills/point-de-veille/`, programmes
+  `docs/wiki-suivi/veille_commons.py` et `releves/point_de_veille.py`.
 - Captures d'écran en session : Chromium ne charge pas les images de
   images.pexels.com à travers le proxy. Intercepter ces requêtes (Playwright,
   `page.route`) et y répondre avec les fichiers téléchargés par curl, qui passe.

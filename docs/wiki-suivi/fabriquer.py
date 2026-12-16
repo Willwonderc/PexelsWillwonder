@@ -12,6 +12,9 @@ Outil de session, à relancer après chaque ajout : il lit les photos déjà dan
 - consigne-rassemblement.txt, la consigne que Karl colle dans Claude sur son Mac pour
   rassembler les originaux des photos prêtes avant de les verser sur Commons.
 
+Si courriel-a-envoyer.txt existe à côté de ce fichier, le PDF s'ouvre sur un encart
+« À faire d'abord » qui donne ce courriel, prêt à coller (format dans le fichier lui-même).
+
 Il demande openpyxl (python3 -m pip install openpyxl), curl pour les vignettes et Chromium
 pour le PDF (son chemin dans la variable CHROMIUM, sinon cherché sur la machine) : des
 outils de session, absents du site lui-même. Les vignettes, gardées dans le dossier
@@ -31,6 +34,7 @@ import hashlib
 import html
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -46,6 +50,7 @@ from openpyxl.utils import get_column_letter
 
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parent.parent
+COURRIEL = ICI / "courriel-a-envoyer.txt"
 
 LANGUES = {"fr": "français", "en": "anglais", "es": "espagnol", "eu": "basque", "ast": "asturien",
            "it": "italien", "de": "allemand", "gl": "galicien", "ca": "catalan", "oc": "occitan",
@@ -391,6 +396,13 @@ h3 + .intro { margin-top: 0; }
 .consigne h3 { margin-top: 0; }
 .consigne pre { white-space: pre-wrap; font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
                 font-size: 7.6pt; line-height: 1.4; margin: 6pt 0 0; }
+.courriel { break-inside: avoid; margin: 0 0 16pt; padding: 10pt 11pt 11pt; border: 1.4pt solid var(--rouge);
+            border-radius: 7pt; background: #fdf3f2; }
+.courriel h2 { color: var(--rouge); font-size: 15pt; border-bottom: none; padding-bottom: 0; margin-bottom: 5pt; }
+.courriel .champ { font-size: 8.8pt; margin: 2pt 0; }
+.courriel pre { white-space: pre-wrap; overflow-wrap: normal; word-break: normal; background: #fff;
+                font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 6.5pt; line-height: 1.35;
+                margin: 7pt 0 0; padding: 7pt 6pt; border-radius: 4pt; }
 .pied { margin-top: 18pt; padding-top: 6pt; border-top: 0.6pt solid var(--trait); font-size: 8pt; color: var(--doux); }
 """
 
@@ -453,6 +465,25 @@ def carte_creation(c, images):
     return f'<div class="carte"><div class="image">{image}</div><div class="texte">{"".join(corps)}</div></div>'
 
 
+def courriel():
+    """L'encart « À faire d'abord » et le texte du courriel de courriel-a-envoyer.txt (vides sans ce fichier).
+
+    Le texte est rendu à part, pour échapper aux espaces insécables de la typographie : il se colle tel quel."""
+    if not COURRIEL.exists():
+        return "", ""
+    entete, _, texte = COURRIEL.read_text(encoding="utf-8").partition("\n---\n")
+    champs = []
+    for ligne in entete.splitlines():
+        if ligne.startswith("#") or ":" not in ligne:
+            continue
+        nom, _, valeur = ligne.partition(":")
+        champs.append(f'<p class="champ"><b>{e(nom.strip())} :</b> {e(valeur.strip())}</p>')
+    texte = re.sub(r"https://[^\s<),]+", lambda m: f'<a href="{m.group(0)}">{m.group(0)}</a>', e(texte.strip()))
+    encart = ('<section class="courriel"><h2>À faire d’abord : un courriel à envoyer</h2>'
+              + "".join(champs) + "<pre>__TEXTE_COURRIEL__</pre></section>")
+    return encart, texte
+
+
 def page(toutes, texte_consigne, verifie="", creations=()):
     images, tailles = fiches_pexels()
     par = {s: [l for l in toutes if l["statut"] == s] for s in STATUTS}
@@ -468,8 +499,10 @@ def page(toutes, texte_consigne, verifie="", creations=()):
     def compte(n, un, plusieurs):
         return f"{n} {un if n == 1 else plusieurs}"
 
+    encart, texte_courriel = courriel()
     morceaux = [f"""<h1>Vos photos dans Wikipédia</h1>
 <p class="chapeau">Déposées, refusées, à demander, à créer · point au {aujourd_hui}</p>
+{encart}
 <div class="bilan">
   <a class="deposees" href="#deposees"><div class="nombre">{len(deposees)}</div><div class="nom">Déposées</div>
     <div class="sens">Dans un article : {compte(len(articles), "article", "articles")},
@@ -541,6 +574,7 @@ Wikimedia Commons.</p>""")
     for avant, apres in (("« ", "«\u00a0"), (" »", "\u00a0»"), (" :", "\u00a0:"), (" ;", "\u202f;"),
                          ("n° ", "n°\u00a0")):
         corps = corps.replace(avant, apres)
+    corps = corps.replace("__TEXTE_COURRIEL__", texte_courriel)
     police = (RACINE / "vitrine" / "statique" / "archivo.woff2").as_uri()
     return ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Vos photos dans Wikipédia</title>'
             f'<style>{STYLE.replace("__POLICE__", police)}</style></head><body>{corps}</body></html>')

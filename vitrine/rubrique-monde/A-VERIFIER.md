@@ -66,3 +66,9 @@ Lot 2 (USE-081 à USE-086) :
 2. **Notice retouchée** : USE-086, le registre dit que la page d'Angers est illustrée par « la cathédrale Saint-Maurice » (d'après le texte anglais de Pexels) ; la photo 32053231 montre, selon son titre sur le site, l'église Notre-Dame-des-Victoires d'Angers. La notice le dit ainsi.
 3. **Photos nouvelles** : 34894953, titre court « Chausey » (phare du Loup, confirmé par Karl le 28 septembre 2026) ; 32053231, titre court « Angers », lieu tiré du titre de la photo.
 4. **Sujets des articles** : deux articles d'Artia13 utilisent le phare du Loup pour illustrer l'actualité lointaine (le détroit d'Ormuz, un naufrage au large du Sénégal) ; les notices reprennent le contexte du registre, sans commentaire.
+
+Lot 3 (USE-087 à USE-091) :
+
+1. **Lieu des médias** : Zaplo Studio en France et OpenNieuws en Belgique, comme leurs parutions précédentes (USE-015, USE-028) [C].
+2. **Notices retouchées** : USE-088, la remarque du registre sur le site (qui appelle l'église Saint-André « cathédrale ») est retirée, comme pour les notices du 5 décembre ; USE-090 et USE-091, « un train photographié par Karl » devient « la photo d'un train en gare de Poitiers » (lieu confirmé par Karl le 28 septembre 2026).
+3. **Photos nouvelles** : 33035661, titre court « Niort », lieu tiré du titre de la photo ; 35168742, titre court « Mayenne », le titre de la photo ne nommant que le département : point posé au centre de la Mayenne [S].
