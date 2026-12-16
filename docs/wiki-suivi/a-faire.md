@@ -162,6 +162,9 @@ Villandry du 29 octobre, Laval, Nancy, la réplique de la statue de la Liberté 
   supprimé le 14 décembre, à la demande de Karl.
 - Quelques jours après l'envoi : vérifier sur chacun des cinq fichiers que
   `{{Permission pending|…}}` est remplacé par `{{PermissionTicket|id=2026121110009319|…}}`.
+- Vérifié le 16 décembre (9 h 15, heure de Paris) : pas encore de réponse de l'équipe ; les
+  cinq fichiers portent toujours `{{Permission pending|year=2026|month=December|day=11}}`.
+  Rien de nouveau sur la page de discussion de Karl, aucun autre fichier marqué.
 
 ### 5.4 Quatre fichiers sans dossier : urgent
 
@@ -182,7 +185,9 @@ même marquage « No permission since » que les cinq fichiers du 11 décembre. 
 14 décembre : un complément au dossier 2026121110009319, en cours de traitement (objet
 « Re: [Ticket#2026121110009319] Quatre autres photos de User:Karl Forterre (aussi publiées sur
 Pexels) »), texte vérifié prêt à copier en tête de l'artefact « Vos photos dans Wikipédia ».
-Courriel envoyé le : **à remplir** ; quelques jours après, vérifier le modèle de chaque fichier.
+Courriel envoyé le : **à remplir** (rien d'envoyé au 16 décembre, 9 h 15 ; les quatre fichiers
+portent toujours `{{Permission pending}}`) ; quelques jours après, vérifier le modèle de chaque
+fichier.
 
 `Niort - hôtel de ville, façade - 2026.jpg` (versée le 29 octobre, CC0) n'a pas de modèle
 d'autorisation : elle n'est que sur Commons, rien à faire.
