@@ -126,9 +126,11 @@ GitHub. Plan complet : `docs/plan.md` ; feuille de route du site et de la promot
   vérifie tout, puis fusionne elle-même sa pull request, avec l'accord donné par Karl le
   30 septembre 2026 (sauf vérification en échec : elle le prévient). Heures : Bluesky et
   Instagram à 6 h 47 UTC,
-  Mastodon à 15 h 47 UTC (`--reseaux`) ; GitHub lançant ses tâches programmées avec 4 à
-  8 heures de retard, un passage avancé (1 h 17 et 10 h 47 UTC) attend l'heure prévue,
-  et un passage de secours à l'heure prévue publie ce qui manque. Un jour sans ligne,
+  Mastodon à 15 h 47 UTC (`--reseaux`) ; GitHub lançant ses tâches programmées avec des
+  heures de retard (de 9 à 16 heures en décembre 2026), aucun des quatre passages du jour
+  (1 h 17, 6 h 47, 10 h 47, 15 h 47 UTC) n'est lié à un réseau : chacun publie ce qui manque
+  ce jour-là, Bluesky et Instagram dès 6 h 47, Mastodon dès 15 h 47, en attendant l'heure
+  s'il est en avance (5 heures 30 au plus). Un jour sans ligne,
   texte automatique (langue de `vitrine/site.ini`, rubrique `[photo_du_jour]`). Jamais de
   « j'aime », d'abonnements ni de réponses automatiques. Essai sans publier : `--essai` (`--jour`, `--calendrier`,
   `--a-venir N --reseau R`).

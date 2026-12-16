@@ -101,7 +101,8 @@ Où sert chaque jeton connu :
 
 | Message | Ce que cela veut dire | Que faire |
 |---|---|---|
-| Pas de photo ce matin | GitHub lance ses tâches avec 4 à 8 heures de retard ; des passages de secours suivent dans la journée. | Attendre le soir. Toujours rien le lendemain : voir la croix rouge ci-dessus. |
+| Pas de photo ce matin | GitHub lance ses tâches avec des heures de retard (jusqu'à 16 heures en décembre 2026) ; chacun des quatre passages du jour publie ce qui manque. | Attendre le soir. Toujours rien le lendemain : voir la croix rouge ci-dessus. |
+| Un réseau sans publication plusieurs jours, sans croix rouge | Des passages arrivés trop tard ont pu être abandonnés (c'est ce qui a rendu Mastodon muet du 9 au 14 décembre 2026, corrigé le 16). | Demander un point de veille à une session : elle lit le journal des passages et trouve la cause. |
 | Instagram, « code 190 » (*Session has expired*) | Le jeton Instagram a expiré, parce que la tâche « Jeton Instagram » a échoué. | Refaire le jeton : `reseaux/README.md`, étape 5.6. |
 
 ## Wikipédia et Commons

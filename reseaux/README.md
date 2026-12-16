@@ -44,10 +44,13 @@ faire (voir « Des messages écrits à l'avance », plus bas).
 - **Heure** : Bluesky et Instagram à 8 h 47 à Paris en été, 7 h 47 en hiver (6 h 47
   UTC), au plus fort de la communauté #UnJourUnePhoto ; Mastodon à 17 h 47 en été,
   16 h 47 en hiver (15 h 47 UTC), quand son public anglophone est éveillé des deux côtés
-  de l'Atlantique (11 h 47 à New York). GitHub lançant ses tâches programmées avec des
-  heures de retard (de 5 à 8 heures le matin, fin septembre 2026), chaque publication a
-  un passage avancé, à 1 h 17 et 10 h 47 UTC, qui attend l'heure prévue s'il arrive en
-  avance, et un passage de secours à l'heure prévue.
+  de l'Atlantique (11 h 47 à New York). GitHub lance ses tâches programmées avec des
+  heures de retard (de 5 à 8 heures fin septembre 2026, de 9 à 16 heures en décembre) :
+  quatre passages par jour (1 h 17, 6 h 47, 10 h 47 et 15 h 47 UTC), et aucun n'est lié à
+  un réseau. Chacun publie ce qui manque ce jour-là, Bluesky et Instagram dès 6 h 47,
+  Mastodon dès 15 h 47, en attendant l'heure prévue s'il arrive en avance (5 heures 30 au
+  plus). Avant le 16 décembre 2026, Mastodon avait ses propres passages : lancés après
+  minuit, ils étaient abandonnés, et il est resté muet six jours.
 - **Sans accès** : un réseau dont les secrets ne sont pas renseignés est simplement
   laissé de côté. On peut donc commencer par un seul réseau.
 
@@ -452,12 +455,11 @@ Vérifier le calendrier à venir, puis voir ce qui partirait un jour donné :
   tout.
 - **Phrase de la légende Instagram** : `TEXTES_INSTAGRAM` dans
   `reseaux/photo_du_jour.py`, une par langue.
-- **Heure** : lignes `cron` de `.github/workflows/photo-du-jour.yml`, en heure UTC
-  (minute, puis heure) : `17 1` (passage avancé) et `47 6` (secours) pour Bluesky et
-  Instagram, `47 10` et `47 15` pour Mastodon ; les lignes `case` de l'attente et de la
-  publication, plus bas, doivent porter les mêmes horaires et l'heure visée (`06:47`,
-  `15:47`). Un passage avancé attend 5 heures 30 au plus. Évitez la minute 0, souvent
-  retardée par GitHub.
+- **Heure** : dans `.github/workflows/photo-du-jour.yml`, `MATIN="06:47"` (Bluesky et
+  Instagram) et `APRES_MIDI="15:47"` (Mastodon), en heure UTC ; les lignes `cron` (minute,
+  puis heure) ne font que réveiller la tâche quatre fois par jour, et chaque passage publie
+  ce qui manque. Un passage en avance attend 5 heures 30 au plus. Évitez la minute 0,
+  souvent retardée par GitHub.
 - **Faire une pause** : onglet **Actions** → **Photo du jour** → bouton **…** →
   **Disable workflow** ; **Enable workflow** pour reprendre là où la tâche s'était
   arrêtée. Laissez la tâche **Jeton Instagram** active pendant la pause : elle garde le

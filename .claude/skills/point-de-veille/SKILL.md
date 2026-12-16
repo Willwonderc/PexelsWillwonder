@@ -59,9 +59,12 @@ leur suppression possible, et Mastodon muet six jours de suite alors que ses tâ
    semaine par réseau et jours manquants sur quatorze jours.
 2. Un jour manque : lire le journal des passages de la tâche « Photo du jour » de ce
    jour-là (`gh api repos/Willwonderc/PexelsWillwonder/actions/runs`, puis `…/jobs/<id>/logs`).
-   « Passage de la veille, arrivé après minuit » : GitHub l'a lancé trop tard (retards
-   mesurés de 9 à 16 heures en décembre 2026). Une erreur d'un réseau : jeton expiré
-   (Instagram : tâche « Jeton Instagram » du lundi), mot de passe d'application, API.
+   Chaque passage publie ce qui manque ce jour-là (Bluesky et Instagram dès 6 h 47 UTC,
+   Mastodon dès 15 h 47) ; « trop tôt pour attendre » veut dire qu'il est arrivé trop tôt
+   et qu'un passage suivant devait publier. Un jour où aucun passage n'est arrivé à temps :
+   GitHub les a lancés trop tard (retards mesurés de 9 à 16 heures en décembre 2026).
+   Une erreur d'un réseau : jeton expiré (Instagram : tâche « Jeton Instagram » du lundi),
+   mot de passe d'application, API.
 
 ## 3. GitHub, dans les deux dépôts
 
