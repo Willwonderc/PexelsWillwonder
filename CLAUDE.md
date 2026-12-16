@@ -259,6 +259,10 @@ GitHub. Plan complet : `docs/plan.md` ; feuille de route du site et de la promot
   `vitrine/statique/logo-kf.webp` (original texturé).
 - Alertes et erreurs (Search Console, GitHub et ses jetons, photo du jour, Wikipédia) : que
   faire, en termes simples, dans `docs/gestion-des-erreurs.md`, à tenir à jour (PDF pour Karl).
+  Point de veille (demandé par Karl le 16 décembre 2026) : contrôle en lecture seule de la
+  santé de tout ce qui tourne (Wikipédia et Commons, photo du jour, GitHub, sites) et analyse
+  des tendances ; procédure dans la skill `.claude/skills/point-de-veille/`, programmes
+  `docs/wiki-suivi/veille_commons.py` et `releves/point_de_veille.py`.
 - Captures d'écran en session : Chromium ne charge pas les images de
   images.pexels.com à travers le proxy. Intercepter ces requêtes (Playwright,
   `page.route`) et y répondre avec les fichiers téléchargés par curl, qui passe.

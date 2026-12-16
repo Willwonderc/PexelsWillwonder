@@ -181,7 +181,9 @@ demande son courriel.
    lu par `fabriquer.py`). Karl l'envoie ; la session n'envoie jamais rien elle-même.
 6. **Suivre.** Noter la date d'envoi et le numéro de dossier dans
    `docs/wiki-suivi/a-faire.md` (section 5) ; quelques jours plus tard, vérifier sur chaque
-   fichier que le modèle est devenu `{{PermissionTicket|id=…}}`, puis retirer l'encart. Un
+   fichier que le modèle est devenu `{{PermissionTicket|id=…}}`, puis retirer l'encart.
+   `docs/wiki-suivi/veille_commons.py` relit d'un coup l'état de tous les fichiers et leur
+   présence dans les articles (point de veille, `.claude/skills/point-de-veille/`). Un
    fichier marqué « No permission since » : remplacer le marquage par `{{subst:PP}}` et
    répondre au dossier sans attendre.
 

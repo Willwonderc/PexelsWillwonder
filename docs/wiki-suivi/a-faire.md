@@ -123,6 +123,11 @@ Dans chaque courriel, écrire les liens à la main ou les copier depuis la barre
 Commons, **jamais depuis un courriel reçu dans Gmail** : Gmail les entoure alors d'une
 redirection `https://www.google.com/url?q=…`, que l'équipe refuse.
 
+Point de veille du 16 décembre (complet, `docs/wiki-suivi/veille_commons.py`) : 36 fichiers
+relus, 26 avec leur dossier, 9 en attente (les 5 du 11 décembre et les 4 du 23 novembre), 1
+seulement sur Commons (façade de l'hôtel de ville de Niort, sans objet) ; aucun fichier menacé
+de suppression ; les 56 placements de `vitrine/wikipedia.csv` sont tous toujours en ligne.
+
 ### 5.1 Dossier 2026092910011941 : réglé
 
 Autorisation du 29 septembre. Les 18 fichiers versés ce jour-là portent
@@ -132,7 +137,7 @@ Autorisation du 29 septembre. Les 18 fichiers versés ce jour-là portent
 
 Courriel du 23 novembre (« Permissions Karl Forterre »), ouvert comme un nouveau dossier ; le
 même texte, envoyé une minute plus tard dans le dossier 2026092910011941, n'a pas eu de
-réponse. Accepté le jour même par Otto Ottensen (Mussklprozz sur Commons) pour huit fichiers,
+réponse. Accepté le jour même par un bénévole de l'équipe (Mussklprozz sur Commons) pour huit fichiers,
 qui portent `{{PermissionTicket|id=2026112310007845|user=Mussklprozz}}` : les trois vues de
 Villandry du 29 octobre, Laval, Nancy, la réplique de la statue de la Liberté de Poitiers,
 `Pic de Ger - 2026.jpg` et le phare du Loup.
@@ -150,7 +155,7 @@ Villandry du 29 octobre, Laval, Nancy, la réplique de la statue de la Liberté 
   - `Niort - la ville et les flèches de Saint-André - 2024.jpg` (Pexels 23414382, CC BY-SA 4.0
     et CC BY 4.0) ;
   - `Bescat - église Saint-Lizier - 2026.jpg` (Pexels 39228273, CC BY-SA 4.0).
-- 14 décembre : Otto Ottensen demande « les liens sans tout ce bazar de Google autour » : ceux
+- 14 décembre : un bénévole de l'équipe demande « les liens sans tout ce bazar de Google autour » : ceux
   du courriel du 11 décembre étaient entourés de redirections Google. Le brouillon Gmail du
   14 décembre en contenait encore : Karl ne l'a pas utilisé et a écrit un nouveau courriel en
   copiant le texte préparé en session.
