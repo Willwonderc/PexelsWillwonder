@@ -1496,9 +1496,9 @@
     "couverture": "Envoyée et indexée",
     "date": "2026-12-17",
     "depuis": "2026-12-05",
-    "exploration": "2026-12-11T15:05:23Z",
+    "exploration": "2026-12-17T08:29:01Z",
     "indexee": true,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=Vi3IKCM1muqmB9JC0b7CUQ&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=KkPoYyzVymT5LUaqTSP65A&utm_medium=link&utm_source=api",
     "verdict": "PASS"
    },
    "https://karlforterre.fr/en/memoire/": {
@@ -1508,7 +1508,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-12-11T08:48:31Z",
     "indexee": true,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=kkhgiCX8VWxI3nOiXlp3dw&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=CIUdUi7mWI9FkdSvPB7kTQ&utm_medium=link&utm_source=api",
     "verdict": "PASS"
    },
    "https://karlforterre.fr/memoire/": {
@@ -1518,7 +1518,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-18T22:37:06Z",
     "indexee": true,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=0RFR4fSWneYHsi7ajQH9cw&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=jjTHVT4rA0RTENHedDntRA&utm_medium=link&utm_source=api",
     "verdict": "PASS"
    },
    "https://photos.karlforterre.fr/": {
@@ -1528,7 +1528,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-15T13:18:39Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=V3h7rGTJROo06UeL_lf4Lw&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=BnryUgFtu5LUNXCcDycHUQ&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/galeries/": {
@@ -1538,7 +1538,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-10T03:56:43Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=C3bI96ZoasHrDfVK7rVdBA&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=3WCltmJA5LVk_wFKLRviEA&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/galeries/niort/": {
@@ -1548,7 +1548,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-10T21:22:31Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=rc0I-NZlFYqyMo_wlsI5fQ&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=AlWbDKjB-7ESxtX7X_ArZg&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/photo/39423921/": {
@@ -1558,7 +1558,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-10-25T20:55:14Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=NtD5tp_rzXgQncdWBsmTFg&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=nqZH-eBptKPL3DbFf-i7QA&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/series/jardins-villandry/": {
@@ -1568,7 +1568,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-11T20:59:43Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=E3Syquj1bO4chqTR-N5i8Q&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=7VWfjCxui90OYNLR6BJlTw&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    }
   }
