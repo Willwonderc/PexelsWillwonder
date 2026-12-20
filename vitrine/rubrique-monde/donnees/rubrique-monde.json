@@ -1,7 +1,7 @@
 {
- "_note": "Rubrique « Mes photos utilisées dans le monde », version 4A, mise à jour du 10 décembre 2026. Parutions confirmées (tiers) du registre de traçabilité de Karl : session S36 (paquet du 5 décembre 2026), puis sessions S37 à S55 (classeur du 7 décembre 2026), ajoutées par lots (lots faits : 1, 2, 3 sur 10), regroupées par photo Pexels. Lieux des médias et titres courts : voir A-VERIFIER.md. « villes » rattache un lieu à son pays ; « positions_pays » place l’étiquette de chaque pays sur le globe. Les images sont servies par Pexels.",
+ "_note": "Rubrique « Mes photos utilisées dans le monde », version 4A, mise à jour du 10 décembre 2026. Parutions confirmées (tiers) du registre de traçabilité de Karl : session S36 (paquet du 5 décembre 2026), puis sessions S37 à S55 (classeur du 7 décembre 2026), ajoutées par lots (lots faits : 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 sur 10), regroupées par photo Pexels. Lieux des médias et titres courts : voir A-VERIFIER.md. « villes » rattache un lieu à son pays ; « positions_pays » place l’étiquette de chaque pays sur le globe. Les images sont servies par Pexels.",
  "date": "10 décembre 2026",
- "total": 90,
+ "total": 125,
  "pays": [
   "Allemagne",
   "Belgique",
@@ -17,20 +17,24 @@
   "Pologne",
   "Portugal",
   "Royaume-Uni",
+  "Turquie",
   "États-Unis"
  ],
- "en_ligne": 38,
+ "en_ligne": 59,
  "villes": {
   "Alpes-Maritimes": "France",
   "Angoulême": "France",
   "Dallas, Texas": "États-Unis",
   "Deux-Sèvres": "France",
+  "Istanbul": "Turquie",
   "La Rochelle": "France",
   "Lansingerland": "Pays-Bas",
+  "Londres": "Royaume-Uni",
   "Málaga": "Espagne",
   "Nganjuk, Java": "Indonésie",
   "Surrey": "Royaume-Uni",
   "Varsovie": "Pologne",
+  "Vendée": "France",
   "Vexin, Oise": "France"
  },
  "positions_pays": {
@@ -90,12 +94,27 @@
    51.25,
    -0.42
   ],
+  "Turquie": [
+   39.0,
+   35.2
+  ],
   "États-Unis": [
    32.78,
    -96.8
   ]
  },
  "repertoire": [
+  {
+   "nom": "Achat-gros.com",
+   "support": "Guide en ligne",
+   "parutions": [
+    {
+     "usage": "USE-104",
+     "photo": "12076681"
+    }
+   ],
+   "lettre": "A"
+  },
   {
    "nom": "Airbnb",
    "support": "Plateforme d’hébergement",
@@ -188,12 +207,31 @@
    "lettre": "A"
   },
   {
+   "nom": "Atlas of Seasons",
+   "support": "Guide touristique",
+   "parutions": [
+    {
+     "usage": "USE-112",
+     "photo": "39423921"
+    }
+   ],
+   "lettre": "A"
+  },
+  {
    "nom": "Biograpex",
    "support": "Site de guides",
    "parutions": [
     {
      "usage": "USE-036",
      "photo": "40060773"
+    },
+    {
+     "usage": "USE-100",
+     "photo": "39228275"
+    },
+    {
+     "usage": "USE-101",
+     "photo": "38694058"
     }
    ],
    "lettre": "B"
@@ -221,6 +259,17 @@
    "lettre": "C"
   },
   {
+   "nom": "Le Carnet Immo",
+   "support": "Média immobilier",
+   "parutions": [
+    {
+     "usage": "USE-108",
+     "photo": "40014631"
+    }
+   ],
+   "lettre": "C"
+  },
+  {
    "nom": "DailyAstroAI",
    "support": "Site d’astrologie",
    "parutions": [
@@ -232,12 +281,27 @@
    "lettre": "D"
   },
   {
+   "nom": "L’Écho de l’Hermine",
+   "support": "Magazine local",
+   "parutions": [
+    {
+     "usage": "USE-109",
+     "photo": "38279506"
+    }
+   ],
+   "lettre": "E"
+  },
+  {
    "nom": "Échos Tricolores",
    "support": "Site d’information",
    "parutions": [
     {
      "usage": "USE-027",
      "photo": "40274380"
+    },
+    {
+     "usage": "USE-092",
+     "photo": "19047688"
     }
    ],
    "lettre": "E"
@@ -342,6 +406,17 @@
    "lettre": "F"
   },
   {
+   "nom": "fotoMap",
+   "support": "Guide touristique",
+   "parutions": [
+    {
+     "usage": "USE-113",
+     "photo": "39903591"
+    }
+   ],
+   "lettre": "F"
+  },
+  {
    "nom": "France Travel",
    "support": "Guide touristique",
    "parutions": [
@@ -438,11 +513,55 @@
    "lettre": "L"
   },
   {
+   "nom": "London Star",
+   "support": "Site d’information",
+   "parutions": [
+    {
+     "usage": "USE-099",
+     "photo": "19047681"
+    }
+   ],
+   "lettre": "L"
+  },
+  {
+   "nom": "Lorrain Expo",
+   "support": "Site spécialisé",
+   "parutions": [
+    {
+     "usage": "USE-105",
+     "photo": "39386271"
+    }
+   ],
+   "lettre": "L"
+  },
+  {
+   "nom": "Maison Motorisée",
+   "support": "Site de guides",
+   "parutions": [
+    {
+     "usage": "USE-117",
+     "photo": "40060773"
+    }
+   ],
+   "lettre": "M"
+  },
+  {
    "nom": "Manogarantijos.lt",
    "support": "Site d’information",
    "parutions": [
     {
      "usage": "USE-013",
+     "photo": "34500384"
+    }
+   ],
+   "lettre": "M"
+  },
+  {
+   "nom": "Mapcarta",
+   "support": "Site cartographique",
+   "parutions": [
+    {
+     "usage": "USE-116",
      "photo": "34500384"
     }
    ],
@@ -514,6 +633,10 @@
     {
      "usage": "USE-066",
      "photo": "38694055"
+    },
+    {
+     "usage": "USE-096",
+     "photo": "38694055"
     }
    ],
    "lettre": "M"
@@ -539,6 +662,17 @@
     }
    ],
    "lettre": "M"
+  },
+  {
+   "nom": "NexaCurrent",
+   "support": "Guide de voyage",
+   "parutions": [
+    {
+     "usage": "USE-110",
+     "photo": "19047688"
+    }
+   ],
+   "lettre": "N"
   },
   {
    "nom": "Nipuni Dissanayake · LinkedIn",
@@ -588,6 +722,17 @@
     {
      "usage": "USE-091",
      "photo": "19047681"
+    }
+   ],
+   "lettre": "O"
+  },
+  {
+   "nom": "Ozan Gökuç",
+   "support": "Cabinet médical",
+   "parutions": [
+    {
+     "usage": "USE-095",
+     "photo": "40036567"
     }
    ],
    "lettre": "O"
@@ -648,6 +793,17 @@
    "lettre": "R"
   },
   {
+   "nom": "Sariano Coiffure",
+   "support": "Magazine en ligne",
+   "parutions": [
+    {
+     "usage": "USE-107",
+     "photo": "38561990"
+    }
+   ],
+   "lettre": "S"
+  },
+  {
    "nom": "See Sight Tours",
    "support": "Organisateur de voyages",
    "parutions": [
@@ -680,6 +836,18 @@
     {
      "usage": "USE-035",
      "photo": "38279684"
+    },
+    {
+     "usage": "USE-093",
+     "photo": "38279684"
+    },
+    {
+     "usage": "USE-102",
+     "photo": "38279684"
+    },
+    {
+     "usage": "USE-103",
+     "photo": "38279684"
     }
    ],
    "lettre": "S"
@@ -691,6 +859,21 @@
     {
      "usage": "USE-037",
      "photo": "40014637"
+    }
+   ],
+   "lettre": "S"
+  },
+  {
+   "nom": "Sud Radio",
+   "support": "Radio",
+   "parutions": [
+    {
+     "usage": "USE-097",
+     "photo": "40970963"
+    },
+    {
+     "usage": "USE-098",
+     "photo": "40970963"
     }
    ],
    "lettre": "S"
@@ -730,6 +913,10 @@
     {
      "usage": "USE-074",
      "photo": "39423921"
+    },
+    {
+     "usage": "USE-106",
+     "photo": "39423921"
     }
    ],
    "lettre": "T"
@@ -752,6 +939,22 @@
     {
      "usage": "USE-054",
      "photo": "23414382"
+    },
+    {
+     "usage": "USE-123",
+     "photo": "12076681"
+    },
+    {
+     "usage": "USE-124",
+     "photo": "19047688"
+    },
+    {
+     "usage": "USE-125",
+     "photo": "23414383"
+    },
+    {
+     "usage": "USE-126",
+     "photo": "19047688"
     }
    ],
    "lettre": "T"
@@ -766,6 +969,17 @@
     }
    ],
    "lettre": "T"
+  },
+  {
+   "nom": "Últimas Noticias de Hoy",
+   "support": "Site d’information",
+   "parutions": [
+    {
+     "usage": "USE-118",
+     "photo": "19047681"
+    }
+   ],
+   "lettre": "U"
   },
   {
    "nom": "VantagePoint Magazine",
@@ -785,6 +999,40 @@
     {
      "usage": "USE-020",
      "photo": "19047681"
+    }
+   ],
+   "lettre": "V"
+  },
+  {
+   "nom": "Via Nostalgia",
+   "support": "Guide du patrimoine",
+   "parutions": [
+    {
+     "usage": "USE-119",
+     "photo": "39903593"
+    },
+    {
+     "usage": "USE-120",
+     "photo": "39903594"
+    },
+    {
+     "usage": "USE-121",
+     "photo": "39903591"
+    },
+    {
+     "usage": "USE-122",
+     "photo": "39228699"
+    }
+   ],
+   "lettre": "V"
+  },
+  {
+   "nom": "Visitalugares",
+   "support": "Guide touristique",
+   "parutions": [
+    {
+     "usage": "USE-115",
+     "photo": "39423921"
     }
    ],
    "lettre": "V"
@@ -860,12 +1108,38 @@
    "lettre": "W"
   },
   {
+   "nom": "Yard Utopia",
+   "support": "Site de jardinage",
+   "parutions": [
+    {
+     "usage": "USE-111",
+     "photo": "38694057"
+    }
+   ],
+   "lettre": "Y"
+  },
+  {
    "nom": "YardUtopia",
    "support": "Site de jardinage",
    "parutions": [
     {
      "usage": "USE-038",
      "photo": "38694057"
+    }
+   ],
+   "lettre": "Y"
+  },
+  {
+   "nom": "Yeppa",
+   "support": "Guide de voyage",
+   "parutions": [
+    {
+     "usage": "USE-094",
+     "photo": "38688489"
+    },
+    {
+     "usage": "USE-114",
+     "photo": "19047688"
     }
    ],
    "lettre": "Y"
@@ -1107,6 +1381,296 @@
      },
      "raconte": null,
      "langue": "fr"
+    },
+    {
+     "id": "USE-106",
+     "nom": "TBM06",
+     "support": "Média local",
+     "texte": "Site et webradio d’information locale des Alpes-Maritimes. Article sur des ateliers du plan de mobilité, avec la photographie de la mairie d’Irun comme illustration.",
+     "titre": "Ateliers gratuits du Plan de mobilité 2030-2040 les 3, 4 et 5 novembre",
+     "date": "",
+     "url": "https://www.tbm06.fr/info-ouest-casa-plan-de-mobilite-ateliers-novembre/",
+     "hote": "tbm06.fr",
+     "lien": "Lire l’article de TBM06",
+     "lieu": {
+      "nom": "Alpes-Maritimes",
+      "lat": 43.93,
+      "lon": 7.2,
+      "indice": "« site et webradio d’information locale des Alpes-Maritimes » (registre)"
+     },
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-112",
+     "nom": "Atlas of Seasons",
+     "support": "Guide touristique",
+     "texte": "Guide touristique anglophone : climat, destinations et informations pratiques. Fiche d’Irun, dont la galerie présente la photo de son hôtel de ville.",
+     "titre": "Irun: Weather, Best Time to Visit & Travel Guide",
+     "date": "",
+     "url": "https://atlasofseasons.com/en/spain/basque-country/irun",
+     "hote": "atlasofseasons.com",
+     "lien": "Voir la page d’Atlas of Seasons",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    },
+    {
+     "id": "USE-115",
+     "nom": "Visitalugares",
+     "support": "Guide touristique",
+     "texte": "Guide espagnol des communes et du patrimoine, illustré d’images sous licences libres. Galerie de photographies d’Irun, avec la façade de son hôtel de ville.",
+     "titre": "Fotos de Irun",
+     "date": "",
+     "url": "https://visitalugares.es/gipuzkoa/irun/fotos/",
+     "hote": "visitalugares.es",
+     "lien": "Voir la page de Visitalugares",
+     "lieu": {
+      "nom": "Espagne",
+      "lat": 40.2,
+      "lon": -3.6,
+      "indice": "« guide espagnol » des communes (registre)"
+     },
+     "raconte": null,
+     "langue": "es"
+    }
+   ]
+  },
+  {
+   "id": "19047688",
+   "libelle": "Une rue animée de Poitiers, entre architecture moderne et classique",
+   "titre": "Poitiers",
+   "ratio": 1.5,
+   "vignette": "https://images.pexels.com/photos/19047688/pexels-photo-19047688.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/19047688/pexels-photo-19047688.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/19047688/",
+   "site": "https://photos.karlforterre.fr/photo/19047688/",
+   "origine": {
+    "nom": "Poitiers",
+    "lat": 46.58,
+    "lon": 0.34,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#d3a141",
+     "sur": "#121212",
+     "contraste": 7.98
+    },
+    {
+     "c": "#57a527",
+     "sur": "#121212",
+     "contraste": 6.08
+    },
+    {
+     "c": "#2dc140",
+     "sur": "#121212",
+     "contraste": 7.86
+    },
+    {
+     "c": "#bcd85a",
+     "sur": "#121212",
+     "contraste": 11.69
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-010",
+     "nom": "Wrimos",
+     "support": "Magazine en ligne",
+     "texte": "Magazine français consacré à l’entreprise, à la finance, au marketing et à l’immobilier. Vue de Poitiers chargée dans l’article, sous le titre « Poitiers s’est dynamisé ».",
+     "titre": "Les villes où il fait bon d’investir en France",
+     "date": "",
+     "url": "https://wrimos.fr/villes-ou-il-fait-bon-investir-france/",
+     "hote": "wrimos.fr",
+     "lien": "Lire l’article de Wrimos",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "« magazine français » (registre)"
+     },
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-019",
+     "nom": "Idealista/news",
+     "support": "Média immobilier",
+     "texte": "Publication d’actualité immobilière de la plateforme Idealista. Vue près de la gare de Poitiers dans une section consacrée au logement étudiant.",
+     "titre": "Logement étudiant : la galère gagne les villes moyennes",
+     "date": "3 septembre 2026",
+     "url": "https://www.idealista.fr/news/immobilier/logement/2026/09/03/635-logement-etudiant-la-galere-gagne-les-villes-moyennes",
+     "hote": "idealista.fr",
+     "lien": "Lire l’article d’Idealista/news",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "édition française (idealista.fr) d'un groupe immobilier"
+     },
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-026",
+     "nom": "France Travel",
+     "support": "Guide touristique",
+     "texte": "Guide anglophone proposant des informations pratiques pour voyager en France et associé à la communauté r/FranceTravel. Vue de Poitiers près de la gare en couverture d’un guide sur le Futuroscope.",
+     "titre": "Futuroscope Tickets & Guide: Worth the Detour?",
+     "date": "3 septembre 2026",
+     "url": "https://www.francetravel.wiki/guides/futuroscope-guide",
+     "hote": "francetravel.wiki",
+     "lien": "Lire le guide de France Travel",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    },
+    {
+     "id": "USE-042",
+     "nom": "HimalayanCrest",
+     "support": "Guide de voyage",
+     "texte": "Site anglophone de guides et d’actualité sur les voyages, visas et destinations. Article de conseils aux voyageurs concernant le Gabon, illustré par une vue de rue à Poitiers.",
+     "titre": "Gabon Travel Advisory 2026: Increased Caution Explained",
+     "date": "31 mars 2026",
+     "url": "https://www.himalayancrest.com/gabon-travel-advisory-2026-increased-caution-explained/",
+     "hote": "himalayancrest.com",
+     "lien": "Lire l’article d’HimalayanCrest",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    },
+    {
+     "id": "USE-043",
+     "nom": "MyBlox",
+     "support": "Site de guides",
+     "texte": "Site français de guides pratiques pour sorties, parcs de loisirs et voyages. Article sur les transports vers le Futuroscope, illustré avec la vue de la gare et d’une rue de Poitiers.",
+     "titre": "Comment aller au Futuroscope en voiture, en train ou en bus",
+     "date": "",
+     "url": "https://www.myblox.fr/news/comment-aller-au-futuroscope-3a-itineraires2c-transports-et-conseils-pratiques/",
+     "hote": "myblox.fr",
+     "lien": "Lire l’article de MyBlox",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "« site français de guides pratiques » (registre)"
+     },
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-075",
+     "nom": "FlightConnect",
+     "support": "Comparateur de vols",
+     "texte": "Site anglophone de comparaison de vols et de destinations. Photo de rue à Poitiers en tête d’une page de comparaison de vols au départ de Poitiers.",
+     "titre": "Cheap flights from Poitiers",
+     "date": "",
+     "url": "https://flightconnect.co/flights/from-poitiers/",
+     "hote": "flightconnect.co",
+     "lien": "Voir la page de FlightConnect",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    },
+    {
+     "id": "USE-079",
+     "nom": "Flight Deal Spot",
+     "support": "Comparateur de vols",
+     "texte": "Site anglophone de repérage et de comparaison d’offres de vols. Page de recherche de vols pour Poitiers, illustrée par une photo de la rue à Poitiers.",
+     "titre": "Flights to Poitiers",
+     "date": "",
+     "url": "https://www.flightdealspot.com/destinations/france-fr/poitiers-pis",
+     "hote": "flightdealspot.com",
+     "lien": "Voir la page de Flight Deal Spot",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    },
+    {
+     "id": "USE-092",
+     "nom": "Échos Tricolores",
+     "support": "Site d’information",
+     "texte": "Site numérique francophone consacré à la politique, à la société et aux régions. Article sur une manifestation à Poitiers, illustré par la vue d’une rue de la ville, qui ne montre pas l’événement.",
+     "titre": "Poitiers sous tension : quand une manifestation pacifique bascule dans la violence",
+     "date": "",
+     "url": "https://echostricolores.fr/poitiers-sous-tension-quand-une-manifestation-pacifique-bascule-dans-l/",
+     "hote": "echostricolores.fr",
+     "lien": "Lire l’article d’Échos Tricolores",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "site francophone consacré à la politique, à la société et aux régions, domaine .fr"
+     },
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-110",
+     "nom": "NexaCurrent",
+     "support": "Guide de voyage",
+     "texte": "Site anglophone d’actualité et de guides de voyage. Guide sur un hôtel de Poitiers, illustré par la vue d’une rue de la ville.",
+     "titre": "Ibis Hôtel Poitiers Centre: Poitiers at Your Doorstep",
+     "date": "",
+     "url": "https://nexacurrent.com/travel/europe/france/poitiers/hotels/ibis-hotel-poitiers-centre-poitiers.html",
+     "hote": "nexacurrent.com",
+     "lien": "Lire le guide de NexaCurrent",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    },
+    {
+     "id": "USE-114",
+     "nom": "Yeppa",
+     "support": "Guide de voyage",
+     "texte": "Plateforme de voyage présentant des destinations et des idées de visite. Page sur Poitiers, dont la galerie présente la vue d’une rue de la ville.",
+     "titre": "Poitiers: Medieval City of Eleanor & Joan of Arc",
+     "date": "",
+     "url": "https://yeppa.com/destinations/poitiers",
+     "hote": "yeppa.com",
+     "lien": "Voir la page de Yeppa",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    },
+    {
+     "id": "USE-124",
+     "nom": "Ton Soutien Psy",
+     "support": "Annuaire",
+     "texte": "Annuaire en ligne référençant des psychologues conventionnés dans les villes françaises. La page de Poitiers présente en couverture la vue d’une rue de la ville.",
+     "titre": "Psychologues Mon Soutien Psy à Poitiers",
+     "date": "",
+     "url": "https://www.tonsoutienpsy.fr/psychologues-conventionnes/poitiers-86",
+     "hote": "tonsoutienpsy.fr",
+     "lien": "Voir la page de Ton Soutien Psy",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "annuaire des villes françaises, en français"
+     },
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-126",
+     "nom": "Ton Soutien Psy",
+     "support": "Annuaire",
+     "texte": "Annuaire en ligne référençant des psychologues conventionnés dans les villes françaises. La page de Limoges présente dans son bandeau animé, comme « vue de Limoges », la vue d’une rue de Poitiers.",
+     "titre": "Psychologues Mon Soutien Psy à Limoges",
+     "date": "",
+     "url": "https://www.tonsoutienpsy.fr/psychologues-conventionnes/limoges-87",
+     "hote": "tonsoutienpsy.fr",
+     "lien": "Voir la page de Ton Soutien Psy",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "annuaire des villes françaises, en français"
+     },
+     "raconte": null,
+     "langue": "fr"
     }
    ]
   },
@@ -1279,285 +1843,17 @@
      },
      "raconte": null,
      "langue": "en"
-    }
-   ]
-  },
-  {
-   "id": "19047688",
-   "libelle": "Une rue animée de Poitiers, entre architecture moderne et classique",
-   "titre": "Poitiers",
-   "ratio": 1.5,
-   "vignette": "https://images.pexels.com/photos/19047688/pexels-photo-19047688.jpeg?auto=compress&cs=tinysrgb&w=600",
-   "grande": "https://images.pexels.com/photos/19047688/pexels-photo-19047688.jpeg?auto=compress&cs=tinysrgb&w=1300",
-   "pexels": "https://www.pexels.com/photo/19047688/",
-   "site": "https://photos.karlforterre.fr/photo/19047688/",
-   "origine": {
-    "nom": "Poitiers",
-    "lat": 46.58,
-    "lon": 0.34,
-    "indice": "titre de la photo"
-   },
-   "palette": [
-    {
-     "c": "#d3a141",
-     "sur": "#121212",
-     "contraste": 7.98
     },
     {
-     "c": "#57a527",
-     "sur": "#121212",
-     "contraste": 6.08
-    },
-    {
-     "c": "#2dc140",
-     "sur": "#121212",
-     "contraste": 7.86
-    },
-    {
-     "c": "#bcd85a",
-     "sur": "#121212",
-     "contraste": 11.69
-    }
-   ],
-   "usages": [
-    {
-     "id": "USE-010",
-     "nom": "Wrimos",
-     "support": "Magazine en ligne",
-     "texte": "Magazine français consacré à l’entreprise, à la finance, au marketing et à l’immobilier. Vue de Poitiers chargée dans l’article, sous le titre « Poitiers s’est dynamisé ».",
-     "titre": "Les villes où il fait bon d’investir en France",
-     "date": "",
-     "url": "https://wrimos.fr/villes-ou-il-fait-bon-investir-france/",
-     "hote": "wrimos.fr",
-     "lien": "Lire l’article de Wrimos",
-     "lieu": {
-      "nom": "France",
-      "lat": 46.6,
-      "lon": 2.4,
-      "indice": "« magazine français » (registre)"
-     },
-     "raconte": null,
-     "langue": "fr"
-    },
-    {
-     "id": "USE-019",
-     "nom": "Idealista/news",
-     "support": "Média immobilier",
-     "texte": "Publication d’actualité immobilière de la plateforme Idealista. Vue près de la gare de Poitiers dans une section consacrée au logement étudiant.",
-     "titre": "Logement étudiant : la galère gagne les villes moyennes",
-     "date": "3 septembre 2026",
-     "url": "https://www.idealista.fr/news/immobilier/logement/2026/09/03/635-logement-etudiant-la-galere-gagne-les-villes-moyennes",
-     "hote": "idealista.fr",
-     "lien": "Lire l’article d’Idealista/news",
-     "lieu": {
-      "nom": "France",
-      "lat": 46.6,
-      "lon": 2.4,
-      "indice": "édition française (idealista.fr) d'un groupe immobilier"
-     },
-     "raconte": null,
-     "langue": "fr"
-    },
-    {
-     "id": "USE-026",
-     "nom": "France Travel",
+     "id": "USE-096",
+     "nom": "Monuvista",
      "support": "Guide touristique",
-     "texte": "Guide anglophone proposant des informations pratiques pour voyager en France et associé à la communauté r/FranceTravel. Vue de Poitiers près de la gare en couverture d’un guide sur le Futuroscope.",
-     "titre": "Futuroscope Tickets & Guide: Worth the Detour?",
-     "date": "3 septembre 2026",
-     "url": "https://www.francetravel.wiki/guides/futuroscope-guide",
-     "hote": "francetravel.wiki",
-     "lien": "Lire le guide de France Travel",
-     "lieu": null,
-     "raconte": null,
-     "langue": "en"
-    },
-    {
-     "id": "USE-042",
-     "nom": "HimalayanCrest",
-     "support": "Guide de voyage",
-     "texte": "Site anglophone de guides et d’actualité sur les voyages, visas et destinations. Article de conseils aux voyageurs concernant le Gabon, illustré par une vue de rue à Poitiers.",
-     "titre": "Gabon Travel Advisory 2026: Increased Caution Explained",
-     "date": "31 mars 2026",
-     "url": "https://www.himalayancrest.com/gabon-travel-advisory-2026-increased-caution-explained/",
-     "hote": "himalayancrest.com",
-     "lien": "Lire l’article d’HimalayanCrest",
-     "lieu": null,
-     "raconte": null,
-     "langue": "en"
-    },
-    {
-     "id": "USE-043",
-     "nom": "MyBlox",
-     "support": "Site de guides",
-     "texte": "Site français de guides pratiques pour sorties, parcs de loisirs et voyages. Article sur les transports vers le Futuroscope, illustré avec la vue de la gare et d’une rue de Poitiers.",
-     "titre": "Comment aller au Futuroscope en voiture, en train ou en bus",
+     "texte": "Guide touristique en ligne consacré aux monuments et voyages en France. Guide du château de Villandry, illustré par le carré de l’Amour passionné de ses jardins.",
+     "titre": "Château de Villandry : les plus célèbres jardins de la Loire",
      "date": "",
-     "url": "https://www.myblox.fr/news/comment-aller-au-futuroscope-3a-itineraires2c-transports-et-conseils-pratiques/",
-     "hote": "myblox.fr",
-     "lien": "Lire l’article de MyBlox",
-     "lieu": {
-      "nom": "France",
-      "lat": 46.6,
-      "lon": 2.4,
-      "indice": "« site français de guides pratiques » (registre)"
-     },
-     "raconte": null,
-     "langue": "fr"
-    },
-    {
-     "id": "USE-075",
-     "nom": "FlightConnect",
-     "support": "Comparateur de vols",
-     "texte": "Site anglophone de comparaison de vols et de destinations. Photo de rue à Poitiers en tête d’une page de comparaison de vols au départ de Poitiers.",
-     "titre": "Cheap flights from Poitiers",
-     "date": "",
-     "url": "https://flightconnect.co/flights/from-poitiers/",
-     "hote": "flightconnect.co",
-     "lien": "Voir la page de FlightConnect",
-     "lieu": null,
-     "raconte": null,
-     "langue": "en"
-    },
-    {
-     "id": "USE-079",
-     "nom": "Flight Deal Spot",
-     "support": "Comparateur de vols",
-     "texte": "Site anglophone de repérage et de comparaison d’offres de vols. Page de recherche de vols pour Poitiers, illustrée par une photo de la rue à Poitiers.",
-     "titre": "Flights to Poitiers",
-     "date": "",
-     "url": "https://www.flightdealspot.com/destinations/france-fr/poitiers-pis",
-     "hote": "flightdealspot.com",
-     "lien": "Voir la page de Flight Deal Spot",
-     "lieu": null,
-     "raconte": null,
-     "langue": "en"
-    }
-   ]
-  },
-  {
-   "id": "40274380",
-   "libelle": "L’abbaye d’Évron sous le ciel bleu",
-   "titre": "Évron",
-   "ratio": 1.4999,
-   "vignette": "https://images.pexels.com/photos/40274380/pexels-photo-40274380.jpeg?auto=compress&cs=tinysrgb&w=600",
-   "grande": "https://images.pexels.com/photos/40274380/pexels-photo-40274380.jpeg?auto=compress&cs=tinysrgb&w=1300",
-   "pexels": "https://www.pexels.com/photo/40274380/",
-   "site": "https://photos.karlforterre.fr/photo/40274380/",
-   "origine": {
-    "nom": "Évron",
-    "lat": 48.157,
-    "lon": -0.403,
-    "indice": "titre de la photo"
-   },
-   "palette": [
-    {
-     "c": "#3b85f7",
-     "sur": "#121212",
-     "contraste": 5.25
-    },
-    {
-     "c": "#d8a95a",
-     "sur": "#121212",
-     "contraste": 8.69
-    },
-    {
-     "c": "#063989",
-     "sur": "#ffffff",
-     "contraste": 10.75
-    },
-    {
-     "c": "#76aaf9",
-     "sur": "#121212",
-     "contraste": 7.93
-    }
-   ],
-   "usages": [
-    {
-     "id": "USE-027",
-     "nom": "Échos Tricolores",
-     "support": "Site d’information",
-     "texte": "Site numérique francophone consacré à la politique, à la société et aux régions. Photo d’un bâtiment historique d’Évron en couverture d’un article sur le nettoyage de façades à Château-Gontier.",
-     "titre": "À Château-Gontier, le drone révolutionne le nettoyage des façades et toits",
-     "date": "20 octobre 2026",
-     "url": "https://echostricolores.fr/a-chateau-gontier-le-drone-revolutionne-le-nettoyage-des-facades-et-to/",
-     "hote": "echostricolores.fr",
-     "lien": "Lire l’article d’Échos Tricolores",
-     "lieu": {
-      "nom": "France",
-      "lat": 46.6,
-      "lon": 2.4,
-      "indice": "site francophone consacré à la politique, à la société et aux régions, domaine .fr"
-     },
-     "raconte": null,
-     "langue": "fr"
-    },
-    {
-     "id": "USE-076",
-     "nom": "Artia13",
-     "support": "Site d’information",
-     "texte": "Site francophone d’actualités, analyses et informations régionales. Article sur une école de pâtisserie à Yssingeaux illustré dans le corps par une vue d’architecture à Évron ; lieux distincts.",
-     "titre": "Yssingeaux en Haute-Loire : la plus grande école de pâtisserie du monde attire 2 000 étudiants chaque année.",
-     "date": "",
-     "url": "https://artia13.city/yssingeaux-en-haute-loire-la-plus-grande-ecole-de-patisserie-du-monde-attire-2-000-etudiants-chaque-annee/",
-     "hote": "artia13.city",
-     "lien": "Lire l’article d’Artia13",
-     "lieu": null,
-     "raconte": null,
-     "langue": "fr"
-    },
-    {
-     "id": "USE-077",
-     "nom": "Artia13",
-     "support": "Site d’information",
-     "texte": "Site francophone d’actualités, analyses et informations régionales. Article sur une proposition relative aux élus locaux en Mayenne, illustré dans le corps par une vue d’Évron.",
-     "titre": "Raphaël Glucksmann propose un « Conseil des territoires » pour renforcer le pouvoir des élus locaux en Mayenne",
-     "date": "",
-     "url": "https://artia13.city/raphael-glucksmann-propose-un-conseil-des-territoires-pour-renforcer-le-pouvoir-des-elus-locaux-en-mayenne/",
-     "hote": "artia13.city",
-     "lien": "Lire l’article d’Artia13",
-     "lieu": null,
-     "raconte": null,
-     "langue": "fr"
-    },
-    {
-     "id": "USE-078",
-     "nom": "Artia13",
-     "support": "Site d’information",
-     "texte": "Site francophone d’actualités, analyses et informations régionales. Article sur la relance d’une enquête à Laval, illustré dans le corps par une vue d’Évron ; la photo d’en-tête est différente.",
-     "titre": "Trente ans après une disparition, l’enquête relancée à Laval en Mayenne",
-     "date": "",
-     "url": "https://artia13.city/trente-ans-apres-la-disparition-de-sophie-cheenne-lenquete-relancee-a-laval-en-mayenne/",
-     "hote": "artia13.city",
-     "lien": "Lire l’article d’Artia13",
-     "lieu": null,
-     "raconte": null,
-     "langue": "fr"
-    },
-    {
-     "id": "USE-084",
-     "nom": "Artia13",
-     "support": "Site d’information",
-     "texte": "Site francophone d’actualité, analyses et informations régionales. Article sur une chapelle à Saint-Jean-sur-Mayenne illustré par l’architecture d’Évron.",
-     "titre": "Une chapelle à Saint-Jean-sur-Mayenne rend hommage aux héros tombés lors de la Grande Guerre",
-     "date": "",
-     "url": "https://artia13.city/une-chapelle-a-saint-jean-sur-mayenne-rend-hommage-aux-heros-tombes-lors-de-la-grande-guerre/",
-     "hote": "artia13.city",
-     "lien": "Lire l’article d’Artia13",
-     "lieu": null,
-     "raconte": null,
-     "langue": "fr"
-    },
-    {
-     "id": "USE-085",
-     "nom": "Artia13",
-     "support": "Site d’information",
-     "texte": "Site francophone d’actualité, analyses et informations régionales. Article sur une offre d’emploi à Laval illustré par l’architecture d’Évron.",
-     "titre": "France Travail recrute un conseiller à Laval Ferrié en CDD de neuf mois, sans diplôme exigé",
-     "date": "",
-     "url": "https://artia13.city/france-travail-recrute-un-conseiller-a-laval-ferrie-en-cdd-de-neuf-mois-sans-diplome-exige/",
-     "hote": "artia13.city",
-     "lien": "Lire l’article d’Artia13",
+     "url": "https://www.monuvista.com/fr/monuments/chateau-de-villandry/",
+     "hote": "monuvista.com",
+     "lien": "Lire le guide de Monuvista",
      "lieu": null,
      "raconte": null,
      "langue": "fr"
@@ -1720,6 +2016,173 @@
      },
      "raconte": null,
      "langue": "nl"
+    },
+    {
+     "id": "USE-099",
+     "nom": "London Star",
+     "support": "Site d’information",
+     "texte": "Site d’actualité anglophone centré sur Londres. Article sur des perturbations ferroviaires entre Oxford et Londres, illustré par la photo d’un train en gare de Poitiers.",
+     "titre": "Oxford to London trains disrupted after points failure blocks all lines",
+     "date": "",
+     "url": "https://londonstar.uk/news/oxford-london-train-disruption-points-failure",
+     "hote": "londonstar.uk",
+     "lien": "Lire l’article de London Star",
+     "lieu": {
+      "nom": "Londres",
+      "lat": 51.507,
+      "lon": -0.128,
+      "indice": "« site d’actualité anglophone centré sur Londres » (registre)"
+     },
+     "raconte": null,
+     "langue": "en"
+    },
+    {
+     "id": "USE-118",
+     "nom": "Últimas Noticias de Hoy",
+     "support": "Site d’information",
+     "texte": "Site espagnol d’actualité générale. Article sur la sécurité ferroviaire en Espagne, illustré par la photo d’un train en gare de Poitiers, sans lien avec les incidents évoqués.",
+     "titre": "Moreno pide auditar la línea Madrid-Andalucía tras nuevos fallos detectados",
+     "date": "",
+     "url": "https://ultimanoticias.com/news/moreno-auditoria-linea-madrid-andalucia",
+     "hote": "ultimanoticias.com",
+     "lien": "Lire l’article d’Últimas Noticias de Hoy",
+     "lieu": {
+      "nom": "Espagne",
+      "lat": 40.2,
+      "lon": -3.6,
+      "indice": "« site espagnol d’actualité générale » (registre)"
+     },
+     "raconte": null,
+     "langue": "es"
+    }
+   ]
+  },
+  {
+   "id": "40274380",
+   "libelle": "L’abbaye d’Évron sous le ciel bleu",
+   "titre": "Évron",
+   "ratio": 1.4999,
+   "vignette": "https://images.pexels.com/photos/40274380/pexels-photo-40274380.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/40274380/pexels-photo-40274380.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/40274380/",
+   "site": "https://photos.karlforterre.fr/photo/40274380/",
+   "origine": {
+    "nom": "Évron",
+    "lat": 48.157,
+    "lon": -0.403,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#3b85f7",
+     "sur": "#121212",
+     "contraste": 5.25
+    },
+    {
+     "c": "#d8a95a",
+     "sur": "#121212",
+     "contraste": 8.69
+    },
+    {
+     "c": "#063989",
+     "sur": "#ffffff",
+     "contraste": 10.75
+    },
+    {
+     "c": "#76aaf9",
+     "sur": "#121212",
+     "contraste": 7.93
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-027",
+     "nom": "Échos Tricolores",
+     "support": "Site d’information",
+     "texte": "Site numérique francophone consacré à la politique, à la société et aux régions. Photo d’un bâtiment historique d’Évron en couverture d’un article sur le nettoyage de façades à Château-Gontier.",
+     "titre": "À Château-Gontier, le drone révolutionne le nettoyage des façades et toits",
+     "date": "20 octobre 2026",
+     "url": "https://echostricolores.fr/a-chateau-gontier-le-drone-revolutionne-le-nettoyage-des-facades-et-to/",
+     "hote": "echostricolores.fr",
+     "lien": "Lire l’article d’Échos Tricolores",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "site francophone consacré à la politique, à la société et aux régions, domaine .fr"
+     },
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-076",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualités, analyses et informations régionales. Article sur une école de pâtisserie à Yssingeaux illustré dans le corps par une vue d’architecture à Évron ; lieux distincts.",
+     "titre": "Yssingeaux en Haute-Loire : la plus grande école de pâtisserie du monde attire 2 000 étudiants chaque année.",
+     "date": "",
+     "url": "https://artia13.city/yssingeaux-en-haute-loire-la-plus-grande-ecole-de-patisserie-du-monde-attire-2-000-etudiants-chaque-annee/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-077",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualités, analyses et informations régionales. Article sur une proposition relative aux élus locaux en Mayenne, illustré dans le corps par une vue d’Évron.",
+     "titre": "Raphaël Glucksmann propose un « Conseil des territoires » pour renforcer le pouvoir des élus locaux en Mayenne",
+     "date": "",
+     "url": "https://artia13.city/raphael-glucksmann-propose-un-conseil-des-territoires-pour-renforcer-le-pouvoir-des-elus-locaux-en-mayenne/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-078",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualités, analyses et informations régionales. Article sur la relance d’une enquête à Laval, illustré dans le corps par une vue d’Évron ; la photo d’en-tête est différente.",
+     "titre": "Trente ans après une disparition, l’enquête relancée à Laval en Mayenne",
+     "date": "",
+     "url": "https://artia13.city/trente-ans-apres-la-disparition-de-sophie-cheenne-lenquete-relancee-a-laval-en-mayenne/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-084",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualité, analyses et informations régionales. Article sur une chapelle à Saint-Jean-sur-Mayenne illustré par l’architecture d’Évron.",
+     "titre": "Une chapelle à Saint-Jean-sur-Mayenne rend hommage aux héros tombés lors de la Grande Guerre",
+     "date": "",
+     "url": "https://artia13.city/une-chapelle-a-saint-jean-sur-mayenne-rend-hommage-aux-heros-tombes-lors-de-la-grande-guerre/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-085",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualité, analyses et informations régionales. Article sur une offre d’emploi à Laval illustré par l’architecture d’Évron.",
+     "titre": "France Travail recrute un conseiller à Laval Ferrié en CDD de neuf mois, sans diplôme exigé",
+     "date": "",
+     "url": "https://artia13.city/france-travail-recrute-un-conseiller-a-laval-ferrie-en-cdd-de-neuf-mois-sans-diplome-exige/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
     }
    ]
   },
@@ -1840,6 +2303,20 @@
      },
      "raconte": null,
      "langue": "pl"
+    },
+    {
+     "id": "USE-111",
+     "nom": "Yard Utopia",
+     "support": "Site de jardinage",
+     "texte": "Site anglophone de conseils de jardinage et d’aménagement paysager. Article comparant les styles de jardins, illustré par une vue aérienne des parterres de Villandry.",
+     "titre": "Formal vs. Informal Landscapes: How to Choose a Garden Style",
+     "date": "",
+     "url": "https://yardutopia.com/formal-vs-informal-landscapes/",
+     "hote": "yardutopia.com",
+     "lien": "Lire l’article de Yard Utopia",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
     }
    ]
   },
@@ -1970,6 +2447,20 @@
      },
      "raconte": null,
      "langue": "fr"
+    },
+    {
+     "id": "USE-116",
+     "nom": "Mapcarta",
+     "support": "Site cartographique",
+     "texte": "Site de découverte géographique fondé sur des données ouvertes et des photographies de contributeurs. Fiche de l’hôtel de ville de Cognac, avec la photo reprise de Wikimedia Commons.",
+     "titre": "Hôtel de ville de Cognac",
+     "date": "",
+     "url": "https://mapcarta.com/fr/W65531130",
+     "hote": "mapcarta.com",
+     "lien": "Voir la page de Mapcarta",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
     }
    ]
   },
@@ -2076,6 +2567,213 @@
      "titre": "Psychologues Mon Soutien Psy à Niort",
      "date": "",
      "url": "https://www.tonsoutienpsy.fr/psychologues-conventionnes/niort-79",
+     "hote": "tonsoutienpsy.fr",
+     "lien": "Voir la page de Ton Soutien Psy",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "annuaire des villes françaises, en français"
+     },
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "38279684",
+   "libelle": "Reflet artistique de fleurs et d’un lampadaire dans l’eau, effet onirique sous un ciel dégagé",
+   "titre": "Niort",
+   "ratio": 1.5,
+   "vignette": "https://images.pexels.com/photos/38279684/pexels-photo-38279684.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/38279684/pexels-photo-38279684.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/38279684/",
+   "site": "https://photos.karlforterre.fr/photo/38279684/",
+   "origine": {
+    "nom": "Niort",
+    "lat": 46.323,
+    "lon": -0.464,
+    "indice": "texte de la photo sur le site : « la Sèvre niortaise, à Niort »"
+   },
+   "palette": [
+    {
+     "c": "#398eee",
+     "sur": "#121212",
+     "contraste": 5.6
+    },
+    {
+     "c": "#27a562",
+     "sur": "#121212",
+     "contraste": 5.93
+    },
+    {
+     "c": "#37a527",
+     "sur": "#121212",
+     "contraste": 5.86
+    },
+    {
+     "c": "#27a2a5",
+     "sur": "#121212",
+     "contraste": 6.06
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-035",
+     "nom": "Solar Post Cap Lights",
+     "support": "Site marchand",
+     "texte": "Site marchand anglophone de lampes solaires pour poteaux, avec des guides et FAQ. Photo du reflet d’un lampadaire et de fleurs à Niort, dans un guide sur l’éclairage solaire.",
+     "titre": "Solar Post Cap Light Brightness FAQ: Lumens, SMD LEDs, and Coverage Answered",
+     "date": "7 septembre 2026",
+     "url": "https://solarpostcaplights.com/blog/solar-post-cap-light-brightness-faq",
+     "hote": "solarpostcaplights.com",
+     "lien": "Lire l’article de Solar Post Cap Lights",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    },
+    {
+     "id": "USE-093",
+     "nom": "Solar Post Cap Lights",
+     "support": "Site marchand",
+     "texte": "Site marchand anglophone de lampes solaires pour poteaux, avec des guides et FAQ. Photo du reflet d’un lampadaire et de fleurs à Niort, dans un guide sur les lampes d’une même allée qui ne s’allument pas toutes.",
+     "titre": "Only Some Caps in a Run Are Lighting Up: Diagnosing an Uneven Post Line",
+     "date": "",
+     "url": "https://solarpostcaplights.com/blog/only-some-solar-post-caps-lighting-up-in-a-run",
+     "hote": "solarpostcaplights.com",
+     "lien": "Lire l’article de Solar Post Cap Lights",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    },
+    {
+     "id": "USE-102",
+     "nom": "Solar Post Cap Lights",
+     "support": "Site marchand",
+     "texte": "Site marchand anglophone de lampes solaires pour poteaux, avec des guides et FAQ. Photo du reflet d’un lampadaire et de fleurs à Niort, dans un article sur une promotion de lampes solaires.",
+     "titre": "Brightever Solar Post Cap Lights Deal Hits Prime Markets",
+     "date": "",
+     "url": "https://solarpostcaplights.com/blog/brightever-solar-post-cap-lights-prime-deal-analysis",
+     "hote": "solarpostcaplights.com",
+     "lien": "Lire l’article de Solar Post Cap Lights",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    },
+    {
+     "id": "USE-103",
+     "nom": "Solar Post Cap Lights",
+     "support": "Site marchand",
+     "texte": "Site marchand anglophone de lampes solaires pour poteaux, avec des guides et FAQ. Photo du reflet d’un lampadaire et de fleurs à Niort, dans un guide pour déneiger les lampes solaires.",
+     "titre": "How to Clear Snow Off Solar Post Cap Lights Safely",
+     "date": "",
+     "url": "https://solarpostcaplights.com/blog/how-to-clear-snow-off-solar-post-cap-lights",
+     "hote": "solarpostcaplights.com",
+     "lien": "Lire l’article de Solar Post Cap Lights",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    }
+   ]
+  },
+  {
+   "id": "12076681",
+   "libelle": "La librairie de la Cité de la bande dessinée, dans les anciens chais d’Angoulême",
+   "titre": "Angoulême",
+   "ratio": 1.5557,
+   "vignette": "https://images.pexels.com/photos/12076681/pexels-photo-12076681.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/12076681/pexels-photo-12076681.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/12076681/",
+   "site": "https://photos.karlforterre.fr/photo/12076681/",
+   "origine": {
+    "nom": "Angoulême",
+    "lat": 45.655,
+    "lon": 0.151,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#0776b5",
+     "sur": "#ffffff",
+     "contraste": 4.92
+    },
+    {
+     "c": "#b9d85a",
+     "sur": "#121212",
+     "contraste": 11.63
+    },
+    {
+     "c": "#5ad8d8",
+     "sur": "#121212",
+     "contraste": 10.93
+    },
+    {
+     "c": "#76caf9",
+     "sur": "#121212",
+     "contraste": 10.34
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-029",
+     "nom": "Airbnb",
+     "support": "Plateforme d’hébergement",
+     "texte": "Airbnb est une plateforme d’annonces d’hébergement, utilisée ici par des hôtes de studios à Angoulême. Photo de la Cité internationale de la bande dessinée dans la galerie de l’annonce d’un studio à Angoulême.",
+     "titre": "SWEET HOMES I Studio I Stationnement gratuit privé",
+     "date": "",
+     "url": "https://www.airbnb.ca/rooms/1330205195835236495",
+     "hote": "airbnb.ca",
+     "lien": "Voir l’annonce sur Airbnb",
+     "lieu": {
+      "nom": "Angoulême",
+      "lat": 45.648,
+      "lon": 0.156,
+      "indice": "annonces de studios à Angoulême (registre)"
+     },
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-030",
+     "nom": "Airbnb",
+     "support": "Plateforme d’hébergement",
+     "texte": "Airbnb est une plateforme d’annonces d’hébergement, utilisée ici par des hôtes de studios à Angoulême. Photo de la Cité internationale de la bande dessinée dans la galerie de l’annonce d’un studio à Angoulême.",
+     "titre": "Studio Moderne Angoulême - 2p RDC - Accès Facile",
+     "date": "",
+     "url": "https://www.airbnb.ca/rooms/1305078292176398313",
+     "hote": "airbnb.ca",
+     "lien": "Voir l’annonce sur Airbnb",
+     "lieu": {
+      "nom": "Angoulême",
+      "lat": 45.648,
+      "lon": 0.156,
+      "indice": "annonces de studios à Angoulême (registre)"
+     },
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-104",
+     "nom": "Achat-gros.com",
+     "support": "Guide en ligne",
+     "texte": "Guide francophone de l’achat en gros et de la logistique. Article sur l’ouverture d’un entrepôt près de Strasbourg, illustré par la photo des anciens chais d’Angoulême, sans lien avec cet entrepôt.",
+     "titre": "Dès l’ouverture près de Strasbourg, l’entrepôt Puma défie les délais",
+     "date": "",
+     "url": "https://achat-gros.com/des-l-ouverture-pres-de-strasbourg-l-entrepot-puma-defie-les-delais/",
+     "hote": "achat-gros.com",
+     "lien": "Lire l’article d’Achat-gros.com",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-123",
+     "nom": "Ton Soutien Psy",
+     "support": "Annuaire",
+     "texte": "Annuaire en ligne référençant des psychologues conventionnés dans les villes françaises. La page de Limoges présente en couverture, comme « vue de Limoges », la photo des anciens chais d’Angoulême.",
+     "titre": "Psychologues Mon Soutien Psy à Limoges",
+     "date": "",
+     "url": "https://www.tonsoutienpsy.fr/psychologues-conventionnes/limoges-87",
      "hote": "tonsoutienpsy.fr",
      "lien": "Voir la page de Ton Soutien Psy",
      "lieu": {
@@ -2314,84 +3012,6 @@
      "hote": "airenaturelle.com",
      "lien": "Lire le guide d’Aire naturelle de camping",
      "lieu": null,
-     "raconte": null,
-     "langue": "fr"
-    }
-   ]
-  },
-  {
-   "id": "12076681",
-   "libelle": "La librairie de la Cité de la bande dessinée, dans les anciens chais d’Angoulême",
-   "titre": "Angoulême",
-   "ratio": 1.5557,
-   "vignette": "https://images.pexels.com/photos/12076681/pexels-photo-12076681.jpeg?auto=compress&cs=tinysrgb&w=600",
-   "grande": "https://images.pexels.com/photos/12076681/pexels-photo-12076681.jpeg?auto=compress&cs=tinysrgb&w=1300",
-   "pexels": "https://www.pexels.com/photo/12076681/",
-   "site": "https://photos.karlforterre.fr/photo/12076681/",
-   "origine": {
-    "nom": "Angoulême",
-    "lat": 45.655,
-    "lon": 0.151,
-    "indice": "titre de la photo"
-   },
-   "palette": [
-    {
-     "c": "#0776b5",
-     "sur": "#ffffff",
-     "contraste": 4.92
-    },
-    {
-     "c": "#b9d85a",
-     "sur": "#121212",
-     "contraste": 11.63
-    },
-    {
-     "c": "#5ad8d8",
-     "sur": "#121212",
-     "contraste": 10.93
-    },
-    {
-     "c": "#76caf9",
-     "sur": "#121212",
-     "contraste": 10.34
-    }
-   ],
-   "usages": [
-    {
-     "id": "USE-029",
-     "nom": "Airbnb",
-     "support": "Plateforme d’hébergement",
-     "texte": "Airbnb est une plateforme d’annonces d’hébergement, utilisée ici par des hôtes de studios à Angoulême. Photo de la Cité internationale de la bande dessinée dans la galerie de l’annonce d’un studio à Angoulême.",
-     "titre": "SWEET HOMES I Studio I Stationnement gratuit privé",
-     "date": "",
-     "url": "https://www.airbnb.ca/rooms/1330205195835236495",
-     "hote": "airbnb.ca",
-     "lien": "Voir l’annonce sur Airbnb",
-     "lieu": {
-      "nom": "Angoulême",
-      "lat": 45.648,
-      "lon": 0.156,
-      "indice": "annonces de studios à Angoulême (registre)"
-     },
-     "raconte": null,
-     "langue": "fr"
-    },
-    {
-     "id": "USE-030",
-     "nom": "Airbnb",
-     "support": "Plateforme d’hébergement",
-     "texte": "Airbnb est une plateforme d’annonces d’hébergement, utilisée ici par des hôtes de studios à Angoulême. Photo de la Cité internationale de la bande dessinée dans la galerie de l’annonce d’un studio à Angoulême.",
-     "titre": "Studio Moderne Angoulême - 2p RDC - Accès Facile",
-     "date": "",
-     "url": "https://www.airbnb.ca/rooms/1305078292176398313",
-     "hote": "airbnb.ca",
-     "lien": "Voir l’annonce sur Airbnb",
-     "lieu": {
-      "nom": "Angoulême",
-      "lat": 45.648,
-      "lon": 0.156,
-      "indice": "annonces de studios à Angoulême (registre)"
-     },
      "raconte": null,
      "langue": "fr"
     }
@@ -2668,6 +3288,429 @@
      "url": "https://artia13.city/naufrage-de-loumpoul-39-corps-retrouves-alors-que-les-departs-vers-les-canaries-reprennent/",
      "hote": "artia13.city",
      "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "39228275",
+   "libelle": "Une vache charolaise dans un champ boueux, près de Pau",
+   "titre": "Près de Pau",
+   "ratio": 1.5002,
+   "vignette": "https://images.pexels.com/photos/39228275/pexels-photo-39228275.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/39228275/pexels-photo-39228275.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/39228275/",
+   "site": "https://photos.karlforterre.fr/photo/39228275/",
+   "origine": {
+    "nom": "Près de Pau",
+    "lat": 43.3,
+    "lon": -0.37,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#a55d27",
+     "sur": "#ffffff",
+     "contraste": 5.01
+    },
+    {
+     "c": "#27a53e",
+     "sur": "#121212",
+     "contraste": 5.83
+    },
+    {
+     "c": "#48a527",
+     "sur": "#121212",
+     "contraste": 5.97
+    },
+    {
+     "c": "#e4b18b",
+     "sur": "#121212",
+     "contraste": 9.78
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-050",
+     "nom": "Animal Passport",
+     "support": "Entreprise",
+     "texte": "Site et blog d’une application d’identification et de suivi sanitaire du bétail. Article sur les règles de quarantaine animale en Allemagne, illustré par une vache.",
+     "titre": "Animal Quarantine in Germany: Pet, Livestock, and Import Rules Explained",
+     "date": "11 septembre 2026",
+     "url": "https://www.animalpassport.co/blogs/animal-quarantine-germany-pet-livestock-import-rules",
+     "hote": "animalpassport.co",
+     "lien": "Lire l’article d’Animal Passport",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    },
+    {
+     "id": "USE-100",
+     "nom": "Biograpex",
+     "support": "Site de guides",
+     "texte": "Site francophone d’articles et de guides sur le jardin. Article sur le prix des bovins, illustré par une vache charolaise près de Pau.",
+     "titre": "Prix d’une vache : 7,13 € le kilo de carcasse en octobre 2026",
+     "date": "",
+     "url": "https://biograpex.fr/articles/prix-vache/",
+     "hote": "biograpex.fr",
+     "lien": "Lire l’article de Biograpex",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "40970963",
+   "libelle": "Matin de brume et de givre sur la place de la Brèche, à Niort",
+   "titre": "Niort",
+   "ratio": 1.4972,
+   "vignette": "https://images.pexels.com/photos/40970963/pexels-photo-40970963.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/40970963/pexels-photo-40970963.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/40970963/",
+   "site": "https://photos.karlforterre.fr/photo/40970963/",
+   "origine": {
+    "nom": "Niort",
+    "lat": 46.323,
+    "lon": -0.464,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#5a5ad8",
+     "sur": "#ffffff",
+     "contraste": 5.4
+    },
+    {
+     "c": "#8b8be4",
+     "sur": "#121212",
+     "contraste": 6.17
+    },
+    {
+     "c": "#1b1b74",
+     "sur": "#ffffff",
+     "contraste": 14.43
+    },
+    {
+     "c": "#101042",
+     "sur": "#ffffff",
+     "contraste": 17.88
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-097",
+     "nom": "Sud Radio",
+     "support": "Radio",
+     "texte": "Station de radio française d’information et de débat, qui publie aussi des articles sur son site. Bulletin météo national, illustré par la place de la Brèche, à Niort, sous la brume et le givre.",
+     "titre": "La météo du samedi 5 décembre 2026",
+     "date": "",
+     "url": "https://www.sudradio.fr/sud-radio/la-meteo-du-samedi-5-decembre-2026-brouillards-grisaille-et-froid-de-saison-sur-une-large-partie-de-la-france",
+     "hote": "sudradio.fr",
+     "lien": "Lire l’article de Sud Radio",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "« station de radio française » (registre)"
+     },
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-098",
+     "nom": "Sud Radio",
+     "support": "Radio",
+     "texte": "Station de radio française d’information et de débat, qui publie aussi des articles sur son site. Autre bulletin météo national, illustré par la même photo de la place de la Brèche sous le givre.",
+     "titre": "La météo du vendredi 27 novembre 2026",
+     "date": "",
+     "url": "https://www.sudradio.fr/sud-radio/la-meteo-du-vendredi-27-novembre-2026-gelees-marquees-froid-persistant-et-soleil-genereux-sur-une-partie-de-la-france",
+     "hote": "sudradio.fr",
+     "lien": "Lire l’article de Sud Radio",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "« station de radio française » (registre)"
+     },
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "39386271",
+   "libelle": "Statue de la fontaine du monument aux Girondins, sculptures et éclaboussures, à Bordeaux",
+   "titre": "Bordeaux",
+   "ratio": 1.5002,
+   "vignette": "https://images.pexels.com/photos/39386271/pexels-photo-39386271.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/39386271/pexels-photo-39386271.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/39386271/",
+   "site": "https://photos.karlforterre.fr/photo/39386271/",
+   "origine": {
+    "nom": "Bordeaux",
+    "lat": 44.845,
+    "lon": -0.576,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#5094e2",
+     "sur": "#121212",
+     "contraste": 5.95
+    },
+    {
+     "c": "#a54127",
+     "sur": "#ffffff",
+     "contraste": 6.2
+    },
+    {
+     "c": "#14447a",
+     "sur": "#ffffff",
+     "contraste": 9.82
+    },
+    {
+     "c": "#84b4eb",
+     "sur": "#121212",
+     "contraste": 8.66
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-080",
+     "nom": "Artia13",
+     "support": "Site d’information",
+     "texte": "Site francophone d’actualité, d’analyses et d’informations régionales. Article sur le mentorat des jeunes, illustré par une fontaine du monument dit « aux Girondins », à Bordeaux.",
+     "titre": "Mentorat : une clé pour ouvrir de nouvelles perspectives aux jeunes en quête d’avenir",
+     "date": "",
+     "url": "https://artia13.city/mentorat-une-cle-pour-ouvrir-de-nouvelles-perspectives-aux-jeunes-en-quete-davenir/",
+     "hote": "artia13.city",
+     "lien": "Lire l’article d’Artia13",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-105",
+     "nom": "Lorrain Expo",
+     "support": "Site spécialisé",
+     "texte": "Site francophone consacré aux salons professionnels et aux stands d’exposition. Article sur des salons parisiens, illustré par une fontaine du monument dit « aux Girondins », à Bordeaux.",
+     "titre": "Boostez votre visibilité : Les salons incontournables de Paris en octobre 2026",
+     "date": "",
+     "url": "https://www.lorrainexpo.com/boostez-votre-visibilite-les-salons-incontournables-de-paris-en-octobr/",
+     "hote": "lorrainexpo.com",
+     "lien": "Lire l’article de Lorrain Expo",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "40060773",
+   "libelle": "Vieille maison de village couverte de vigne vierge, à Salies-de-Béarn",
+   "titre": "Salies-de-Béarn",
+   "ratio": 1.5,
+   "vignette": "https://images.pexels.com/photos/40060773/pexels-photo-40060773.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/40060773/pexels-photo-40060773.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/40060773/",
+   "site": "https://photos.karlforterre.fr/photo/40060773/",
+   "origine": {
+    "nom": "Salies-de-Béarn",
+    "lat": 43.474,
+    "lon": -0.924,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#27a52a",
+     "sur": "#121212",
+     "contraste": 5.8
+    },
+    {
+     "c": "#86cb30",
+     "sur": "#121212",
+     "contraste": 9.45
+    },
+    {
+     "c": "#5a79d8",
+     "sur": "#121212",
+     "contraste": 4.6
+    },
+    {
+     "c": "#d27440",
+     "sur": "#121212",
+     "contraste": 5.63
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-036",
+     "nom": "Biograpex",
+     "support": "Site de guides",
+     "texte": "Site francophone d’articles et de guides sur le jardin. Photo d’une maison couverte de végétation en tête d’un article présentant un site maison et jardin.",
+     "titre": "Maisonreflet.fr : ce qu'il faut savoir sur ce site maison et jardin",
+     "date": "",
+     "url": "https://biograpex.fr/articles/maisonreflet-fr/",
+     "hote": "biograpex.fr",
+     "lien": "Lire l’article de Biograpex",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    },
+    {
+     "id": "USE-117",
+     "nom": "Maison Motorisée",
+     "support": "Site de guides",
+     "texte": "Guide indépendant francophone sur les équipements de la maison, les volets et les automatismes. Guide de réparation des volets en bois, illustré par une vieille maison couverte de vigne vierge, à Salies-de-Béarn.",
+     "titre": "Lame de volet bois : changer la lame abîmée, garder le volet",
+     "date": "",
+     "url": "https://moovo-pieces-detachees.com/guides/lame-de-volet-bois/",
+     "hote": "moovo-pieces-detachees.com",
+     "lien": "Lire le guide de Maison Motorisée",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "39903591",
+   "libelle": "Façade et flèche néogothiques de la cathédrale Saint-Jacques de Bilbao, en noir et blanc",
+   "titre": "Bilbao",
+   "ratio": 0.6666,
+   "vignette": "https://images.pexels.com/photos/39903591/pexels-photo-39903591.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/39903591/pexels-photo-39903591.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/39903591/",
+   "site": "https://photos.karlforterre.fr/photo/39903591/",
+   "origine": {
+    "nom": "Bilbao",
+    "lat": 43.263,
+    "lon": -2.935,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#1c1c1c",
+     "sur": "#ffffff",
+     "contraste": 17.04
+    },
+    {
+     "c": "#545454",
+     "sur": "#ffffff",
+     "contraste": 7.57
+    },
+    {
+     "c": "#969696",
+     "sur": "#121212",
+     "contraste": 6.33
+    },
+    {
+     "c": "#cdcdcd",
+     "sur": "#121212",
+     "contraste": 11.78
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-113",
+     "nom": "fotoMap",
+     "support": "Guide touristique",
+     "texte": "Site espagnol de repérage de lieux à photographier et de découverte touristique. Galerie de la cathédrale Saint-Jacques de Bilbao, avec la photo de sa façade et de sa flèche.",
+     "titre": "Catedral de Santiago Apóstol, Bilbao",
+     "date": "",
+     "url": "https://fotomap.net/sitio/catedral-de-santiago-apostol",
+     "hote": "fotomap.net",
+     "lien": "Voir la page de fotoMap",
+     "lieu": {
+      "nom": "Espagne",
+      "lat": 40.2,
+      "lon": -3.6,
+      "indice": "« site espagnol » de repérage de lieux (registre)"
+     },
+     "raconte": null,
+     "langue": "es"
+    },
+    {
+     "id": "USE-121",
+     "nom": "Via Nostalgia",
+     "support": "Guide du patrimoine",
+     "texte": "Service de découverte du patrimoine et des lieux historiques, appuyé sur des données ouvertes et Wikimedia Commons. Fiche de la cathédrale Saint-Jacques de Bilbao, avec la photo de sa façade et de sa flèche.",
+     "titre": "La cathédrale Saint-Jacques de Bilbao",
+     "date": "",
+     "url": "https://vianostalgia.com/place/bilbao/catedral-de-santiago-bilbao",
+     "hote": "vianostalgia.com",
+     "lien": "Voir la page de Via Nostalgia",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "39228699",
+   "libelle": "La tour et l’église elliptique de l’Universidad Laboral de Gijón, en Espagne",
+   "titre": "Gijón",
+   "ratio": 0.6666,
+   "vignette": "https://images.pexels.com/photos/39228699/pexels-photo-39228699.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/39228699/pexels-photo-39228699.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/39228699/",
+   "site": "https://photos.karlforterre.fr/photo/39228699/",
+   "origine": {
+    "nom": "Gijón",
+    "lat": 43.525,
+    "lon": -5.615,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#2b64b8",
+     "sur": "#ffffff",
+     "contraste": 5.8
+    },
+    {
+     "c": "#b2702a",
+     "sur": "#121212",
+     "contraste": 4.68
+    },
+    {
+     "c": "#1b3f74",
+     "sur": "#ffffff",
+     "contraste": 10.45
+    },
+    {
+     "c": "#8bafe4",
+     "sur": "#121212",
+     "contraste": 8.34
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-062",
+     "nom": "MuseumsAtlas",
+     "support": "Annuaire de musées",
+     "texte": "Annuaire international de musées. Cinquième photo de la galerie consacrée au centre culturel de Gijón.",
+     "titre": "Laboral Ciudad de la Cultura",
+     "date": "",
+     "url": "https://museumsatlas.com/de/spanien/museum/universidad-laboral-de-gijon/",
+     "hote": "museumsatlas.com",
+     "lien": "Voir la page de MuseumsAtlas",
+     "lieu": null,
+     "raconte": null,
+     "langue": "de"
+    },
+    {
+     "id": "USE-122",
+     "nom": "Via Nostalgia",
+     "support": "Guide du patrimoine",
+     "texte": "Service de découverte du patrimoine et des lieux historiques, appuyé sur des données ouvertes et Wikimedia Commons. Fiche de l’Universidad Laboral de Gijón, avec la photo de sa tour et de son église.",
+     "titre": "La tour et l’église de l’Universidad Laboral de Gijón",
+     "date": "",
+     "url": "https://vianostalgia.com/place/gijon/universidad-laboral-gijon",
+     "hote": "vianostalgia.com",
+     "lien": "Voir la page de Via Nostalgia",
      "lieu": null,
      "raconte": null,
      "langue": "fr"
@@ -2969,114 +4012,6 @@
    ]
   },
   {
-   "id": "38279684",
-   "libelle": "Reflet artistique de fleurs et d’un lampadaire dans l’eau, effet onirique sous un ciel dégagé",
-   "titre": "Niort",
-   "ratio": 1.5,
-   "vignette": "https://images.pexels.com/photos/38279684/pexels-photo-38279684.jpeg?auto=compress&cs=tinysrgb&w=600",
-   "grande": "https://images.pexels.com/photos/38279684/pexels-photo-38279684.jpeg?auto=compress&cs=tinysrgb&w=1300",
-   "pexels": "https://www.pexels.com/photo/38279684/",
-   "site": "https://photos.karlforterre.fr/photo/38279684/",
-   "origine": {
-    "nom": "Niort",
-    "lat": 46.323,
-    "lon": -0.464,
-    "indice": "texte de la photo sur le site : « la Sèvre niortaise, à Niort »"
-   },
-   "palette": [
-    {
-     "c": "#398eee",
-     "sur": "#121212",
-     "contraste": 5.6
-    },
-    {
-     "c": "#27a562",
-     "sur": "#121212",
-     "contraste": 5.93
-    },
-    {
-     "c": "#37a527",
-     "sur": "#121212",
-     "contraste": 5.86
-    },
-    {
-     "c": "#27a2a5",
-     "sur": "#121212",
-     "contraste": 6.06
-    }
-   ],
-   "usages": [
-    {
-     "id": "USE-035",
-     "nom": "Solar Post Cap Lights",
-     "support": "Site marchand",
-     "texte": "Site marchand anglophone de lampes solaires pour poteaux, avec des guides et FAQ. Photo du reflet d’un lampadaire et de fleurs à Niort, dans un guide sur l’éclairage solaire.",
-     "titre": "Solar Post Cap Light Brightness FAQ: Lumens, SMD LEDs, and Coverage Answered",
-     "date": "7 septembre 2026",
-     "url": "https://solarpostcaplights.com/blog/solar-post-cap-light-brightness-faq",
-     "hote": "solarpostcaplights.com",
-     "lien": "Lire l’article de Solar Post Cap Lights",
-     "lieu": null,
-     "raconte": null,
-     "langue": "en"
-    }
-   ]
-  },
-  {
-   "id": "40060773",
-   "libelle": "Vieille maison de village couverte de vigne vierge, à Salies-de-Béarn",
-   "titre": "Salies-de-Béarn",
-   "ratio": 1.5,
-   "vignette": "https://images.pexels.com/photos/40060773/pexels-photo-40060773.jpeg?auto=compress&cs=tinysrgb&w=600",
-   "grande": "https://images.pexels.com/photos/40060773/pexels-photo-40060773.jpeg?auto=compress&cs=tinysrgb&w=1300",
-   "pexels": "https://www.pexels.com/photo/40060773/",
-   "site": "https://photos.karlforterre.fr/photo/40060773/",
-   "origine": {
-    "nom": "Salies-de-Béarn",
-    "lat": 43.474,
-    "lon": -0.924,
-    "indice": "titre de la photo"
-   },
-   "palette": [
-    {
-     "c": "#27a52a",
-     "sur": "#121212",
-     "contraste": 5.8
-    },
-    {
-     "c": "#86cb30",
-     "sur": "#121212",
-     "contraste": 9.45
-    },
-    {
-     "c": "#5a79d8",
-     "sur": "#121212",
-     "contraste": 4.6
-    },
-    {
-     "c": "#d27440",
-     "sur": "#121212",
-     "contraste": 5.63
-    }
-   ],
-   "usages": [
-    {
-     "id": "USE-036",
-     "nom": "Biograpex",
-     "support": "Site de guides",
-     "texte": "Site francophone d’articles et de guides sur le jardin. Photo d’une maison couverte de végétation en tête d’un article présentant un site maison et jardin.",
-     "titre": "Maisonreflet.fr : ce qu'il faut savoir sur ce site maison et jardin",
-     "date": "",
-     "url": "https://biograpex.fr/articles/maisonreflet-fr/",
-     "hote": "biograpex.fr",
-     "lien": "Lire l’article de Biograpex",
-     "lieu": null,
-     "raconte": null,
-     "langue": "fr"
-    }
-   ]
-  },
-  {
    "id": "40189676",
    "libelle": "Le monument aux Girondins, à Bordeaux",
    "titre": "Bordeaux",
@@ -3238,60 +4173,6 @@
      "url": "https://montsaintmichel.com/granville-chausey/",
      "hote": "montsaintmichel.com",
      "lien": "Lire le guide de MontSaintMichel.com",
-     "lieu": null,
-     "raconte": null,
-     "langue": "en"
-    }
-   ]
-  },
-  {
-   "id": "39228275",
-   "libelle": "Une vache charolaise dans un champ boueux, près de Pau",
-   "titre": "Près de Pau",
-   "ratio": 1.5002,
-   "vignette": "https://images.pexels.com/photos/39228275/pexels-photo-39228275.jpeg?auto=compress&cs=tinysrgb&w=600",
-   "grande": "https://images.pexels.com/photos/39228275/pexels-photo-39228275.jpeg?auto=compress&cs=tinysrgb&w=1300",
-   "pexels": "https://www.pexels.com/photo/39228275/",
-   "site": "https://photos.karlforterre.fr/photo/39228275/",
-   "origine": {
-    "nom": "Près de Pau",
-    "lat": 43.3,
-    "lon": -0.37,
-    "indice": "titre de la photo"
-   },
-   "palette": [
-    {
-     "c": "#a55d27",
-     "sur": "#ffffff",
-     "contraste": 5.01
-    },
-    {
-     "c": "#27a53e",
-     "sur": "#121212",
-     "contraste": 5.83
-    },
-    {
-     "c": "#48a527",
-     "sur": "#121212",
-     "contraste": 5.97
-    },
-    {
-     "c": "#e4b18b",
-     "sur": "#121212",
-     "contraste": 9.78
-    }
-   ],
-   "usages": [
-    {
-     "id": "USE-050",
-     "nom": "Animal Passport",
-     "support": "Entreprise",
-     "texte": "Site et blog d’une application d’identification et de suivi sanitaire du bétail. Article sur les règles de quarantaine animale en Allemagne, illustré par une vache.",
-     "titre": "Animal Quarantine in Germany: Pet, Livestock, and Import Rules Explained",
-     "date": "11 septembre 2026",
-     "url": "https://www.animalpassport.co/blogs/animal-quarantine-germany-pet-livestock-import-rules",
-     "hote": "animalpassport.co",
-     "lien": "Lire l’article d’Animal Passport",
      "lieu": null,
      "raconte": null,
      "langue": "en"
@@ -3473,60 +4354,6 @@
      },
      "raconte": null,
      "langue": "pt"
-    }
-   ]
-  },
-  {
-   "id": "39228699",
-   "libelle": "La tour et l’église elliptique de l’Universidad Laboral de Gijón, en Espagne",
-   "titre": "Gijón",
-   "ratio": 0.6666,
-   "vignette": "https://images.pexels.com/photos/39228699/pexels-photo-39228699.jpeg?auto=compress&cs=tinysrgb&w=600",
-   "grande": "https://images.pexels.com/photos/39228699/pexels-photo-39228699.jpeg?auto=compress&cs=tinysrgb&w=1300",
-   "pexels": "https://www.pexels.com/photo/39228699/",
-   "site": "https://photos.karlforterre.fr/photo/39228699/",
-   "origine": {
-    "nom": "Gijón",
-    "lat": 43.525,
-    "lon": -5.615,
-    "indice": "titre de la photo"
-   },
-   "palette": [
-    {
-     "c": "#2b64b8",
-     "sur": "#ffffff",
-     "contraste": 5.8
-    },
-    {
-     "c": "#b2702a",
-     "sur": "#121212",
-     "contraste": 4.68
-    },
-    {
-     "c": "#1b3f74",
-     "sur": "#ffffff",
-     "contraste": 10.45
-    },
-    {
-     "c": "#8bafe4",
-     "sur": "#121212",
-     "contraste": 8.34
-    }
-   ],
-   "usages": [
-    {
-     "id": "USE-062",
-     "nom": "MuseumsAtlas",
-     "support": "Annuaire de musées",
-     "texte": "Annuaire international de musées. Cinquième photo de la galerie consacrée au centre culturel de Gijón.",
-     "titre": "Laboral Ciudad de la Cultura",
-     "date": "",
-     "url": "https://museumsatlas.com/de/spanien/museum/universidad-laboral-de-gijon/",
-     "hote": "museumsatlas.com",
-     "lien": "Voir la page de MuseumsAtlas",
-     "lieu": null,
-     "raconte": null,
-     "langue": "de"
     }
    ]
   },
@@ -3811,60 +4638,6 @@
    ]
   },
   {
-   "id": "39386271",
-   "libelle": "Statue de la fontaine du monument aux Girondins, sculptures et éclaboussures, à Bordeaux",
-   "titre": "Bordeaux",
-   "ratio": 1.5002,
-   "vignette": "https://images.pexels.com/photos/39386271/pexels-photo-39386271.jpeg?auto=compress&cs=tinysrgb&w=600",
-   "grande": "https://images.pexels.com/photos/39386271/pexels-photo-39386271.jpeg?auto=compress&cs=tinysrgb&w=1300",
-   "pexels": "https://www.pexels.com/photo/39386271/",
-   "site": "https://photos.karlforterre.fr/photo/39386271/",
-   "origine": {
-    "nom": "Bordeaux",
-    "lat": 44.845,
-    "lon": -0.576,
-    "indice": "titre de la photo"
-   },
-   "palette": [
-    {
-     "c": "#5094e2",
-     "sur": "#121212",
-     "contraste": 5.95
-    },
-    {
-     "c": "#a54127",
-     "sur": "#ffffff",
-     "contraste": 6.2
-    },
-    {
-     "c": "#14447a",
-     "sur": "#ffffff",
-     "contraste": 9.82
-    },
-    {
-     "c": "#84b4eb",
-     "sur": "#121212",
-     "contraste": 8.66
-    }
-   ],
-   "usages": [
-    {
-     "id": "USE-080",
-     "nom": "Artia13",
-     "support": "Site d’information",
-     "texte": "Site francophone d’actualité, d’analyses et d’informations régionales. Article sur le mentorat des jeunes, illustré par une fontaine du monument dit « aux Girondins », à Bordeaux.",
-     "titre": "Mentorat : une clé pour ouvrir de nouvelles perspectives aux jeunes en quête d’avenir",
-     "date": "",
-     "url": "https://artia13.city/mentorat-une-cle-pour-ouvrir-de-nouvelles-perspectives-aux-jeunes-en-quete-davenir/",
-     "hote": "artia13.city",
-     "lien": "Lire l’article d’Artia13",
-     "lieu": null,
-     "raconte": null,
-     "langue": "fr"
-    }
-   ]
-  },
-  {
    "id": "32053231",
    "libelle": "L’église Notre-Dame-des-Victoires d’Angers et ses assises de tuffeau et de schiste",
    "titre": "Angers",
@@ -4035,6 +4808,508 @@
       "lat": 46.6,
       "lon": 2.4,
       "indice": "« collectif français » (registre)"
+     },
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "38688489",
+   "libelle": "Charmante barque ancienne amarrée sur les berges tranquilles de Villandry",
+   "titre": "Villandry",
+   "ratio": 1.5002,
+   "vignette": "https://images.pexels.com/photos/38688489/pexels-photo-38688489.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/38688489/pexels-photo-38688489.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/38688489/",
+   "site": "https://photos.karlforterre.fr/photo/38688489/",
+   "origine": {
+    "nom": "Villandry",
+    "lat": 47.34,
+    "lon": 0.514,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#3b85f7",
+     "sur": "#121212",
+     "contraste": 5.25
+    },
+    {
+     "c": "#90d85a",
+     "sur": "#121212",
+     "contraste": 10.84
+    },
+    {
+     "c": "#27a576",
+     "sur": "#121212",
+     "contraste": 6.0
+    },
+    {
+     "c": "#d85a8c",
+     "sur": "#121212",
+     "contraste": 5.14
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-094",
+     "nom": "Yeppa",
+     "support": "Guide de voyage",
+     "texte": "Plateforme de voyage présentant des destinations et des idées de visite. Page sur la forêt domaniale de Villandry et les étangs de Guesnes, illustrée par une barque amarrée sur les berges, à Villandry.",
+     "titre": "Forêt Domaniale de Villandry & the Guesnes Ponds",
+     "date": "",
+     "url": "https://yeppa.com/tips/villandry-foret-domaniale-de-villandry-the-guesnes-ponds",
+     "hote": "yeppa.com",
+     "lien": "Voir la page de Yeppa",
+     "lieu": null,
+     "raconte": null,
+     "langue": "en"
+    }
+   ]
+  },
+  {
+   "id": "40036567",
+   "libelle": "Visage de la Melpomène d’Enrique Barros, à Bilbao",
+   "titre": "Bilbao",
+   "ratio": 1.5,
+   "vignette": "https://images.pexels.com/photos/40036567/pexels-photo-40036567.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/40036567/pexels-photo-40036567.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/40036567/",
+   "site": "https://photos.karlforterre.fr/photo/40036567/",
+   "origine": {
+    "nom": "Bilbao",
+    "lat": 43.263,
+    "lon": -2.935,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#6ca527",
+     "sur": "#121212",
+     "contraste": 6.29
+    },
+    {
+     "c": "#37a527",
+     "sur": "#121212",
+     "contraste": 5.86
+    },
+    {
+     "c": "#27a55e",
+     "sur": "#121212",
+     "contraste": 5.91
+    },
+    {
+     "c": "#5a7cd8",
+     "sur": "#121212",
+     "contraste": 4.74
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-095",
+     "nom": "Ozan Gökuç",
+     "support": "Cabinet médical",
+     "texte": "Site professionnel d’un médecin turc, avec des informations sur les soins esthétiques. Article sur le prix d’un soin esthétique, illustré par le visage de la Melpomène d’Enrique Barros, à Bilbao.",
+     "titre": "Endolift Fiyatları Neye Göre Değişir? Nişantaşı Rehberi",
+     "date": "",
+     "url": "https://ozangokuc.com/endolift-lazer-fiyatlari/",
+     "hote": "ozangokuc.com",
+     "lien": "Lire l’article d’Ozan Gökuç",
+     "lieu": {
+      "nom": "Istanbul",
+      "lat": 41.05,
+      "lon": 28.99,
+      "indice": "« site professionnel turc » (registre) ; Nişantaşı, quartier d’Istanbul, dans le titre de la page"
+     },
+     "raconte": null,
+     "langue": "tr"
+    }
+   ]
+  },
+  {
+   "id": "38694058",
+   "libelle": "Jardins élégants du château de Villandry, verdure luxuriante et motifs raffinés",
+   "titre": "Villandry",
+   "ratio": 1.5002,
+   "vignette": "https://images.pexels.com/photos/38694058/pexels-photo-38694058.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/38694058/pexels-photo-38694058.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/38694058/",
+   "site": "https://photos.karlforterre.fr/photo/38694058/",
+   "origine": {
+    "nom": "Villandry",
+    "lat": 47.34,
+    "lon": 0.514,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#5ea527",
+     "sur": "#121212",
+     "contraste": 6.14
+    },
+    {
+     "c": "#27a55c",
+     "sur": "#121212",
+     "contraste": 5.91
+    },
+    {
+     "c": "#d8a05a",
+     "sur": "#121212",
+     "contraste": 8.11
+    },
+    {
+     "c": "#2fa527",
+     "sur": "#121212",
+     "contraste": 5.83
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-101",
+     "nom": "Biograpex",
+     "support": "Site de guides",
+     "texte": "Site francophone d’articles et de guides sur le jardin. Article présentant un blog et une association d’écologie, illustré par les jardins du château de Villandry.",
+     "titre": "Bede-asso.org écologie : un blog et une association de 1994",
+     "date": "",
+     "url": "https://biograpex.fr/articles/bede-asso-ecologie/",
+     "hote": "biograpex.fr",
+     "lien": "Lire l’article de Biograpex",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "38561990",
+   "libelle": "Gros plan sur un homme au regard pensif, arrière-plan flou",
+   "titre": "Un regard",
+   "ratio": 1.5,
+   "vignette": "https://images.pexels.com/photos/38561990/pexels-photo-38561990.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/38561990/pexels-photo-38561990.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/38561990/",
+   "site": "https://photos.karlforterre.fr/photo/38561990/",
+   "origine": {
+    "nom": "France, lieu non indiqué",
+    "lat": 46.6,
+    "lon": 2.4,
+    "indice": "la page de la photo ne donne pas de lieu",
+    "inconnu": true
+   },
+   "palette": [
+    {
+     "c": "#d8635a",
+     "sur": "#121212",
+     "contraste": 5.22
+    },
+    {
+     "c": "#e4928b",
+     "sur": "#121212",
+     "contraste": 7.84
+    },
+    {
+     "c": "#74221b",
+     "sur": "#ffffff",
+     "contraste": 10.57
+    },
+    {
+     "c": "#421310",
+     "sur": "#ffffff",
+     "contraste": 15.76
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-107",
+     "nom": "Sariano Coiffure",
+     "support": "Magazine en ligne",
+     "texte": "Magazine francophone de guides sur les cheveux et la coiffure. Guide sur la coupe en dégradé pour homme, illustré par un portrait masculin.",
+     "titre": "Dégradé homme : bas, mi-haut ou haut, et quel sabot demander",
+     "date": "",
+     "url": "https://sariano-coiffure.fr/coupes-coiffures/degrade-homme/",
+     "hote": "sariano-coiffure.fr",
+     "lien": "Lire le guide de Sariano Coiffure",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "40014631",
+   "libelle": "Une tour d’Isozaki Atea et l’arc du Zubizuri, à Bilbao, sous un ciel nuageux",
+   "titre": "Bilbao",
+   "ratio": 1.5,
+   "vignette": "https://images.pexels.com/photos/40014631/pexels-photo-40014631.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/40014631/pexels-photo-40014631.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/40014631/",
+   "site": "https://photos.karlforterre.fr/photo/40014631/",
+   "origine": {
+    "nom": "Bilbao",
+    "lat": 43.263,
+    "lon": -2.935,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#0d89bf",
+     "sur": "#121212",
+     "contraste": 4.77
+    },
+    {
+     "c": "#79d0f6",
+     "sur": "#121212",
+     "contraste": 10.85
+    },
+    {
+     "c": "#096086",
+     "sur": "#ffffff",
+     "contraste": 6.93
+    },
+    {
+     "c": "#05374c",
+     "sur": "#ffffff",
+     "contraste": 12.67
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-108",
+     "nom": "Le Carnet Immo",
+     "support": "Média immobilier",
+     "texte": "Site francophone de conseils sur l’achat, la vente et la location immobilière. Guide sur la révision des loyers de bureaux, illustré par une tour d’Isozaki Atea et l’arc du Zubizuri, à Bilbao.",
+     "titre": "Indice ILAT : valeurs 2026 et révision d’un loyer de bureau",
+     "date": "",
+     "url": "https://gsimmo.fr/louer/indice-ilat/",
+     "hote": "gsimmo.fr",
+     "lien": "Lire l’article du Carnet Immo",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "38279506",
+   "libelle": "Vue paisible d’un parc de Niort, avec un clocher imposant et de beaux arbres verdoyants",
+   "titre": "Niort",
+   "ratio": 1.501,
+   "vignette": "https://images.pexels.com/photos/38279506/pexels-photo-38279506.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/38279506/pexels-photo-38279506.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/38279506/",
+   "site": "https://photos.karlforterre.fr/photo/38279506/",
+   "origine": {
+    "nom": "Niort",
+    "lat": 46.323,
+    "lon": -0.464,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#8bc408",
+     "sur": "#121212",
+     "contraste": 8.92
+    },
+    {
+     "c": "#4264e1",
+     "sur": "#ffffff",
+     "contraste": 5.07
+    },
+    {
+     "c": "#a99423",
+     "sur": "#121212",
+     "contraste": 6.2
+    },
+    {
+     "c": "#d87c5a",
+     "sur": "#121212",
+     "contraste": 6.2
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-109",
+     "nom": "L’Écho de l’Hermine",
+     "support": "Magazine local",
+     "texte": "Site francophone consacré à la Vendée, aux escapades et à la vie quotidienne. Article sur le choix d’un notaire à La Roche-sur-Yon, illustré par une vue d’un parc de Niort.",
+     "titre": "Notaire La Roche-sur-Yon : l’accès pèse plus que le tarif",
+     "date": "",
+     "url": "https://sainte-hermine.fr/notaire-la-roche-sur-yon/",
+     "hote": "sainte-hermine.fr",
+     "lien": "Lire l’article de L’Écho de l’Hermine",
+     "lieu": {
+      "nom": "Vendée",
+      "lat": 46.67,
+      "lon": -1.3,
+      "indice": "« site francophone consacré à la Vendée » (registre)"
+     },
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "39903593",
+   "libelle": "Statue de la Justice sur la façade de l’hôtel de ville de Bilbao",
+   "titre": "Bilbao",
+   "ratio": 0.6666,
+   "vignette": "https://images.pexels.com/photos/39903593/pexels-photo-39903593.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/39903593/pexels-photo-39903593.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/39903593/",
+   "site": "https://photos.karlforterre.fr/photo/39903593/",
+   "origine": {
+    "nom": "Bilbao",
+    "lat": 43.263,
+    "lon": -2.935,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#5a7bd8",
+     "sur": "#121212",
+     "contraste": 4.69
+    },
+    {
+     "c": "#8ba3e4",
+     "sur": "#121212",
+     "contraste": 7.54
+    },
+    {
+     "c": "#1b3274",
+     "sur": "#ffffff",
+     "contraste": 11.97
+    },
+    {
+     "c": "#101d42",
+     "sur": "#ffffff",
+     "contraste": 16.45
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-119",
+     "nom": "Via Nostalgia",
+     "support": "Guide du patrimoine",
+     "texte": "Service de découverte du patrimoine et des lieux historiques, appuyé sur des données ouvertes et Wikimedia Commons. Fiche de l’hôtel de ville de Bilbao, avec la photo de la statue de la Justice.",
+     "titre": "La statue de la Justice à la mairie de Bilbao",
+     "date": "",
+     "url": "https://vianostalgia.com/place/bilbao/casa-consistorial-de-bilbao",
+     "hote": "vianostalgia.com",
+     "lien": "Voir la page de Via Nostalgia",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "39903594",
+   "libelle": "La statue de la Loi à l’hôtel de ville de Bilbao",
+   "titre": "Bilbao",
+   "ratio": 0.6666,
+   "vignette": "https://images.pexels.com/photos/39903594/pexels-photo-39903594.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/39903594/pexels-photo-39903594.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/39903594/",
+   "site": "https://photos.karlforterre.fr/photo/39903594/",
+   "origine": {
+    "nom": "Bilbao",
+    "lat": 43.263,
+    "lon": -2.935,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#2766a5",
+     "sur": "#ffffff",
+     "contraste": 5.95
+    },
+    {
+     "c": "#8bb8e4",
+     "sur": "#121212",
+     "contraste": 8.99
+    },
+    {
+     "c": "#1b4774",
+     "sur": "#ffffff",
+     "contraste": 9.55
+    },
+    {
+     "c": "#102942",
+     "sur": "#ffffff",
+     "contraste": 14.81
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-120",
+     "nom": "Via Nostalgia",
+     "support": "Guide du patrimoine",
+     "texte": "Service de découverte du patrimoine et des lieux historiques, appuyé sur des données ouvertes et Wikimedia Commons. Fiche de l’hôtel de ville de Bilbao, avec la photo de la statue de la Loi.",
+     "titre": "La statue de la Loi à la mairie de Bilbao",
+     "date": "",
+     "url": "https://vianostalgia.com/place/bilbao/casa-consistorial-de-bilbao",
+     "hote": "vianostalgia.com",
+     "lien": "Voir la page de Via Nostalgia",
+     "lieu": null,
+     "raconte": null,
+     "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "23414383",
+   "libelle": "Un banc en bois serein entouré d’un feuillage d’automne éclatant dans un parc paisible",
+   "titre": "Niort",
+   "ratio": 1.5203,
+   "vignette": "https://images.pexels.com/photos/23414383/pexels-photo-23414383.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/23414383/pexels-photo-23414383.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/23414383/",
+   "site": "https://photos.karlforterre.fr/photo/23414383/",
+   "origine": {
+    "nom": "Niort",
+    "lat": 46.323,
+    "lon": -0.464,
+    "indice": "classée à Niort : mot-clé « niort » donné par l’auteur, lieu confirmé par Karl le 28 septembre 2026 (atelier/resultats/niort-classement.csv)"
+   },
+   "palette": [
+    {
+     "c": "#c46508",
+     "sur": "#121212",
+     "contraste": 4.65
+    },
+    {
+     "c": "#f9b776",
+     "sur": "#121212",
+     "contraste": 10.76
+    },
+    {
+     "c": "#894706",
+     "sur": "#ffffff",
+     "contraste": 7.08
+    },
+    {
+     "c": "#4e2803",
+     "sur": "#ffffff",
+     "contraste": 12.89
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-125",
+     "nom": "Ton Soutien Psy",
+     "support": "Annuaire",
+     "texte": "Annuaire en ligne référençant des psychologues conventionnés dans les villes françaises. La page de Niort présente dans son bandeau animé un banc dans un parc, en automne.",
+     "titre": "Psychologues Mon Soutien Psy à Niort",
+     "date": "",
+     "url": "https://www.tonsoutienpsy.fr/psychologues-conventionnes/niort-79",
+     "hote": "tonsoutienpsy.fr",
+     "lien": "Voir la page de Ton Soutien Psy",
+     "lieu": {
+      "nom": "France",
+      "lat": 46.6,
+      "lon": 2.4,
+      "indice": "annuaire des villes françaises, en français"
      },
      "raconte": null,
      "langue": "fr"

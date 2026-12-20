@@ -28,11 +28,15 @@ def palette(chemin):
             s2 = min(0.92, max(0.62, s_ * 1.7)); l2 = min(0.6, max(0.4, l))
             choix.append((h, tuple(round(v * 255) for v in colorsys.hls_to_rgb(h, l2, s2))))
         if len(choix) == 4: break
-    if len(choix) < 2:  # photo presque sans couleur (noir et blanc, nuit) : une gamme de gris, du plus sombre au plus clair
+    # Photo sans couleur (noir et blanc, nuit) : une gamme de gris, du plus sombre au plus clair. Jusqu'au 19 décembre 2026,
+    # une photo d'une seule teinte, même vive (un banc orange dans un feuillage d'automne), tombait aussi dans ce cas.
+    if not choix:
         choix = [(0, (g, g, g)) for g in (28, 84, 150, 205)]
+    seule = len(choix) == 1
     while len(choix) < 4:  # une seule ou deux teintes : on décline la première en plus sombre et plus clair
         h, c = choix[0]; hh, ll, ss = colorsys.rgb_to_hls(*(v / 255 for v in c))
-        ll = [0.28, 0.72][len(choix) % 2]; choix.append((h, tuple(round(v * 255) for v in colorsys.hls_to_rgb(hh, ll, ss))))
+        ll = [0.72, 0.28, 0.16][len(choix) - 1] if seule else [0.28, 0.72][len(choix) % 2]
+        choix.append((h, tuple(round(v * 255) for v in colorsys.hls_to_rgb(hh, ll, ss))))
     out = []
     for _, c in choix:
         # Si ni l'encre ni le blanc n'atteignent 4,5:1 sur la couleur, on l'assombrit un peu (texte des boutons)

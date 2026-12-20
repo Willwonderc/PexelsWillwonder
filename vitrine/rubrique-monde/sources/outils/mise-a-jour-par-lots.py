@@ -40,15 +40,33 @@ FR = (46.6, 2.4)
 LIEUX = {
     'fr-zaplo': ('France', *FR, '« collectif français » (registre)', 'France'),
     'belgique': ('Belgique', 50.6, 4.6, '« site belge néerlandophone » (registre)', 'Belgique'),
+    # Lot 4
+    'fr-echos': ('France', *FR, 'site francophone consacré à la politique, à la société et aux régions, domaine .fr', 'France'),
+    'istanbul': ('Istanbul', 41.05, 28.99, '« site professionnel turc » (registre) ; Nişantaşı, quartier d’Istanbul, '
+                 'dans le titre de la page', 'Turquie'),
+    # Lots 5 à 10
+    'fr-sudradio': ('France', *FR, '« station de radio française » (registre)', 'France'),
+    'londres': ('Londres', 51.507, -0.128, '« site d’actualité anglophone centré sur Londres » (registre)', 'Royaume-Uni'),
+    'alpes-maritimes': ('Alpes-Maritimes', 43.93, 7.2, '« site et webradio d’information locale des Alpes-Maritimes » (registre)', 'France'),
+    'vendee': ('Vendée', 46.67, -1.3, '« site francophone consacré à la Vendée » (registre)', 'France'),
+    'esp-fotomap': ('Espagne', 40.2, -3.6, '« site espagnol » de repérage de lieux (registre)', 'Espagne'),
+    'esp-visita': ('Espagne', 40.2, -3.6, '« guide espagnol » des communes (registre)', 'Espagne'),
+    'esp-ultimas': ('Espagne', 40.2, -3.6, '« site espagnol d’actualité générale » (registre)', 'Espagne'),
+    'fr-tsp': ('France', *FR, 'annuaire des villes françaises, en français', 'France'),
 }
 # Position de l'étiquette des pays qui n'en ont pas encore sur le globe.
-POSITIONS = {}
+POSITIONS = {'Turquie': [39.0, 35.2]}
 
 # id -> (support, lieu ou None pour « en ligne, lieu non établi », langue, libellé du lien, texte retouché ou None)
 ARTIA = ('Site d’information', None, 'fr', 'Lire l’article d’Artia13', None)
 VOLS = 'Comparateur de vols'
 ZAPLO = ('Agence web', 'fr-zaplo', 'fr', 'Voir la page de Zaplo Studio', None)
 OPEN = ('Site d’information', 'belgique', 'nl', 'Lire l’article d’OpenNieuws', None)
+# Début de notice commun ; la fin dit la page et la photo.
+VIA = ('Guide du patrimoine', None, 'fr', 'Voir la page de Via Nostalgia',
+       'Service de découverte du patrimoine et des lieux historiques, appuyé sur des données ouvertes et Wikimedia Commons. ')
+TSP = ('Annuaire', 'fr-tsp', 'fr', 'Voir la page de Ton Soutien Psy',
+       'Annuaire en ligne référençant des psychologues conventionnés dans les villes françaises. ')
 NOUVELLES = {
     # Lot 1
     'USE-075': (VOLS, None, 'en', 'Voir la page de FlightConnect', None),
@@ -70,6 +88,104 @@ NOUVELLES = {
                            'entre la Belgique et les Pays-Bas, illustré par la photo d’un train en gare de Poitiers.',),
     'USE-091': OPEN[:4] + ('Site belge néerlandophone combinant actualité et discussion. Article sur une collision près du tunnel sous la '
                            'Manche, illustré par la même photo d’un train en gare de Poitiers, sans lien avec l’accident.',),
+    # Lot 4 (médias déjà présents : mêmes support, lieu, langue et libellé que leurs notices existantes)
+    'USE-092': ('Site d’information', 'fr-echos', 'fr', 'Lire l’article d’Échos Tricolores',
+                'Site numérique francophone consacré à la politique, à la société et aux régions. Article sur une manifestation à '
+                'Poitiers, illustré par la vue d’une rue de la ville, qui ne montre pas l’événement.'),
+    'USE-093': ('Site marchand', None, 'en', 'Lire l’article de Solar Post Cap Lights',
+                'Site marchand anglophone de lampes solaires pour poteaux, avec des guides et FAQ. Photo du reflet d’un lampadaire et de '
+                'fleurs à Niort, dans un guide sur les lampes d’une même allée qui ne s’allument pas toutes.'),
+    'USE-094': ('Guide de voyage', None, 'en', 'Voir la page de Yeppa',
+                'Plateforme de voyage présentant des destinations et des idées de visite. Page sur la forêt domaniale de Villandry et '
+                'les étangs de Guesnes, illustrée par une barque amarrée sur les berges, à Villandry.'),
+    'USE-095': ('Cabinet médical', 'istanbul', 'tr', 'Lire l’article d’Ozan Gökuç',
+                'Site professionnel d’un médecin turc, avec des informations sur les soins esthétiques. Article sur le prix d’un soin '
+                'esthétique, illustré par le visage de la Melpomène d’Enrique Barros, à Bilbao.'),
+    'USE-096': ('Guide touristique', None, 'fr', 'Lire le guide de Monuvista',
+                'Guide touristique en ligne consacré aux monuments et voyages en France. Guide du château de Villandry, illustré par le '
+                'carré de l’Amour passionné de ses jardins.'),
+    # Lot 5
+    'USE-097': ('Radio', 'fr-sudradio', 'fr', 'Lire l’article de Sud Radio',
+                'Station de radio française d’information et de débat, qui publie aussi des articles sur son site. Bulletin météo '
+                'national, illustré par la place de la Brèche, à Niort, sous la brume et le givre.'),
+    'USE-098': ('Radio', 'fr-sudradio', 'fr', 'Lire l’article de Sud Radio',
+                'Station de radio française d’information et de débat, qui publie aussi des articles sur son site. Autre bulletin '
+                'météo national, illustré par la même photo de la place de la Brèche sous le givre.'),
+    'USE-099': ('Site d’information', 'londres', 'en', 'Lire l’article de London Star',
+                'Site d’actualité anglophone centré sur Londres. Article sur des perturbations ferroviaires entre Oxford et Londres, '
+                'illustré par la photo d’un train en gare de Poitiers.'),
+    'USE-100': ('Site de guides', None, 'fr', 'Lire l’article de Biograpex',
+                'Site francophone d’articles et de guides sur le jardin. Article sur le prix des bovins, illustré par une vache '
+                'charolaise près de Pau.'),
+    'USE-101': ('Site de guides', None, 'fr', 'Lire l’article de Biograpex',
+                'Site francophone d’articles et de guides sur le jardin. Article présentant un blog et une association d’écologie, '
+                'illustré par les jardins du château de Villandry.'),
+    # Lot 6
+    'USE-102': ('Site marchand', None, 'en', 'Lire l’article de Solar Post Cap Lights',
+                'Site marchand anglophone de lampes solaires pour poteaux, avec des guides et FAQ. Photo du reflet d’un lampadaire et de '
+                'fleurs à Niort, dans un article sur une promotion de lampes solaires.'),
+    'USE-103': ('Site marchand', None, 'en', 'Lire l’article de Solar Post Cap Lights',
+                'Site marchand anglophone de lampes solaires pour poteaux, avec des guides et FAQ. Photo du reflet d’un lampadaire et de '
+                'fleurs à Niort, dans un guide pour déneiger les lampes solaires.'),
+    'USE-104': ('Guide en ligne', None, 'fr', 'Lire l’article d’Achat-gros.com',
+                'Guide francophone de l’achat en gros et de la logistique. Article sur l’ouverture d’un entrepôt près de Strasbourg, '
+                'illustré par la photo des anciens chais d’Angoulême, sans lien avec cet entrepôt.'),
+    'USE-105': ('Site spécialisé', None, 'fr', 'Lire l’article de Lorrain Expo',
+                'Site francophone consacré aux salons professionnels et aux stands d’exposition. Article sur des salons parisiens, '
+                'illustré par une fontaine du monument dit « aux Girondins », à Bordeaux.'),
+    'USE-106': ('Média local', 'alpes-maritimes', 'fr', 'Lire l’article de TBM06',
+                'Site et webradio d’information locale des Alpes-Maritimes. Article sur des ateliers du plan de mobilité, avec la '
+                'photographie de la mairie d’Irun comme illustration.'),
+    # Lot 7
+    'USE-107': ('Magazine en ligne', None, 'fr', 'Lire le guide de Sariano Coiffure',
+                'Magazine francophone de guides sur les cheveux et la coiffure. Guide sur la coupe en dégradé pour homme, illustré par '
+                'un portrait masculin.'),
+    'USE-108': ('Média immobilier', None, 'fr', 'Lire l’article du Carnet Immo',
+                'Site francophone de conseils sur l’achat, la vente et la location immobilière. Guide sur la révision des loyers de '
+                'bureaux, illustré par une tour d’Isozaki Atea et l’arc du Zubizuri, à Bilbao.'),
+    'USE-109': ('Magazine local', 'vendee', 'fr', 'Lire l’article de L’Écho de l’Hermine',
+                'Site francophone consacré à la Vendée, aux escapades et à la vie quotidienne. Article sur le choix d’un notaire à '
+                'La Roche-sur-Yon, illustré par une vue d’un parc de Niort.'),
+    'USE-110': ('Guide de voyage', None, 'en', 'Lire le guide de NexaCurrent',
+                'Site anglophone d’actualité et de guides de voyage. Guide sur un hôtel de Poitiers, illustré par la vue d’une rue de '
+                'la ville.'),
+    'USE-111': ('Site de jardinage', None, 'en', 'Lire l’article de Yard Utopia',
+                'Site anglophone de conseils de jardinage et d’aménagement paysager. Article comparant les styles de jardins, illustré '
+                'par une vue aérienne des parterres de Villandry.'),
+    # Lot 8
+    'USE-112': ('Guide touristique', None, 'en', 'Voir la page d’Atlas of Seasons',
+                'Guide touristique anglophone : climat, destinations et informations pratiques. Fiche d’Irun, dont la galerie présente '
+                'la photo de son hôtel de ville.'),
+    'USE-113': ('Guide touristique', 'esp-fotomap', 'es', 'Voir la page de fotoMap',
+                'Site espagnol de repérage de lieux à photographier et de découverte touristique. Galerie de la cathédrale '
+                'Saint-Jacques de Bilbao, avec la photo de sa façade et de sa flèche.'),
+    'USE-114': ('Guide de voyage', None, 'en', 'Voir la page de Yeppa',
+                'Plateforme de voyage présentant des destinations et des idées de visite. Page sur Poitiers, dont la galerie présente '
+                'la vue d’une rue de la ville.'),
+    'USE-115': ('Guide touristique', 'esp-visita', 'es', 'Voir la page de Visitalugares',
+                'Guide espagnol des communes et du patrimoine, illustré d’images sous licences libres. Galerie de photographies d’Irun, '
+                'avec la façade de son hôtel de ville.'),
+    'USE-116': ('Site cartographique', None, 'fr', 'Voir la page de Mapcarta',
+                'Site de découverte géographique fondé sur des données ouvertes et des photographies de contributeurs. Fiche de '
+                'l’hôtel de ville de Cognac, avec la photo reprise de Wikimedia Commons.'),
+    # Lot 9
+    'USE-117': ('Site de guides', None, 'fr', 'Lire le guide de Maison Motorisée',
+                'Guide indépendant francophone sur les équipements de la maison, les volets et les automatismes. Guide de réparation '
+                'des volets en bois, illustré par une vieille maison couverte de vigne vierge, à Salies-de-Béarn.'),
+    'USE-118': ('Site d’information', 'esp-ultimas', 'es', 'Lire l’article d’Últimas Noticias de Hoy',
+                'Site espagnol d’actualité générale. Article sur la sécurité ferroviaire en Espagne, illustré par la photo d’un train en '
+                'gare de Poitiers, sans lien avec les incidents évoqués.'),
+    'USE-119': VIA[:4] + (VIA[4] + 'Fiche de l’hôtel de ville de Bilbao, avec la photo de la statue de la Justice.',),
+    'USE-120': VIA[:4] + (VIA[4] + 'Fiche de l’hôtel de ville de Bilbao, avec la photo de la statue de la Loi.',),
+    'USE-121': VIA[:4] + (VIA[4] + 'Fiche de la cathédrale Saint-Jacques de Bilbao, avec la photo de sa façade et de sa flèche.',),
+    # Lot 10
+    'USE-122': VIA[:4] + (VIA[4] + 'Fiche de l’Universidad Laboral de Gijón, avec la photo de sa tour et de son église.',),
+    'USE-123': TSP[:4] + (TSP[4] + 'La page de Limoges présente en couverture, comme « vue de Limoges », la photo des anciens chais '
+                          'd’Angoulême.',),
+    'USE-124': TSP[:4] + (TSP[4] + 'La page de Poitiers présente en couverture la vue d’une rue de la ville.',),
+    'USE-125': TSP[:4] + (TSP[4] + 'La page de Niort présente dans son bandeau animé un banc dans un parc, en automne.',),
+    'USE-126': TSP[:4] + (TSP[4] + 'La page de Limoges présente dans son bandeau animé, comme « vue de Limoges », la vue d’une rue '
+                          'de Poitiers.',),
 }
 # Titre de page retouché : jamais le nom d'un particulier (règle du dépôt public).
 TITRES = {
@@ -86,6 +202,20 @@ PHOTOS = {
     # Lot 3
     '33035661': ('Niort', 'Niort', 46.323, -0.464, T),
     '35168742': ('Mayenne', 'Mayenne', 48.15, -0.65, 'titre de la photo (« en Mayenne », le département) ; point posé au centre du département'),
+    # Lot 4
+    '38688489': ('Villandry', 'Villandry', 47.34, 0.514, T),
+    '40036567': ('Bilbao', 'Bilbao', 43.263, -2.935, T),
+    # Lots 5 à 10 (sixième élément : lieu de prise non indiqué, comme les photos déjà présentes sans lieu)
+    '40970963': ('Niort', 'Niort', 46.323, -0.464, T),
+    '38694058': ('Villandry', 'Villandry', 47.34, 0.514, T),
+    '38561990': ('Un regard', 'France, lieu non indiqué', 46.6, 2.4, 'la page de la photo ne donne pas de lieu', True),
+    '40014631': ('Bilbao', 'Bilbao', 43.263, -2.935, T),
+    '38279506': ('Niort', 'Niort', 46.323, -0.464, T),
+    '39903591': ('Bilbao', 'Bilbao', 43.263, -2.935, T),
+    '39903593': ('Bilbao', 'Bilbao', 43.263, -2.935, T),
+    '39903594': ('Bilbao', 'Bilbao', 43.263, -2.935, T),
+    '23414383': ('Niort', 'Niort', 46.323, -0.464, 'classée à Niort : mot-clé « niort » donné par l’auteur, lieu confirmé par Karl '
+                 'le 28 septembre 2026 (atelier/resultats/niort-classement.csv)'),
 }
 
 
@@ -142,7 +272,8 @@ def main(xlsx, chemin_palettes, lot):
                 'vignette': f'https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w=600',
                 'grande': f'https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w=1300',
                 'pexels': f'https://www.pexels.com/photo/{pid}/', 'site': f'https://photos.karlforterre.fr/photo/{pid}/',
-                'origine': {'nom': d[1], 'lat': d[2], 'lon': d[3], 'indice': d[4]}, 'palette': palettes[pid], 'usages': []}
+                'origine': {'nom': d[1], 'lat': d[2], 'lon': d[3], 'indice': d[4], **({'inconnu': True} if d[5:] == (True,) else {})},
+                'palette': palettes[pid], 'usages': []}
             ordre.append(pid)
         url = str(x['URL de la page']).strip()
         hote = urlparse(url).netloc
