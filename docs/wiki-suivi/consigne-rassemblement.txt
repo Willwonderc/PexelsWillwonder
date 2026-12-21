@@ -1,6 +1,7 @@
 Je verse mes photos sur Wikimedia Commons. Rassemble les fichiers ORIGINAUX des photos ci-dessous dans le dossier ~/Downloads/Commons à verser/ (crée-le s'il n'existe pas).
 
 Les photos (numéro Pexels → nom à donner au fichier) :
+- 39881114 → Gijón - Jardín Botánico Atlántico, estatua - 2026.jpg
 - 40970962 → 
 
 Méthode :
