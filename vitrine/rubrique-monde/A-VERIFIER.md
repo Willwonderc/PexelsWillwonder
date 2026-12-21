@@ -81,6 +81,7 @@ Lot 4 (USE-092 à USE-096) :
 4. **Support** [S] : Yeppa en « Guide de voyage » (plateforme de voyage), Ozan Gökuç en « Cabinet médical ».
 5. **Photos nouvelles** : 38688489, titre court « Villandry » ; 40036567, titre court « Bilbao », lieux tirés du titre des photos.
 6. **Crédit** : Monuvista crédite la photo « Karl Forterre, CC BY 4.0, via Wikimedia Commons », comme ses parutions USE-061 et USE-066 ; la notice ne le dit pas, comme les autres reprises depuis Commons.
+7. **Titre abrégé** : USE-092, le titre de l'article d'Échos Tricolores (« Poitiers sous tension : quand une manifestation pacifique bascule dans la violence ») est ramené à « Poitiers sous tension », à la demande de Karl (21 décembre 2026).
 
 Lots 5 à 10 (USE-097 à USE-126) :
 
@@ -89,5 +90,5 @@ Lots 5 à 10 (USE-097 à USE-126) :
 3. **Supports** [S] : nouveaux types « Radio » (Sud Radio), « Site spécialisé » (Lorrain Expo), « Site cartographique » (Mapcarta) et « Guide du patrimoine » (Via Nostalgia) ; les autres médias nouveaux reprennent un type existant.
 4. **Photos nouvelles** : 40970963, 38279506 et 23414383, titre court « Niort » (23414383, banc en automne : classé à Niort, lieu confirmé par Karl le 28 septembre 2026, `atelier/resultats/niort-classement.csv`) ; 38694058 « Villandry » ; 40014631, 39903591, 39903593 et 39903594 « Bilbao » ; 38561990, portrait, « Un regard », lieu de prise non indiqué, comme les autres portraits.
 5. **Palettes** : `sources/outils/palette.py` donnait une gamme de gris à toute photo d'une seule teinte, même vive (le banc orange de 23414383) ; corrigé le 19 décembre 2026 : seules les photos sans couleur reçoivent les gris (ici, la cathédrale de Bilbao en noir et blanc). Les palettes déjà enregistrées ne changent pas.
-6. **Sud Radio** : station connue pour ses débats ; la notice reprend la présentation neutre du registre (« station de radio française d'information et de débat »). À Karl de dire s'il préfère ne pas l'afficher.
+6. **Sud Radio** : station connue pour ses débats ; la notice reprend la présentation neutre du registre (« station de radio française d'information et de débat »). Karl a validé le 21 décembre 2026 que ses deux parutions restent affichées.
 7. **Dates** [C] : le classeur S55 n'a pas de date de parution ; ces trente notices n'en ont pas.

@@ -241,8 +241,8 @@ GitHub. Plan complet : `docs/plan.md` ; feuille de route du site et de la promot
   logo ni chiffre d'audience.
 - Photos dans Wikipédia : `vitrine/wikipedia.csv`, une ligne par article illustré (Wikipédia,
   article, partie, légende mot pour mot, fichier Commons, date, lon et lat, lieu et région en
-  trois langues). Sous les couleurs de la page des galeries, le panneau « Mes photos dans
-  Wikipédia » : la salle de projection choisie par Karl le 29 octobre 2026 (maquettes et choix
+  trois langues, licence du fichier telle que Commons l'indique, affichée sur le site). Sous
+  les couleurs de la page des galeries, le panneau « Mes photos dans Wikipédia » : la salle de projection choisie par Karl le 29 octobre 2026 (maquettes et choix
   dans `docs/maquettes/panneau-wikipedia/`), fixée à l'écran, qui avance au défilement ;
   « Situer » ouvre la carte `vitrine/statique/carte.json`, tracée par `carte.py` de ces
   maquettes. Ligne sur la page de chaque photo concernée. Protocole pour verser une photo dans un

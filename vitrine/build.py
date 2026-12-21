@@ -192,7 +192,12 @@ TEXTES = {
         "wp_situer": "Situer",
         "wp_revenir": "Revenir à la photo",
         "wp_commons": "Wikimedia Commons",
-        "wp_licence": "Partagée sous licence libre CC\u00a0BY-SA\u00a04.0 sur {commons} · ajoutée le {date}",
+        "wp_licence": "{partage} sur {commons} · ajoutée le {date}",
+        "wp_partage_libre": "partagée sous licence libre {licences}",
+        "wp_partage_libres": "partagée sous les licences libres {licences}",
+        "wp_partage_cc0": "versée dans le domaine public (CC0)",
+        "wp_partage_inconnue": "partagée",
+        "wp_et": " et ",
         "wp_defiler": "Faites défiler",
         "wp_toutes": "Toutes les photos dans Wikipédia",
         "wp_rang": "Photo {i} sur {n} · voir toutes les photos dans Wikipédia",
@@ -201,8 +206,7 @@ TEXTES = {
         "wp_carte": "Carte des lieux des photos",
         "wp_epingle": "Photo {i}\u00a0: {lieu}",
         "wp_cite": "«\u00a0{article}\u00a0»",
-        "wp_ligne": "Elle illustre l'article {article} de {wikipedia}{partie}, partagée sous licence libre "
-                    "CC\u00a0BY-SA\u00a04.0 sur {commons}.",
+        "wp_ligne": "Elle illustre l'article {article} de {wikipedia}{partie}, {partage} sur {commons}.",
         "wp_ligne_partie": " (partie «\u00a0{partie}\u00a0»)",
         "wp_toutes_mes": "Toutes mes photos dans Wikipédia",
         "locale": "fr_FR",
@@ -309,7 +313,12 @@ TEXTES = {
         "wp_situer": "Locate",
         "wp_revenir": "Back to the photo",
         "wp_commons": "Wikimedia Commons",
-        "wp_licence": "Shared under the free CC\u00a0BY-SA\u00a04.0 license on {commons} · added {date}",
+        "wp_licence": "{partage} on {commons} · added {date}",
+        "wp_partage_libre": "shared under the free {licences} license",
+        "wp_partage_libres": "shared under the free {licences} licenses",
+        "wp_partage_cc0": "dedicated to the public domain (CC0)",
+        "wp_partage_inconnue": "shared",
+        "wp_et": " and ",
         "wp_defiler": "Scroll",
         "wp_toutes": "All the photos on Wikipedia",
         "wp_rang": "Photo {i} of {n} · see all the photos on Wikipedia",
@@ -318,8 +327,7 @@ TEXTES = {
         "wp_carte": "Map of the photo locations",
         "wp_epingle": "Photo {i}: {lieu}",
         "wp_cite": "“{article}”",
-        "wp_ligne": "It illustrates the article {article} on the {wikipedia}{partie}, shared under the free "
-                    "CC\u00a0BY-SA\u00a04.0 license on {commons}.",
+        "wp_ligne": "It illustrates the article {article} on the {wikipedia}{partie}, {partage} on {commons}.",
         "wp_ligne_partie": " (section “{partie}”)",
         "wp_toutes_mes": "All my photos on Wikipedia",
         "locale": "en_US",
@@ -421,7 +429,12 @@ TEXTES = {
         "wp_situer": "定位",
         "wp_revenir": "返回照片",
         "wp_commons": "维基共享资源",
-        "wp_licence": "以 CC\u00a0BY-SA\u00a04.0 自由许可发布于{commons} · {date}加入",
+        "wp_licence": "{partage}于{commons} · {date}加入",
+        "wp_partage_libre": "以 {licences} 自由许可发布",
+        "wp_partage_libres": "以 {licences} 自由许可发布",
+        "wp_partage_cc0": "以 CC0 贡献至公有领域并发布",
+        "wp_partage_inconnue": "发布",
+        "wp_et": " 和 ",
         "wp_defiler": "向下滚动",
         "wp_toutes": "维基百科中的全部照片",
         "wp_rang": "第 {i} 张，共 {n} 张 · 查看维基百科中的全部照片",
@@ -430,7 +443,7 @@ TEXTES = {
         "wp_carte": "照片拍摄地点地图",
         "wp_epingle": "第 {i} 张：{lieu}",
         "wp_cite": "《{article}》",
-        "wp_ligne": "这张照片为{wikipedia}条目{article}配图{partie}，以 CC\u00a0BY-SA\u00a04.0 自由许可发布于{commons}。",
+        "wp_ligne": "这张照片为{wikipedia}条目{article}配图{partie}，{partage}于{commons}。",
         "wp_ligne_partie": "（“{partie}”一节）",
         "wp_toutes_mes": "我在维基百科中的全部照片",
         "locale": "zh_CN",
@@ -640,7 +653,9 @@ def lire_wikipedia():
     l'article, mot pour mot ; sans partie ni légende, la photo est l'image de l'infobox. Une
     photo versée seulement sur Commons n'a pas de numéro Pexels : sa colonne « photo » reste
     vide, et ses titres (titre_fr, titre_en, titre_zh) et sa taille (largeur, hauteur) sont
-    dans le fichier."""
+    dans le fichier. La colonne « licence » donne celle du fichier sur Commons, telle que sa
+    page l'indique (« CC BY-SA 4.0 », « CC BY 4.0 », « CC0 » ; deux licences séparées par
+    « / ») ; vide ou inconnue, le site dit seulement que la photo est partagée sur Commons."""
     chemin = ICI / "wikipedia.csv"
     entrees = []
     for ligne in lire_csv(chemin) if chemin.exists() else []:
@@ -655,10 +670,15 @@ def lire_wikipedia():
             lon, lat = float(v.get("lon", "")), float(v.get("lat", ""))
         except ValueError:
             lon = lat = None
+        licences = [x.strip() for x in v.get("licence", "").split("/") if x.strip()]
+        if not licences or any(x not in LICENCES_COMMONS for x in licences):
+            print(f"wikipedia.csv : licence « {v.get('licence', '')} » absente ou inconnue ({v['fichier']}) ; "
+                  f"le site dit seulement « partagée sur Wikimedia Commons ».")
+            licences = []
         entrees.append({
             "photo": int(numero) if numero else None, "wiki": wiki, "article": v["article"], "partie": v.get("partie", ""),
             "legende": v.get("legende", ""), "fichier": v["fichier"], "date": v.get("ajoutee_le", ""),
-            "lon": lon, "lat": lat,
+            "lon": lon, "lat": lat, "licences": licences,
             "lieu": {l: traduit(v, "lieu", l) for l in LANGUES},
             "region": {l: traduit(v, "region", l) for l in LANGUES},
             "titre": {l: traduit(v, "titre", l) for l in LANGUES},
@@ -666,6 +686,23 @@ def lire_wikipedia():
             if v.get("largeur", "").isdigit() and v.get("hauteur", "").isdigit() else (4, 3)})
     entrees.sort(key=lambda w: w["date"], reverse=True)
     return entrees
+
+
+LICENCES_COMMONS = ("CC BY-SA 4.0", "CC BY 4.0", "CC0")
+
+
+def partage_commons(w, langue):
+    """Comment la photo est partagée sur Commons, d'après sa licence (colonne « licence » de
+    wikipedia.csv) : « partagée sous licence libre CC BY 4.0 », « partagée sous les
+    licences libres CC BY-SA 4.0 et CC BY 4.0 », « versée dans le domaine public (CC0) »."""
+    t = TEXTES[langue]
+    licences = w["licences"]
+    if licences == ["CC0"]:
+        return t["wp_partage_cc0"]
+    if not licences:
+        return t["wp_partage_inconnue"]
+    noms = t["wp_et"].join(x.replace(" ", "\u00a0") for x in licences)
+    return t["wp_partage_libre" if len(licences) == 1 else "wp_partage_libres"].format(licences=noms)
 
 
 def lire_carte():
@@ -2099,7 +2136,9 @@ def panneau_wikipedia(g, langue):
                    else f'<p class="wp-sans-legende">{e(t["wp_sans_legende"])}</p>')
         commons = f'<a href="{e(lien_commons(w))}">{e(t["wp_commons"])}</a>'
         licence = t["wp_licence"] if w["date"] else t["wp_licence"].split(" · ")[0]
-        licence = e(licence).format(commons=commons, date=e(date_longue(w["date"], langue)))
+        partage = partage_commons(w, langue)
+        licence = e(licence).format(partage=e(partage[:1].upper() + partage[1:]), commons=commons,
+                                    date=e(date_longue(w["date"], langue)))
         place = w["x"] is not None
         situer = (f'<button class="wp-situer" type="button" aria-pressed="false"><span class="gauche">'
                   f'<span class="ico">{wp_icone("epingle")}</span><span class="mot">{e(t["wp_situer"])}</span></span>'
@@ -2197,7 +2236,8 @@ def ligne_wikipedia(g, photo, langue):
                   if w["partie"] else "")
         commons = f'<a href="{e(lien_commons(w))}">{e(t["wp_commons"])}</a>'
         phrases.append(e(t["wp_ligne"]).format(article=article, wikipedia=e(nom_wikipedia(w["wiki"], langue)),
-                                               partie=partie, commons=commons))
+                                               partie=partie, partage=e(partage_commons(w, langue)),
+                                               commons=commons))
     if not phrases:
         return ""
     lien = f'<a href="{g.adr.chemin(langue, "galeries")}#wikipedia">{e(t["wp_toutes_mes"])}&nbsp;→</a>'

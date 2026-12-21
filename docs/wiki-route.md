@@ -101,7 +101,9 @@ Karl ne donne jamais son mot de passe à une session.
 - Ajouter la ligne de la photo à `vitrine/wikipedia.csv` (mode d'emploi :
   `vitrine/README.md`, « Photos dans Wikipédia ») : la Wikipédia, l'article, la partie,
   la légende telle que publiée, le fichier, la date de la modification, les coordonnées
-  données par Commons, le lieu et sa région dans les trois langues. La pull request vers
+  données par Commons, le lieu et sa région dans les trois langues, et la licence du
+  fichier telle que sa page Commons l'indique (CC BY-SA 4.0, CC BY 4.0, CC0, ou les deux
+  premières : jamais supposée). La pull request vers
   `main` met la photo dans le panneau à la construction suivante, et la page de la photo
   cite l'article.
 - Les photos de Karl sont presque toutes sur Pexels. Leur numéro Pexels se lit dans leur
@@ -125,8 +127,9 @@ Karl ne donne jamais son mot de passe à une session.
   `https://meta.wikimedia.org/wiki/Special:CentralAuth/Karl_Forterre` : les contributions
   de chacune y montrent les modifications annulées.
 - Une photo retirée par un autre contributeur ne se remet pas : pas de guerre
-  d'édition. On lit la raison, on en tient compte pour les suivantes, et on retire sa
-  ligne de `wikipedia.csv`.
+  d'édition. On lit la raison, on en tient compte pour les suivantes, et on le signale à
+  Karl ; sa ligne reste dans `wikipedia.csv` (règle de Karl du 1er décembre 2026 : on n'en
+  retire jamais une ligne).
 - Le journal des versements de Karl sur Commons
   (`https://commons.wikimedia.org/w/index.php?title=Special:Log&type=upload&user=Karl_Forterre`)
   garde chaque fichier, même supprimé : il dit si un fichier a disparu.

@@ -188,8 +188,12 @@ NOUVELLES = {
                           'de Poitiers.',),
 }
 # Titre de page retouché : jamais le nom d'un particulier (règle du dépôt public).
+# titre de page retouché -> (titre affiché, raison notée dans travail-par-parution.csv)
 TITRES = {
-    'USE-078': 'Trente ans après une disparition, l’enquête relancée à Laval en Mayenne',
+    'USE-078': ('Trente ans après une disparition, l’enquête relancée à Laval en Mayenne',
+                'titre de la page abrégé : nom d’un particulier retiré'),
+    'USE-092': ('Poitiers sous tension',
+                'titre de la page abrégé à la demande de Karl (21 décembre 2026)'),
 }
 
 # photo nouvelle dans la rubrique -> (titre court, nom du lieu, lat, lon, indice)
@@ -280,7 +284,7 @@ def main(xlsx, chemin_palettes, lot):
         hote = hote[4:] if hote.startswith('www.') else hote
         retouche = texte is not None
         texte = courbe(texte or (str(x['Présentation du média']).strip() + ' ' + str(x['Contexte']).strip()))
-        titre = TITRES.get(ref) or courbe(str(x['Page ou publication']))
+        titre = TITRES[ref][0] if ref in TITRES else courbe(str(x['Page ou publication']))
         L = LIEUX[lieu] if lieu else None
         photos[pid]['usages'].append({
             'id': ref, 'nom': str(x['Site']).strip(), 'support': support, 'texte': texte, 'titre': titre, 'date': '',
@@ -291,7 +295,7 @@ def main(xlsx, chemin_palettes, lot):
             'verifie': f"usage confirmé, tiers (classeur de suivi S55 du 7 décembre 2026, feuille « Usages ») ; session {x['Session']} ; lot {lot} sur 10",
             'suppose': ('lieu du média : ' + (f"{L[4]} ({L[3]})" if L else 'non établi : « en ligne »') + ' ; crédit : ' + courbe(str(x['Crédit observé']))
                         + (' ; texte de la notice retouché (voir A-VERIFIER.md)' if retouche else '')
-                        + (' ; titre de la page abrégé : nom d’un particulier retiré' if ref in TITRES else '')
+                        + (' ; ' + TITRES[ref][1] if ref in TITRES else '')
                         + ' ; date de parution non relevée au registre'),
             'source': f"Classeur de suivi S55, référence {ref} ; dossier de preuves {x['Archive']} (chez Karl)"})
 

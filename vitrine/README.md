@@ -348,8 +348,8 @@ N'y noter que des usages avérés.
 
 ## Photos dans Wikipédia
 
-`wikipedia.csv` liste les photos versées sur Wikimedia Commons (sous licence libre
-CC BY-SA 4.0) qui illustrent un article de Wikipédia ; la façon de les verser dans un
+`wikipedia.csv` liste les photos versées sur Wikimedia Commons (sous licence libre, le
+plus souvent CC BY-SA 4.0) qui illustrent un article de Wikipédia ; la façon de les verser dans un
 article est décrite dans `docs/wiki-route.md`. Une ligne par article illustré :
 
 - `photo` : numéro Pexels de la photo ; vide pour une photo versée seulement sur Commons,
@@ -366,7 +366,12 @@ article est décrite dans `docs/wiki-route.md`. Une ligne par article illustré 
 - `ajoutee_le` : la date de l'ajout dans l'article (AAAA-MM-JJ) ;
 - `lon`, `lat` : les coordonnées du lieu, pour la carte ;
 - `lieu_fr`, `lieu_en`, `lieu_zh` et `region_fr`, `region_en`, `region_zh` : le nom du
-  lieu et sa région dans les trois langues (sans traduction, le français).
+  lieu et sa région dans les trois langues (sans traduction, le français) ;
+- `licence` : la licence du fichier, recopiée de sa page Commons (rubrique « Licence ») :
+  `CC BY-SA 4.0`, `CC BY 4.0` ou `CC0` ; deux licences séparées par « / »
+  (`CC BY-SA 4.0 / CC BY 4.0`). La page de la photo et le panneau l'affichent ; vide ou
+  inconnue, ils disent seulement « partagée sur Wikimedia Commons », et la construction le
+  signale.
 
 Sous les couleurs, la page des galeries les présente dans la salle de projection choisie
 par Karl le 29 octobre 2026 (maquettes : `docs/maquettes/panneau-wikipedia/`) : une photo à
