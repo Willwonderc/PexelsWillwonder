@@ -34,7 +34,14 @@ Bilbao », avec la Justice et la Loi) et étape 2 (les quatre photos déjà sur 
 Attention : la photo du pic de Ger a été retirée de l'article « Pic de Ger » le 9 novembre,
 vingt minutes après son ajout, par un autre contributeur (« photo floue ») : ne pas la remettre.
 
-## 1. Publier trois textes prêts
+## 1. Trois textes écrits par des sessions : ne plus publier
+
+> **Arrêté le 21 décembre 2026.** Wikipédia interdit les textes d'articles écrits par une IA (en
+> français depuis septembre 2026, en anglais depuis mars ; `docs/wiki-route.md`). « Halles de
+> Niort » (1.1) ne doit pas être publié. Les textes 1.2 (« Mairie de Bilbao », 23 novembre) et
+> 1.3 (« Universidad Laboral de Gijón », 29 novembre) sont en ligne, comme les parties
+> anglaises d'« Évron Abbey » et de « Bilbao City Hall » (29 novembre) : Karl décide de la
+> suite. Aucun contributeur n'avait réagi au 21 décembre.
 
 ### 1.1 Article « Halles de Niort » (article neuf)
 
