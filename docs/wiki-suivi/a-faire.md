@@ -40,8 +40,9 @@ vingt minutes après son ajout, par un autre contributeur (« photo floue ») : 
 > français depuis septembre 2026, en anglais depuis mars ; `docs/wiki-route.md`). « Halles de
 > Niort » (1.1) ne doit pas être publié. Les textes 1.2 (« Mairie de Bilbao », 23 novembre) et
 > 1.3 (« Universidad Laboral de Gijón », 29 novembre) sont en ligne, comme les parties
-> anglaises d'« Évron Abbey » et de « Bilbao City Hall » (29 novembre) : Karl décide de la
-> suite. Aucun contributeur n'avait réagi au 21 décembre.
+> anglaises d'« Évron Abbey » et de « Bilbao City Hall » (29 novembre) : Karl a choisi de les
+> laisser tels quels ; la règle vaut pour les prochains. Aucun contributeur n'avait réagi au
+> 21 décembre.
 
 ### 1.1 Article « Halles de Niort » (article neuf)
 
