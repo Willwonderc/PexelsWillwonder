@@ -1,9 +1,8 @@
 # Ce qu'il reste à faire : la procédure
 
-> **À faire d'abord (point du 21 décembre 2026, 14 h)** : avant le 23 décembre, envoyer le
-> courriel prêt en tête de l'artefact « Vos photos dans Wikipédia » (sections 5.3 et 5.4). Le
-> dossier 2026121110009319 a été accepté le 21 décembre, mais Évron et Niort (flèches) ont été
-> oubliés, et Poitiers 2021 et Angoulême n'ont toujours aucun dossier.
+> **Autorisations de Commons (21 décembre 2026, au soir)** : rien à envoyer. Le courriel pour les
+> quatre photos encore en attente est parti (sections 5.3 et 5.4) ; attendre la réponse, puis
+> vérifier les pages au point de veille du 28 décembre.
 
 Point du 13 novembre 2026. Tout ce qui suit se fait connecté au compte « Karl Forterre »,
 valable sur toutes les Wikipédias, sur Commons et sur Wikidata. Les sessions Claude
@@ -40,8 +39,9 @@ vingt minutes après son ajout, par un autre contributeur (« photo floue ») : 
 > français depuis septembre 2026, en anglais depuis mars ; `docs/wiki-route.md`). « Halles de
 > Niort » (1.1) ne doit pas être publié. Les textes 1.2 (« Mairie de Bilbao », 23 novembre) et
 > 1.3 (« Universidad Laboral de Gijón », 29 novembre) sont en ligne, comme les parties
-> anglaises d'« Évron Abbey » et de « Bilbao City Hall » (29 novembre) : Karl décide de la
-> suite. Aucun contributeur n'avait réagi au 21 décembre.
+> anglaises d'« Évron Abbey » et de « Bilbao City Hall » (29 novembre) : Karl a choisi de les
+> laisser tels quels ; la règle vaut pour les prochains. Aucun contributeur n'avait réagi au
+> 21 décembre.
 
 ### 1.1 Article « Halles de Niort » (article neuf)
 
@@ -221,7 +221,10 @@ Au 21 décembre, 14 h : Pic de Ger (téléobjectif) et Niort (place Saint-Jean) 
 du dossier 2026121110009319 sans y avoir été nommés ; Poitiers 2021 et Angoulême portent toujours
 `{{Permission pending}}` du 23 novembre, sans dossier. Le courriel préparé le 21 décembre (en tête
 de l'artefact) déclare les quatre et signale les deux oublis de la section 5.3.
-Courriel envoyé le : **à remplir** ; quelques jours après, vérifier le modèle de chaque fichier.
+Courriel envoyé par Karl le **21 décembre 2026 à 22 h 46** (heure de Paris), au dossier
+2026121110009319, liens tous directs (vérifié dans le courriel envoyé). Il signale Évron et Niort
+(flèches), et déclare Poitiers, Angoulême, la place Saint-Jean et le Pic de Ger. Vérifier ensuite
+le modèle de chaque fichier.
 
 `Niort - hôtel de ville, façade - 2026.jpg` (versée le 29 octobre, CC0) n'a pas de modèle
 d'autorisation : elle n'est que sur Commons, rien à faire.
