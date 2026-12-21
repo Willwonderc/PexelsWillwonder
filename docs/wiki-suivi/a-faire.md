@@ -1,8 +1,9 @@
 # Ce qu'il reste à faire : la procédure
 
-> **À faire d'abord (point du 14 décembre 2026)** : avant le 23 décembre, écrire à l'équipe VRT
-> de Commons pour les quatre fichiers sans dossier (section 5.4). La réponse au dossier
-> 2026121110009319 est partie le 14 décembre (section 5.3).
+> **À faire d'abord (point du 21 décembre 2026)** : avant le 23 décembre, écrire à l'équipe VRT
+> de Commons pour les quatre fichiers sans dossier (section 5.4) ; rien d'envoyé au 21 décembre.
+> La réponse au dossier 2026121110009319 est partie le 14 décembre, toujours sans réponse
+> (section 5.3).
 
 Point du 13 novembre 2026. Tout ce qui suit se fait connecté au compte « Karl Forterre »,
 valable sur toutes les Wikipédias, sur Commons et sur Wikidata. Les sessions Claude
@@ -130,6 +131,11 @@ relus, 26 avec leur dossier, 9 en attente (les 5 du 11 décembre et les 4 du 23 
 seulement sur Commons (façade de l'hôtel de ville de Niort, sans objet) ; aucun fichier menacé
 de suppression ; les 56 placements de `vitrine/wikipedia.csv` sont tous toujours en ligne.
 
+Point de veille du 21 décembre (même programme, cinq pages relues à part après des refus 429 de
+Commons) : rien n'a changé depuis le 16. 36 fichiers, 26 avec leur dossier, les mêmes 9 en
+attente, aucun fichier menacé ; les 56 placements toujours en ligne (l'image de l'infobox
+« Hôtel de ville de Niort » vient de Wikidata, d'où son absence du texte de l'article).
+
 ### 5.1 Dossier 2026092910011941 : réglé
 
 Autorisation du 29 septembre. Les 18 fichiers versés ce jour-là portent
@@ -144,7 +150,7 @@ qui portent `{{PermissionTicket|id=2026112310007845|user=Mussklprozz}}` : les tr
 Villandry du 29 octobre, Laval, Nancy, la réplique de la statue de la Liberté de Poitiers,
 `Pic de Ger - 2026.jpg` et le phare du Loup.
 
-### 5.3 Dossier 2026121110009319 : réponse à envoyer
+### 5.3 Dossier 2026121110009319 : réponse envoyée, en attente
 
 - 11 décembre : ForeverFlying marque cinq fichiers « No permission since ». Karl écrit à
   l'équipe, puis remplace le marquage par `{{Permission pending|year=2026|month=December|day=11}}`
@@ -172,6 +178,9 @@ Villandry du 29 octobre, Laval, Nancy, la réplique de la statue de la Liberté 
 - Vérifié le 16 décembre (9 h 15, heure de Paris) : pas encore de réponse de l'équipe ; les
   cinq fichiers portent toujours `{{Permission pending|year=2026|month=December|day=11}}`.
   Rien de nouveau sur la page de discussion de Karl, aucun autre fichier marqué.
+- Vérifié le 21 décembre (9 h 50, heure de Paris) : toujours pas de réponse de l'équipe
+  (sept jours), rien de neuf dans Gmail ; les cinq fichiers portent toujours le même
+  `{{Permission pending}}` du 11 décembre, qui les protège jusque vers le 10 janvier.
 
 ### 5.4 Quatre fichiers sans dossier : urgent
 
@@ -192,9 +201,10 @@ même marquage « No permission since » que les cinq fichiers du 11 décembre. 
 14 décembre : un complément au dossier 2026121110009319, en cours de traitement (objet
 « Re: [Ticket#2026121110009319] Quatre autres photos de User:Karl Forterre (aussi publiées sur
 Pexels) »), texte vérifié prêt à copier en tête de l'artefact « Vos photos dans Wikipédia ».
-Courriel envoyé le : **à remplir** (rien d'envoyé au 16 décembre, 9 h 15 ; les quatre fichiers
-portent toujours `{{Permission pending}}`) ; quelques jours après, vérifier le modèle de chaque
-fichier.
+Courriel envoyé le : **à remplir** (rien d'envoyé au 21 décembre, 9 h 50 ; les quatre fichiers
+portent toujours `{{Permission pending}}` du 23 novembre et illustrent toujours leurs articles ;
+la date en bas du texte de l'artefact est passée au 21 décembre) ; quelques jours après,
+vérifier le modèle de chaque fichier.
 
 `Niort - hôtel de ville, façade - 2026.jpg` (versée le 29 octobre, CC0) n'a pas de modèle
 d'autorisation : elle n'est que sur Commons, rien à faire.
