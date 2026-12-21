@@ -421,14 +421,17 @@ INTRO_DEMANDER = {
 
 
 INTRO_CREER = {
+    "Suspendu": ("Textes suspendus", "Écrits par une IA, ce que Wikipédia interdit (docs/wiki-route.md) : ne pas "
+                 "les publier."),
+    "En ligne": ("Textes en ligne, écrits par une IA", "Publiés en novembre : Karl décide de la suite."),
     "Prêt à publier": ("Prêts à publier", "Le texte est écrit, sourcé et rendu sans erreur par Wikipédia "
                        "(docs/wiki-suivi/articles/) : Karl le relit, ouvre le lien (« Créer la page » pour un "
                        "article neuf, « Modifier la partie » pour une partie ajoutée), colle le texte et publie ; "
                        "un article neuf se relie ensuite à son élément Wikidata."),
-    "À écrire": ("Articles à écrire", "L’article manque : une session l’écrit, sourcé (bases officielles, article "
-                 "d’une autre langue traduit et cité dans le résumé de modification), Karl le relit et le publie."),
+    "À écrire": ("Articles à écrire", "L’article manque : Karl l’écrit avec ses mots ; une session peut réunir les "
+                 "sources et vérifier les faits, jamais rédiger."),
     "À enrichir": ("Articles à compléter", "L’article existe mais tient en quelques lignes, et Wikipédia demande "
-                   "lui-même de le compléter : une session écrit la partie qui manque, avec ses sources."),
+                   "lui-même de le compléter : Karl écrit la partie qui manque ; une session peut réunir les sources."),
     "Photo à prendre": ("Monuments à photographier", "Aucune photo de ces monuments sur Wikidata ni d’article : "
                         "une photo de Karl, versée sur Commons, serait la première."),
 }
@@ -514,7 +517,7 @@ def page(toutes, texte_consigne, verifie="", creations=()):
     <div class="sens">{len(par["À ajouter"])} à ajouter (déjà sur Commons), {len(par["Prête"])} prêtes à verser, {len(par["À vérifier"])} à vérifier,
     {len(par["À identifier"])} à identifier, {len(par["En attente"])} en attente.</div></a>
   <a class="creer" href="#creer"><div class="nombre">{len(creations)}</div><div class="nom">À créer</div>
-    <div class="sens">{compte(len(par_c["Prêt à publier"]), "article prêt à publier", "articles prêts à publier")},
+    <div class="sens">{compte(len(par_c["Suspendu"]), "texte suspendu", "textes suspendus")}, {len(par_c["En ligne"])} en ligne (écrits par une IA),
     {len(par_c["À écrire"])} à écrire,
     {len(par_c["À enrichir"])} à compléter, {compte(len(par_c["Photo à prendre"]), "monument", "monuments")}
     à photographier.</div></a>

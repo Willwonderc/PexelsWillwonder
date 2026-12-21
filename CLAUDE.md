@@ -249,6 +249,9 @@ GitHub. Plan complet : `docs/plan.md` ; feuille de route du site et de la promot
   article, et file d'attente des photos de Commons : `docs/wiki-route.md` (« wiki route ») ;
   tableau de suivi et PDF (déposées, refusées, à demander, et articles à créer), mis à jour à
   chaque ajout : `docs/wiki-suivi/`.
+  Wikipédia interdit les textes écrits par une IA (articles, traductions, messages) : une
+  session n'en prépare plus aucun, légendes et résumés compris ; règle et usages permis dans
+  `docs/wiki-route.md`.
   Règles de Karl (1er décembre 2026) : chaque publication est vérifiée en ligne (photo
   affichée dans l'article) avant d'être notée publiée, puis ajoutée aussitôt à `wikipedia.csv` ;
   on ne retire jamais une ligne de `wikipedia.csv`, même si un autre contributeur enlève la

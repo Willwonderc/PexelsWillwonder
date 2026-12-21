@@ -20,6 +20,26 @@ ne modifie jamais Wikipédia ni Commons elle-même.
   éditoriale ») : un monument se présente par ce qu'il célèbre de républicain, de
   populaire ou d'ouvrier.
 
+## Pas de texte écrit par une IA dans Wikipédia
+
+Constat du 21 décembre 2026, d'après les règles elles-mêmes :
+
+- **En français** ([WP:IA](https://fr.wikipedia.org/wiki/Wikip%C3%A9dia:Intelligence_artificielle_g%C3%A9n%C3%A9rative),
+  depuis septembre 2026) : rédiger un article avec une IA est interdit, traductions
+  comprises ; un message écrit par une IA en page de discussion enfreint les règles de
+  savoir-vivre. Restent admis la correction de l'orthographe et une aide limitée, vérifiée en
+  entier et **signalée** (avec le nom de l'outil) dans le résumé de modification.
+- **En anglais** ([WP:LLM](https://en.wikipedia.org/wiki/Wikipedia:Writing_articles_with_large_language_models),
+  depuis mars 2026) : interdit aussi ; seule une traduction est admise, relue par une personne
+  à l'aise dans les deux langues, chaque source vérifiée. L'usage répété mène au blocage.
+- Les autres Wikipédias ont leurs propres règles : les lire avant d'y toucher.
+
+**Une session n'écrit donc plus** d'article, de partie, de traduction, de légende, de résumé de
+modification ni de message de discussion destinés à Wikipédia. Elle peut trouver la bonne
+partie, donner le lien, la syntaxe et le nom du fichier, réunir des sources à lire, vérifier un
+fait ou l'orthographe d'un texte de Karl, puis contrôler le résultat en ligne. Karl écrit avec
+ses mots. Les textes de `docs/wiki-suivi/articles/` ne sont plus à publier.
+
 ## Les étapes
 
 ### 1. Choisir les photos (session)
@@ -58,8 +78,9 @@ Pour chaque photo, la session donne à Karl, dans cet ordre :
    `N` est le rang du titre de la partie dans le texte de l'article, tous niveaux de
    titres confondus, en comptant à partir de 1.
 2. **La case entière à copier** : tout le texte actuel de la partie, avec la ligne de la
-   photo ajoutée à la bonne place (juste sous le titre, ou dans la galerie).
-3. **Le résumé de modification**, dans la langue de l'article.
+   photo ajoutée à la bonne place (juste sous le titre, ou dans la galerie). La légende y
+   reste à écrire par Karl (voir « Pas de texte écrit par une IA dans Wikipédia »).
+3. **Ce que le résumé de modification doit dire** ; Karl l'écrit.
 4. **Le lien vers la photo sur Commons**, pour la reconnaître.
 
 Le texte de la partie se lit juste avant, pour être à jour :
@@ -235,7 +256,9 @@ manquent : `docs/wiki-suivi/creations.csv`, partie « À créer » du PDF.
   et leurs propres sources. Un article ne dit que ce que ses sources publiées disent ; la
   ligne éditoriale du dépôt vaut aussi (l'Universidad Laboral de Gijón présentée par sa
   destination ouvrière, en rappelant qu'elle fut bâtie par le régime franquiste).
-- **Qui fait quoi** : la session écrit l'article entier en wikicode, avec ses références,
+- **Suspendu le 21 décembre 2026** : la méthode ci-dessous, suivie en novembre, est contraire
+  aux règles de Wikipédia sur l'IA (voir plus haut). Une session ne l'applique plus.
+- **Qui faisait quoi** : la session écrivait l'article entier en wikicode, avec ses références,
   sa boîte d'information et les photos de Karl déjà sur Commons, le range dans
   `docs/wiki-suivi/articles/` et le fait rendre à l'essai par l'API de Wikipédia
   (`action=parse`, sans rien enregistrer) pour vérifier modèles, liens et catégories ; Karl
