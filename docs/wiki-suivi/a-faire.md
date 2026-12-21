@@ -1,9 +1,9 @@
 # Ce qu'il reste à faire : la procédure
 
-> **À faire d'abord (point du 21 décembre 2026)** : avant le 23 décembre, écrire à l'équipe VRT
-> de Commons pour les quatre fichiers sans dossier (section 5.4) ; rien d'envoyé au 21 décembre.
-> La réponse au dossier 2026121110009319 est partie le 14 décembre, toujours sans réponse
-> (section 5.3).
+> **À faire d'abord (point du 21 décembre 2026, 14 h)** : avant le 23 décembre, envoyer le
+> courriel prêt en tête de l'artefact « Vos photos dans Wikipédia » (sections 5.3 et 5.4). Le
+> dossier 2026121110009319 a été accepté le 21 décembre, mais Évron et Niort (flèches) ont été
+> oubliés, et Poitiers 2021 et Angoulême n'ont toujours aucun dossier.
 
 Point du 13 novembre 2026. Tout ce qui suit se fait connecté au compte « Karl Forterre »,
 valable sur toutes les Wikipédias, sur Commons et sur Wikidata. Les sessions Claude
@@ -150,7 +150,7 @@ qui portent `{{PermissionTicket|id=2026112310007845|user=Mussklprozz}}` : les tr
 Villandry du 29 octobre, Laval, Nancy, la réplique de la statue de la Liberté de Poitiers,
 `Pic de Ger - 2026.jpg` et le phare du Loup.
 
-### 5.3 Dossier 2026121110009319 : réponse envoyée, en attente
+### 5.3 Dossier 2026121110009319 : accepté le 21 décembre, deux fichiers oubliés
 
 - 11 décembre : ForeverFlying marque cinq fichiers « No permission since ». Karl écrit à
   l'équipe, puis remplace le marquage par `{{Permission pending|year=2026|month=December|day=11}}`
@@ -181,8 +181,17 @@ Villandry du 29 octobre, Laval, Nancy, la réplique de la statue de la Liberté 
 - Vérifié le 21 décembre (9 h 50, heure de Paris) : toujours pas de réponse de l'équipe
   (sept jours), rien de neuf dans Gmail ; les cinq fichiers portent toujours le même
   `{{Permission pending}}` du 11 décembre, qui les protège jusque vers le 10 janvier.
+- 21 décembre, 10 h 59 : un bénévole de l'équipe répond que l'autorisation est reçue et les
+  pages de description modifiées (retour de Karl). Rien n'y étend l'autorisation à ses autres
+  fichiers ni aux versements à venir.
+- Vérifié sur Commons le 21 décembre à 14 h : `{{PermissionTicket|id=2026121110009319|user=Mussklprozz}}`
+  sur les deux Gijón et Bescat, mais aussi sur deux fichiers que le courriel ne nommait pas
+  (Pic de Ger au téléobjectif et Niort, place Saint-Jean). Évron et Niort (flèches de
+  Saint-André 2024), pourtant nommés, portent toujours `{{Permission pending}}` du
+  11 décembre (aucune modification depuis). Un courriel au même dossier, prêt en tête de
+  l'artefact, signale les deux oublis et déclare les quatre fichiers du 23 novembre.
 
-### 5.4 Quatre fichiers sans dossier : urgent
+### 5.4 Quatre fichiers du 23 novembre : deux encore sans dossier, urgent
 
 Versés le 23 novembre au soir, après l'acceptation du dossier 2026112310007845, ils portent
 `{{Permission pending}}` sans date ni numéro de dossier, et chacun illustre déjà un article.
@@ -201,10 +210,11 @@ même marquage « No permission since » que les cinq fichiers du 11 décembre. 
 14 décembre : un complément au dossier 2026121110009319, en cours de traitement (objet
 « Re: [Ticket#2026121110009319] Quatre autres photos de User:Karl Forterre (aussi publiées sur
 Pexels) »), texte vérifié prêt à copier en tête de l'artefact « Vos photos dans Wikipédia ».
-Courriel envoyé le : **à remplir** (rien d'envoyé au 21 décembre, 9 h 50 ; les quatre fichiers
-portent toujours `{{Permission pending}}` du 23 novembre et illustrent toujours leurs articles ;
-la date en bas du texte de l'artefact est passée au 21 décembre) ; quelques jours après,
-vérifier le modèle de chaque fichier.
+Au 21 décembre, 14 h : Pic de Ger (téléobjectif) et Niort (place Saint-Jean) ont reçu le numéro
+du dossier 2026121110009319 sans y avoir été nommés ; Poitiers 2021 et Angoulême portent toujours
+`{{Permission pending}}` du 23 novembre, sans dossier. Le courriel préparé le 21 décembre (en tête
+de l'artefact) déclare les quatre et signale les deux oublis de la section 5.3.
+Courriel envoyé le : **à remplir** ; quelques jours après, vérifier le modèle de chaque fichier.
 
 `Niort - hôtel de ville, façade - 2026.jpg` (versée le 29 octobre, CC0) n'a pas de modèle
 d'autorisation : elle n'est que sur Commons, rien à faire.
