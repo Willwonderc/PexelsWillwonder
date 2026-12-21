@@ -81,6 +81,7 @@ Lot 4 (USE-092 à USE-096) :
 4. **Support** [S] : Yeppa en « Guide de voyage » (plateforme de voyage), Ozan Gökuç en « Cabinet médical ».
 5. **Photos nouvelles** : 38688489, titre court « Villandry » ; 40036567, titre court « Bilbao », lieux tirés du titre des photos.
 6. **Crédit** : Monuvista crédite la photo « Karl Forterre, CC BY 4.0, via Wikimedia Commons », comme ses parutions USE-061 et USE-066 ; la notice ne le dit pas, comme les autres reprises depuis Commons.
+7. **Titre abrégé** : USE-092, le titre de l'article d'Échos Tricolores (« Poitiers sous tension : quand une manifestation pacifique bascule dans la violence ») est ramené à « Poitiers sous tension », à la demande de Karl (21 décembre 2026).
 
 Lots 5 à 10 (USE-097 à USE-126) :
 
