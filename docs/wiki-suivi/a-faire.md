@@ -266,7 +266,5 @@ Mode d'emploi complet : `pinterest/README.md`.
 ## 7. Et ensuite
 
 Le suivi complet (photos déposées, refusées, à demander, articles à créer) est dans
-`docs/wiki-suivi/vos-photos-dans-wikipedia.pdf`. Prochains textes à préparer par une session :
-les traductions anglaises (église Saint-André de Niort, phare de Chausey, dolmen de Buzy),
-possibles une fois le compte anglais à 10 modifications : il en a 6, et les étapes 2.2 et 2.3 en
-ajoutent deux.
+`docs/wiki-suivi/vos-photos-dans-wikipedia.pdf` et dans les archives du tableau de suivi. Aucun
+texte d'article n'est plus préparé par une session (section 1).
