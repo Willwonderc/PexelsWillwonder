@@ -202,10 +202,10 @@ demande son courriel.
 4. **Un seul numéro de dossier par courriel.** Pour compléter un dossier, répondre avec
    `[Ticket#…]` dans l'objet ; pour un nouveau lot, écrire un nouveau courriel, qui ouvre
    un nouveau dossier. Ne demander ni autorisation pour l'avenir ni rattachement au compte.
-5. **Remonter le courriel en tête du suivi.** La session met le texte prêt à coller en tête
-   du suivi que Karl lit : encart « À faire d'abord » de l'artefact « Vos photos dans
-   Wikipédia » (avec un bouton Copier) et du PDF (`docs/wiki-suivi/courriel-a-envoyer.txt`,
-   lu par `fabriquer.py`). Karl l'envoie ; la session n'envoie jamais rien elle-même.
+5. **Remonter le courriel en tête du suivi.** La session met le texte prêt à coller dans le
+   tableau de suivi que Karl lit (artefact « Vos photos dans Wikipédia » : une carte de la
+   zone « faire », le texte dans le champ `copie`, qui affiche un bouton Copier) et en tête du
+   PDF (`docs/wiki-suivi/courriel-a-envoyer.txt`, lu par `fabriquer.py`). Karl l'envoie ; la session n'envoie jamais rien elle-même.
 6. **Suivre.** Noter la date d'envoi et le numéro de dossier dans
    `docs/wiki-suivi/a-faire.md` (section 5) ; quelques jours plus tard, vérifier sur chaque
    fichier que le modèle est devenu `{{PermissionTicket|id=…}}`, puis retirer l'encart.
@@ -362,3 +362,26 @@ en regardant chaque photo retenue et les articles visés. Leçons :
 | Niort, hôtel de préfecture | français | Hôtel de préfecture des Deux-Sèvres | image de l'infobox | 8 octobre 2026 |
 | Niort, église Saint-André | français | Église Saint-André de Niort | Extérieur | 6 octobre 2026 |
 | Îles Chausey, tour du phare | français | Phare de Chausey | Historique | 6 octobre 2026 |
+
+## Le tableau de suivi (artefact)
+
+https://claude.ai/artifact/4rdncRs48iDd3YGQD1GRG6, refait le 22 décembre 2026 : l'ancien suivi
+faisait 232 écrans de téléphone, sans rien pouvoir cocher, et chaque republication effaçait les
+modifications des autres. La page ne contient plus que la mise en page ; le contenu est dans la
+base de l'artefact, que lisent et écrivent les sessions et ALFRED par l'outil `ArtifactData`.
+
+- **Collection `cartes`**, une carte par document : `zone` (`faire`, `attente`, `idee` ou
+  `fait`), `rang` (ordre), `titre`, `resume`, et au besoin `sujet` (rubrique des idées),
+  `date`, `points` (liste), `copie` (texte avec bouton Copier), `lien` et `lien_nom`,
+  `conseil` (`true` pour la seule idée à faire en premier), `paires` (images avant et après :
+  `nom`, `avant`, `apres`, `forme` : `large` ou `haut`).
+- **Collection `reponses`**, écrite par Karl seul, sous le même identifiant : `choix` (`oui`,
+  `tard`, `non`, `fait`), `mot` (sa réponse écrite) et `le` (la date). La lire à chaque
+  séance ; ne jamais y écrire.
+- Après une réponse : une idée acceptée devient un travail, puis une carte de la zone `fait` ;
+  une chose faite est vérifiée, puis passe à `fait`. Trois cartes au plus dans « À faire ».
+- **Images avant et après** : elles sont publiées avec la page, dans `images/`
+  (`nom-avant.webp`, `nom-apres.webp`). C'est le seul cas, avec un changement de mise en page,
+  où l'on republie l'artefact ; lire d'abord la version en ligne.
+- **Archives** : l'ancien suivi complet est la page `archives.html` du même artefact (photos
+  déposées, refusées, à demander, textes à copier, fiches Pexels).

@@ -38,6 +38,12 @@ GitHub. Plan complet : `docs/plan.md` ; feuille de route du site et de la promot
 - Tout doit rester simple à utiliser et à maintenir sans compétences de développement :
   peu de dépendances, aucun service payant, modes d'emploi pas à pas.
 - S'en tenir à la consigne de la session : le crédit est un budget compté.
+- **Aucun changement visible du site sans images avant et après** (règle de Karl, 22 décembre 2026) :
+  avant de modifier une page, montrer à Karl une capture de la page actuelle et une de la page
+  modifiée (téléphone, et ordinateur si la mise en page change), attendre son accord, puis
+  seulement écrire le changement et ouvrir la pull request, qu'il valide encore. Les tâches de
+  nuit et les données (relevés, photos, parutions) ne sont pas concernées. L'artefact de suivi,
+  lui, se modifie librement.
 
 ## Ligne éditoriale des textes
 
@@ -258,9 +264,15 @@ GitHub. Plan complet : `docs/plan.md` ; feuille de route du site et de la promot
   photo de l'article : on le signale seulement à Karl.
   Autorisations de Commons (équipe VRT) : toute photo déjà sur Pexels demande son courriel,
   liens directs, jamais copiés depuis Gmail ni passés par un brouillon de l'outil Gmail (il les
-  change en redirections Google), texte remonté en tête du suivi (artefact « Vos
-  photos dans Wikipédia » et PDF) ; méthode dans `docs/wiki-route.md`, dossiers dans
-  `docs/wiki-suivi/a-faire.md` (section 5).
+  change en redirections Google), texte placé dans le tableau de suivi (artefact
+  « Vos photos dans Wikipédia », carte de la zone « faire ») ; méthode dans `docs/wiki-route.md`,
+  dossiers dans `docs/wiki-suivi/a-faire.md` (section 5).
+- Tableau de suivi de Karl, l'artefact « Vos photos dans Wikipédia »
+  (https://claude.ai/artifact/4rdncRs48iDd3YGQD1GRG6) : depuis le 22 décembre 2026, ce qui est
+  à faire, ce qui attend une réponse et les idées à trancher (Oui, Plus tard, Non). Ses cartes
+  sont dans la base de l'artefact (outil `ArtifactData`) : changer une carte, jamais republier
+  la page pour une ligne. Fonctionnement et champs : `docs/wiki-route.md`, « Le tableau de
+  suivi ».
 - Logo KF’ : `vitrine/statique/logo.svg` (vectorisé, `currentColor`) et
   `vitrine/statique/logo-kf.webp` (original texturé).
 - Alertes et erreurs (Search Console, GitHub et ses jetons, photo du jour, Wikipédia) : que

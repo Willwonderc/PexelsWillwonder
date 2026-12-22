@@ -49,9 +49,9 @@ leur suppression possible, et Mastodon muet six jours de suite alors que ses tâ
    « No permission since » sept jours ; une demande de suppression dure au moins une
    semaine. Comparer avec `docs/wiki-suivi/a-faire.md`, section 5.
 5. Un courriel à l'équipe VRT est nécessaire : le préparer selon la méthode de
-   `docs/wiki-route.md` (« Autorisations de Commons ») et le placer, avec son bouton
-   Copier, en tête de l'artefact « Vos photos dans Wikipédia » (ALFRED le republie depuis
-   le Mac : vérifier que l'encart « autorisations » y est toujours). Jamais de brouillon
+   `docs/wiki-route.md` (« Autorisations de Commons ») et le placer dans le
+   tableau de suivi (artefact « Vos photos dans Wikipédia », carte de la zone « faire », champ
+   `copie` ; `docs/wiki-route.md`, « Le tableau de suivi »). Jamais de brouillon
    avec l'outil Gmail : il change les liens en redirections Google.
 
 ## 2. Photo du jour
@@ -102,6 +102,8 @@ En français, en le tutoyant, court, dans cet ordre :
    son accord).
 4. **Tendances**, l'analyse du point 5.
 
-Noter dans `docs/wiki-suivi/a-faire.md` (section 5) et en tête de l'artefact « Vos photos
-dans Wikipédia » ce qui a changé pour Wikipédia, sur la branche de la session, en le disant.
+Lire d'abord les réponses de Karl dans le tableau de suivi (artefact « Vos photos dans
+Wikipédia », collection `reponses`, outil `ArtifactData`). Noter ce qui a changé pour Wikipédia
+dans ses cartes et dans `docs/wiki-suivi/a-faire.md` (section 5), sur la branche de la session,
+en le disant.
 Rien d'autre n'est écrit dans le dépôt sans que Karl le demande.
