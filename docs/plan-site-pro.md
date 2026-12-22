@@ -260,3 +260,17 @@ coût réel, de quoi ajuster la suite.
 
 Les consignes des sessions A à F, avec leur ordre et leurs prérequis, sont dans
 [consignes/prochaines-sessions.md](../consignes/prochaines-sessions.md).
+
+## Idées écartées par Karl (22 décembre 2026)
+
+Montrées avec des images avant et après, puis refusées ; ne les reproposer que si l'une devient
+incontournable, en disant pourquoi :
+- une page « Où voir mes photos » (versions sombre et claire) ;
+- une bande « Vues ailleurs » et un accueil raccourci (4 séries, 6 thèmes, 6 lieux) ;
+- une autre photo que le ciel étoilé à l'ouverture de l'accueil ;
+- une pause dans les nouvelles galeries ; un message aux médias qui reprennent les photos ;
+- les autres idées du tableau de suivi ce jour-là : mairies avant la présidentielle, fiche de
+  prises de vue, reprise de Darshan, dépôt du mémoire dans une archive ouverte.
+
+Acceptées : les trois exemples d'« Utiliser mes photos », la phrase de karlforterre.fr sur les
+parutions, et le dossier d'exposition « Niort sous le givre et la neige ».

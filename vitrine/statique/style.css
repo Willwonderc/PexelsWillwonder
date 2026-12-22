@@ -169,6 +169,13 @@ h1 {
 .texte li + li { margin-top: 6px; }
 .texte .accroche { max-width: 40rem; }
 .liens { list-style: none; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; }
+/* « Utiliser mes photos » : trois photos déjà reprises, avec le média */
+.texte .exemples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); max-width: 900px; padding: 0; list-style: none; }
+.texte .exemples li { margin: 0; font-size: clamp(12.5px, 1.15vw, 15px); line-height: 1.35; color: var(--doux); }
+.exemples img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.exemples span { display: block; margin-top: 8px; }
+.exemples b { display: block; font-weight: 600; color: var(--encre); }
+@media (min-width: 641px) { .exemples img { aspect-ratio: 3 / 2; } }
 .texte .liens { padding: 0; }
 .texte .liens li + li { margin-top: 0; }
 

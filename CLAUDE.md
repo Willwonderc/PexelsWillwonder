@@ -244,7 +244,9 @@ GitHub. Plan complet : `docs/plan.md` ; feuille de route du site et de la promot
   où défilent comme au générique les sites qui l'ont utilisée (la photo au survol) ;
   ligne sur la page de chaque photo ; les sites web
   aussi en pied de page de l'accueil et en fin de galerie et de série. Noms des sites en texte, sans
-  logo ni chiffre d'audience.
+  logo ni chiffre d'audience. « Utiliser mes photos » montre trois photos déjà reprises
+  (`EXEMPLES_USAGES` de `build.py`, choix de Karl) ; `apercu.json` donne les nombres d'articles de
+  Wikipédia, de parutions et de pays, que lit la phrase de karlforterre.fr.
 - Photos dans Wikipédia : `vitrine/wikipedia.csv`, une ligne par article illustré (Wikipédia,
   article, partie, légende mot pour mot, fichier Commons, date, lon et lat, lieu et région en
   trois langues, licence du fichier telle que Commons l'indique, affichée sur le site). Sous

@@ -588,16 +588,24 @@ def lire_usages():
 def lire_reprises():
     """Parutions confirmées du registre de Karl (rubrique « Mes photos utilisées dans le monde »,
     rubrique-monde/donnees/rubrique-monde.json) : {numéro: [noms des médias, sans doublon, dans
-    l'ordre du registre], "n": nombre de parutions}. Elles donnent une ligne à la page de la photo et la proposent aux moteurs."""
+    l'ordre du registre], "n": nombre de parutions, "par_media": parutions de chaque média}. Elles donnent une ligne à la page de la photo et la proposent aux moteurs."""
     chemin = ICI / "rubrique-monde" / "donnees" / "rubrique-monde.json"
     if not chemin.exists():
         return {}
     reprises = {}
     for photo in json.loads(chemin.read_text(encoding="utf-8")).get("photos", []):
-        noms = list(dict.fromkeys(u["nom"] for u in photo.get("usages", []) if u.get("nom")))
+        tous = [u["nom"] for u in photo.get("usages", []) if u.get("nom")]
+        noms = list(dict.fromkeys(tous))
         if str(photo.get("id", "")).isdigit() and noms:
-            reprises[int(photo["id"])] = {"noms": noms, "n": len(photo["usages"])}
+            reprises[int(photo["id"])] = {"noms": noms, "n": len(photo["usages"]),
+                                          "par_media": {nom: tous.count(nom) for nom in noms}}
     return reprises
+
+
+def pays_des_reprises():
+    """Nombre de pays où le registre des parutions situe un média (« dans 16 pays »)."""
+    chemin = ICI / "rubrique-monde" / "donnees" / "rubrique-monde.json"
+    return len(json.loads(chemin.read_text(encoding="utf-8")).get("pays", [])) if chemin.exists() else 0
 
 
 # Wikipédias où Karl verse ses photos : code de langue (celui de l'adresse,
@@ -2909,7 +2917,36 @@ LICENCE_PEXELS = {
 }
 
 
-def page_utiliser(g, series, langue):
+# « Utiliser mes photos » : trois photos déjà reprises, avec le média et ce qu'il est (choix de
+# Karl, 22 décembre 2026). Le nombre d'articles vient du registre des parutions ; un exemple qui
+# n'y est plus, ou dont la photo a quitté le site, ne s'affiche pas.
+EXEMPLES_USAGES = (
+    (39423921, "TBM06", {"fr": "média local, {n} articles", "en": "local news site, {n} articles",
+                         "zh": "地方媒体，{n} 篇文章"}),
+    (19047681, "Merca2", {"fr": "presse économique espagnole", "en": "Spanish business news",
+                          "zh": "西班牙财经媒体"}),
+    (34500384, "Mapcarta", {"fr": "site de cartes", "en": "map website", "zh": "地图网站"}),
+)
+EXEMPLES_TITRE = {"fr": "Elles servent déjà", "en": "Already in use", "zh": "已被使用"}
+
+
+def exemples_usages(g, par_id, langue):
+    """Trois vignettes sous l'introduction d'« Utiliser mes photos » : la photo, qui mène à sa
+    page, le média qui l'a reprise et ce qu'il est. Noms en texte, sans logo."""
+    figures = []
+    for numero, media, quoi in EXEMPLES_USAGES:
+        photo, n = par_id.get(numero), g.reprises.get(numero, {}).get("par_media", {}).get(media, 0)
+        if photo and n:
+            figures.append(
+                f'<li><a href="{g.adr.chemin(langue, "photo", numero)}"><img src="{url_image(photo, 600)}" '
+                f'srcset="{srcset(photo, (300, 600, 900))}" sizes="(max-width: 640px) 30vw, 290px" '
+                f'width="{photo["largeur"]}" height="{photo["hauteur"]}" alt="{e(photo["titre"][langue])}" '
+                f'style="background-color:{photo["couleur"]}"></a>'
+                f"<span><b>{e(media)}</b> {e(quoi[langue].format(n=n))}</span></li>")
+    return f'<h2>{EXEMPLES_TITRE[langue]}</h2><ul class="exemples">{"".join(figures)}</ul>' if figures else ""
+
+
+def page_utiliser(g, series, langue, par_id):
     t = TEXTES[langue]
     x = LICENCE_PEXELS[langue]
 
@@ -2920,6 +2957,7 @@ def page_utiliser(g, series, langue):
     officiel = x["officiel"].format(lien=f'<a href="{pexels(LICENCE, langue)}">{x["officiel_lien"]}</a>')
     corps = (
         f'<p class="accroche">{e(x["intro"])}</p>'
+        + exemples_usages(g, par_id, langue) +
         f'<h2>{x["etapes_titre"]}</h2>{puces(x["etapes"], "ol")}'
         f'<h2>{x["permis_titre"]}</h2>{puces(x["permis"])}'
         f'<h2>{x["interdit_titre"]}</h2>{puces(x["interdit"])}'
@@ -3356,6 +3394,11 @@ def ecrire_apercu(g, photos, galeries, series, selection, libelles, par_photo, p
             "series": len(series),
             "vues_pexels": g.preuve["vues"],
             "telechargements_pexels": g.preuve["telechargements"],
+            # Phrase de karlforterre.fr : « Mes photos illustrent 49 articles de Wikipédia et ont
+            # paru 125 fois, dans 16 pays. »
+            "articles_wikipedia": len({(w["wiki"], w["article"]) for w in g.wikipedia}),
+            "parutions": sum(r["n"] for r in g.reprises.values()),
+            "pays_parutions": pays_des_reprises(),
         },
         "pages": {
             "galeries": adr.absolue(adr.chemin("fr", "galeries")),
@@ -5840,7 +5883,7 @@ def main():
         for serie in series:
             page_serie(g, serie, series, langue)
         page_a_propos(g, par_id, galeries, series, langue)
-        page_utiliser(g, series, langue)
+        page_utiliser(g, series, langue, par_id)
         page_mentions(g, series, langue)
         page_confidentialite(g, series, langue)
         avec_faq = page_questions(g, photos, galeries, series, langue)
