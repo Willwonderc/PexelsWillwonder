@@ -92,3 +92,32 @@ Ajouter le lot suivant : compléter dans `sources/outils/mise-a-jour-par-lots.py
     python3 -I vitrine/rubrique-monde/sources/outils/mise-a-jour-par-lots.py <classeur S55 .xlsx> <palettes.json> <numéro du lot>
 
 construire comme plus haut, lancer le scénario, puis montrer l'aperçu à Karl.
+
+## Mise à jour du 23 décembre 2026 (sessions S56 à S61, et lieux précisés)
+
+Source : le registre de Karl, transmis par ALFRED le 22 décembre au format de la rubrique
+(artefact privé « Rubrique Monde : 41 parutions à ajouter ») : USE-128 à USE-168. USE-040 et USE-127
+n'existent pas. Programme : `sources/outils/mise-a-jour-2026-12-22.py`, qui croise ces données
+avec celles du dépôt et n'écrit rien en cas d'écart.
+
+- **63 photos** (12 nouvelles), **163 parutions** (38 nouvelles), **105 médias**. Karl a écarté les
+  trois de LineCoaching (USE-144 à USE-146) : un portrait à côté de témoignages de perte de poids
+  qui ne sont pas ceux de la personne photographiée. Ne pas les remettre.
+- Titres : 14 libellés du registre remplacés par le titre de la page (table `TITRES`).
+- **Lieu raconté** : gardé pour Florence seulement (USE-159). Les autres répétaient la ville de la
+  photo ou celle d'une fiche d'annuaire, et leurs étiquettes débordaient du globe. Règle pour la
+  suite : un lieu raconté doit ajouter un lieu au voyage de la photo.
+- La ligne « Reprise … fois » de la page de chaque photo, les pages proposées à Google et les
+  nombres de karlforterre.fr (`apercu.json`) suivent ce registre sans autre changement.
+
+**Lieux des parutions** (demande de Karl, 23 décembre), `sources/outils/lieux-2026-12-23.py` :
+- d'abord ce que le site dit de lui-même (mentions légales, contact, « À propos ») : la ville
+  seulement, jamais une adresse ni le nom d'un particulier ;
+- sinon la langue, le domaine ou le sujet du site : le lieu porte `"suppose": true`, la carte écrit
+  « lieu supposé » ;
+- 99 parutions placées ou précisées, dont 46 lieux supposés ; 21 pays sur le globe, dont 18
+  certains (le « dans 18 pays » de karlforterre.fr ne compte que ceux-là) ; 15 parutions restent en
+  ligne, faute d'indice (Mapcarta, Via Nostalgia et cinq autres médias).
+
+Pour une parution nouvelle : ajouter son média à `ETABLIS` ou à `DEDUITS`, avec la preuve, et
+relancer ce programme après l'ajout.

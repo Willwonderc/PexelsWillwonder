@@ -1,6 +1,6 @@
 # Scénario de contrôle
 
-`scenario.py` joue dans Chromium sans tête le scénario du brief et les contrôles ajoutés en cours de route : 87 contrôles.
+`scenario.py` joue dans Chromium sans tête le scénario du brief et les contrôles ajoutés en cours de route : 90 contrôles (87 jusqu'au 23 décembre 2026, puis la mention « lieu supposé » dans les trois contextes).
 
 ## Préparer (une fois)
 

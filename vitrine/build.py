@@ -603,9 +603,14 @@ def lire_reprises():
 
 
 def pays_des_reprises():
-    """Nombre de pays où le registre des parutions situe un média (« dans 16 pays »)."""
+    """Nombre de pays où un média de la rubrique est situé avec certitude (« dans 18 pays ») : un
+    lieu supposé, déduit de la langue ou du sujet du site, paraît sur le globe sans compter ici."""
     chemin = ICI / "rubrique-monde" / "donnees" / "rubrique-monde.json"
-    return len(json.loads(chemin.read_text(encoding="utf-8")).get("pays", [])) if chemin.exists() else 0
+    if not chemin.exists():
+        return 0
+    d = json.loads(chemin.read_text(encoding="utf-8"))
+    lieux = (u.get("lieu") for p in d.get("photos", []) for u in p.get("usages", []))
+    return len({d.get("villes", {}).get(l["nom"], l["nom"]) for l in lieux if l and not l.get("suppose")})
 
 
 # Wikipédias où Karl verse ses photos : code de langue (celui de l'adresse,

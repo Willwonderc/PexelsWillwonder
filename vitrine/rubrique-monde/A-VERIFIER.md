@@ -92,3 +92,20 @@ Lots 5 à 10 (USE-097 à USE-126) :
 5. **Palettes** : `sources/outils/palette.py` donnait une gamme de gris à toute photo d'une seule teinte, même vive (le banc orange de 23414383) ; corrigé le 19 décembre 2026 : seules les photos sans couleur reçoivent les gris (ici, la cathédrale de Bilbao en noir et blanc). Les palettes déjà enregistrées ne changent pas.
 6. **Sud Radio** : station connue pour ses débats ; la notice reprend la présentation neutre du registre (« station de radio française d'information et de débat »). Karl a validé le 21 décembre 2026 que ses deux parutions restent affichées.
 7. **Dates** [C] : le classeur S55 n'a pas de date de parution ; ces trente notices n'en ont pas.
+
+## Mise à jour du 23 décembre 2026 (163 parutions, 63 photos)
+
+- **Réglé par Karl** : LineCoaching écarté ; Mapcarta (USE-116, USE-129 à USE-133) garde ses six
+  fiches de Cognac, comptées une par une comme au registre.
+- **Titres courts proposés** [S] : « Les alliances », « Un sourire », « Un portrait » (déjà pris par
+  la photo 38536479) et « À table ».
+- **Lieux déduits** [S] : les 46 parutions des médias de `DEDUITS` (`sources/outils/lieux-2026-12-23.py`).
+  Les moins sûrs : Plutonic Planes, NexaCurrent et Solar Post Cap Lights (États-Unis), Vesper (Turquie),
+  Yeppa (Pays-Bas), France Travel (Bayonne, ville d'origine de son créateur).
+- **Zaplo Studio** : « Studio basé à Paris » selon son accueil ; ses deux éditeurs ont leurs sièges à
+  Angers et à Menton.
+- **USE-161, Christopher Helm** : le site sert une histoire à la place de l'article quand une visite lui
+  paraît automatique (il l'explique lui-même) ; à ouvrir dans un navigateur.
+- **Adresses** : This Is Vegan, Mapcarta, btobjob et Monumentum refusent les robots, ce qui ne prouve
+  rien. Leurs libellés viennent du registre.
+- **Chausey, 34939467** : Pexels la situe à Saint-Planchers ; la rubrique suit le site.
