@@ -374,14 +374,17 @@ base de l'artefact, que lisent et écrivent les sessions et ALFRED par l'outil `
   `fait`), `rang` (ordre), `titre`, `resume`, et au besoin `sujet` (rubrique des idées),
   `date`, `points` (liste), `copie` (texte avec bouton Copier), `lien` et `lien_nom`,
   `conseil` (`true` pour la seule idée à faire en premier), `paires` (images avant et après :
-  `nom`, `avant`, `apres`, `forme` : `large` ou `haut`).
+  `nom`, `avant`, `apres`, `forme` : `large` ou `haut` ; ou `vues`, une liste de `nom` et
+  `image`, quand il y a plusieurs versions ; `entiere` : `true` pour une page entière, montrée
+  par son début et agrandie au toucher), `options` (boutons propres à la carte, à la place
+  d'Oui, Plus tard et Non : `id` et `nom`).
 - **Collection `reponses`**, écrite par Karl seul, sous le même identifiant : `choix` (`oui`,
-  `tard`, `non`, `fait`), `mot` (sa réponse écrite) et `le` (la date). La lire à chaque
+  `tard`, `non`, `fait`, ou l'`id` d'une option), `mot` (sa réponse écrite) et `le` (la date). La lire à chaque
   séance ; ne jamais y écrire.
 - Après une réponse : une idée acceptée devient un travail, puis une carte de la zone `fait` ;
   une chose faite est vérifiée, puis passe à `fait`. Trois cartes au plus dans « À faire ».
 - **Images avant et après** : elles sont publiées avec la page, dans `images/`
-  (`nom-avant.webp`, `nom-apres.webp`). C'est le seul cas, avec un changement de mise en page,
+  (`nom-avant.webp`, `nom-apres.webp`), téléphone et ordinateur. C'est le seul cas, avec un changement de mise en page,
   où l'on republie l'artefact ; lire d'abord la version en ligne.
 - **Archives** : l'ancien suivi complet est la page `archives.html` du même artefact (photos
   déposées, refusées, à demander, textes à copier, fiches Pexels).
