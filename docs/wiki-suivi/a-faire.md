@@ -1,8 +1,11 @@
 # Ce qu'il reste à faire : la procédure
 
-> **Autorisations de Commons (21 décembre 2026, au soir)** : rien à envoyer. Le courriel pour les
-> quatre photos encore en attente est parti (sections 5.3 et 5.4) ; attendre la réponse, puis
-> vérifier les pages au point de veille du 28 décembre.
+> **Autorisations de Commons (23 décembre 2026)** : tout est réglé. L'équipe a répondu le
+> 22 décembre à 14 h 59 ; les quatre dernières pages portent leur numéro de dossier (vérifié une
+> par une le 23 décembre, sections 5.3 et 5.4). Plus aucune photo de Karl en attente.
+>
+> **À verser maintenant** : la statue du jardin botanique de Gijón, puis le pignon des halles de
+> Niort (section 3 bis).
 
 Point du 13 novembre 2026. Tout ce qui suit se fait connecté au compte « Karl Forterre »,
 valable sur toutes les Wikipédias, sur Commons et sur Wikidata. Les sessions Claude
@@ -101,6 +104,29 @@ depuis, demander une case relue à une session.
    ne pas la verser sous le nom « Buzy ». Une session cherche sa place dans les articles
    sur Bescat ; elle se versera alors sous « Bescat - église Saint-Lizier - 2026.jpg ».
 
+## 3 bis. Deux photos à verser, puis à placer (23 décembre 2026)
+
+Les deux noms de fichier sont libres sur Commons (23 décembre) ; catégories existantes :
+`Jardín Botánico Atlántico de Gijón` et `Halles de Niort`. Pour chacune, dans cet ordre : Karl verse
+l'original (lien de versement prérempli sur la carte du tableau de suivi) ; il dit « c'est versé » ;
+la session vérifie la page et donne le courriel d'autorisation (nouveau dossier) et la case de
+l'article, où **la légende et le résumé restent à écrire par Karl**. Une photo par jour.
+
+| | La statue (n° 39881114) | Le pignon des halles (n° 40970962) |
+|---|---|---|
+| Fichier | `Gijón - Jardín Botánico Atlántico, estatua - 2026.jpg` | `Niort - halles, pignon et horloge - 2026.jpg` (année à confirmer par la date de l'appareil) |
+| Article | espagnol, « Jardín Botánico Atlántico » | anglais, « Halles de Niort » |
+| Partie | « Jardín histórico de la isla », `section=5` | « Current building », `section=2` |
+| Place | sous le titre, `miniatura` et `upright` : la partie n'a aucune image | au deuxième paragraphe, qui décrit la nef et ses bas-côtés |
+| Solidité | bonne | moyenne : l'article a déjà trois photos des halles, dont deux dans cette partie |
+
+- **La statue est bien au jardin historique de La Isla** : la même, bras droit cassé et gerbe de blé
+  dans la main gauche, est photographiée et située là par une visiteuse
+  (<https://anastasifink.com/gijon-botanical-garden-guide/>, comparée le 23 décembre). Le jardin a été
+  créé à la fin du XIXe siècle par l'industriel Florencio Valdés (guide du visiteur de la ville de
+  Gijón). Auteur et date de la statue inconnus : ne rien affirmer, et le dire si Commons le demande.
+- Numéros de partie lus dans les articles le 23 décembre : les relire juste avant de donner la case.
+
 ## 4. Trois petites corrections
 
 ### 4.1 Commons : la licence en double (Laval et Nancy)
@@ -157,7 +183,7 @@ qui portent `{{PermissionTicket|id=2026112310007845|user=Mussklprozz}}` : les tr
 Villandry du 29 octobre, Laval, Nancy, la réplique de la statue de la Liberté de Poitiers,
 `Pic de Ger - 2026.jpg` et le phare du Loup.
 
-### 5.3 Dossier 2026121110009319 : accepté le 21 décembre, deux fichiers oubliés
+### 5.3 Dossier 2026121110009319 : réglé
 
 - 11 décembre : ForeverFlying marque cinq fichiers « No permission since ». Karl écrit à
   l'équipe, puis remplace le marquage par `{{Permission pending|year=2026|month=December|day=11}}`
@@ -198,7 +224,13 @@ Villandry du 29 octobre, Laval, Nancy, la réplique de la statue de la Liberté 
   11 décembre (aucune modification depuis). Un courriel au même dossier, prêt en tête de
   l'artefact, signale les deux oublis et déclare les quatre fichiers du 23 novembre.
 
-### 5.4 Quatre fichiers du 23 novembre : deux encore sans dossier, urgent
+### 5.4 Quatre fichiers du 23 novembre : réglé
+
+**Réponse du 22 décembre 2026, 14 h 59** (un bénévole de l'équipe) : autorisation reçue pour les quatre
+images, pages modifiées. Vérifié le 23 décembre : Évron, Niort (flèches de Saint-André), Poitiers
+et Angoulême portent `{{PermissionTicket|id=2026121110009319|user=Mussklprozz}}` ; licences
+conformes aux déclarations (les deux premières en CC BY-SA 4.0 et CC BY 4.0). Ce qui suit est
+l'historique.
 
 Versés le 23 novembre au soir, après l'acceptation du dossier 2026112310007845, ils portent
 `{{Permission pending}}` sans date ni numéro de dossier, et chacun illustre déjà un article.
