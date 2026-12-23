@@ -20,7 +20,13 @@ export function pluriel(n, mot, pl) { return n + ' ' + (n > 1 ? (pl || mot + 's'
 export const calme = window.matchMedia('(prefers-reduced-motion: reduce)');
 export const tactile = window.matchMedia('(hover: none)');
 
-export function lieuMedia(u) { return u.lieu ? u.lieu.nom : 'En ligne'; }
+// Sur la carte d'une parution : la ville, avec son pays hors de France (« Lievegem, Belgique »).
+// « suppose » : lieu déduit de la langue, du domaine ou du sujet du site ; la carte le dit.
+export function lieuMedia(u) {
+  if (!u.lieu) return 'En ligne';
+  const pays = (window.MONDE.villes || {})[u.lieu.nom];
+  return u.lieu.nom + (pays && pays !== 'France' ? ', ' + pays : '') + (u.lieu.suppose ? ' · lieu supposé' : '');
+}
 export function credit(p) {
   return 'Photo : Karl Forterre · <a href="' + p.site + '" target="_blank" rel="noopener noreferrer">Voir la photo dans les galeries</a> · <a href="' + p.pexels + '" target="_blank" rel="noopener noreferrer">L’original sur Pexels</a>';
 }

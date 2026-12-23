@@ -370,8 +370,8 @@ faisait 232 écrans de téléphone, sans rien pouvoir cocher, et chaque republic
 modifications des autres. La page ne contient plus que la mise en page ; le contenu est dans la
 base de l'artefact, que lisent et écrivent les sessions et ALFRED par l'outil `ArtifactData`.
 
-- **Collection `cartes`**, une carte par document : `zone` (`faire`, `attente`, `idee` ou
-  `fait`), `rang` (ordre), `titre`, `resume`, et au besoin `sujet` (rubrique des idées),
+- **Collection `cartes`**, une carte par document : `zone` (`faire`, `attente`, `idee`,
+  `garde` pour une idée gardée pour plus tard, ou `fait`), `rang` (ordre), `titre`, `resume`, et au besoin `sujet` (rubrique des idées),
   `date`, `points` (liste), `copie` (texte avec bouton Copier), `lien` et `lien_nom`,
   `conseil` (`true` pour la seule idée à faire en premier), `paires` (images avant et après :
   `nom`, `avant`, `apres`, `forme` : `large` ou `haut` ; ou `vues`, une liste de `nom` et
