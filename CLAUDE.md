@@ -248,7 +248,8 @@ GitHub. Plan complet : `docs/plan.md` ; feuille de route du site et de la promot
   (`EXEMPLES_USAGES` de `build.py`, choix de Karl) ; `apercu.json` donne les nombres d'articles de
   Wikipédia, de parutions et de pays, que lit la phrase de karlforterre.fr.
   Registre des parutions repérées par Karl et ALFRED : `vitrine/rubrique-monde/` (le globe « Mes photos
-  utilisées dans le monde »), mode d'emploi dans son README ; un lieu déduit y est dit « supposé ».
+  utilisées dans le monde »), mode d'emploi dans son README ; un lieu déduit y porte un repère
+  caché (`suppose`), jamais écrit pour le visiteur (choix de Karl, 23 décembre 2026).
 - Photos dans Wikipédia : `vitrine/wikipedia.csv`, une ligne par article illustré (Wikipédia,
   article, partie, légende mot pour mot, fichier Commons, date, lon et lat, lieu et région en
   trois langues, licence du fichier telle que Commons l'indique, affichée sur le site). Sous

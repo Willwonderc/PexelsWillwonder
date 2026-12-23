@@ -58,7 +58,8 @@ def parcours(page, v, cas, mouvement=True):
     haut = page.evaluate(f"document.querySelector('{R} .notice-texte').getBoundingClientRect().top")
     note(cas, "le premier usage se lit sur le premier écran", haut < page.viewport_size["height"] - 20, f"texte à {haut:.0f} px pour {page.viewport_size['height']}")
     note(cas, "le pays ou « en ligne » est dit en toutes lettres", "brésil" in page.locator("#USE-021").inner_text().lower() and "niagara falls, ontario, canada" in page.locator(".notice", has_text="See Sight Tours").first.inner_text().lower())
-    note(cas, "un lieu déduit est dit « supposé », un lieu établi ne l'est pas", "france · lieu supposé" in page.locator(".notice", has_text="Monuvista").first.inner_text().lower() and "suppos" not in page.locator("#USE-022").inner_text().lower())
+    deduit = page.locator(".notice", has_text="Monuvista").first
+    note(cas, "un lieu déduit garde son repère caché, jamais écrit pour le visiteur ; un lieu établi n'en a pas", deduit.locator('.notice-lieu[data-lieu="suppose"]').count() == 1 and "suppos" not in page.locator("#scene").inner_text().lower() and page.locator("#USE-022 [data-lieu]").count() == 0)
     r = page.locator(lien_retour(v, A)); (r if r.is_visible() else page.locator('#monde a.barre-titre')).click(); page.wait_for_function("document.querySelector('#scene').dataset.vue==='index'")
     note(cas, "retour à l'index : la photo quittée a le focus", page.evaluate("document.activeElement && document.activeElement.dataset.cle") == A)
     s1 = page.evaluate("document.querySelector('#monde').scrollTop")

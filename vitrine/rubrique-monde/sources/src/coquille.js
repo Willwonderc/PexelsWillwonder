@@ -21,11 +21,15 @@ export const calme = window.matchMedia('(prefers-reduced-motion: reduce)');
 export const tactile = window.matchMedia('(hover: none)');
 
 // Sur la carte d'une parution : la ville, avec son pays hors de France (« Lievegem, Belgique »).
-// « suppose » : lieu déduit de la langue, du domaine ou du sujet du site ; la carte le dit.
 export function lieuMedia(u) {
   if (!u.lieu) return 'En ligne';
   const pays = (window.MONDE.villes || {})[u.lieu.nom];
-  return u.lieu.nom + (pays && pays !== 'France' ? ', ' + pays : '') + (u.lieu.suppose ? ' · lieu supposé' : '');
+  return u.lieu.nom + (pays && pays !== 'France' ? ', ' + pays : '');
+}
+// « suppose » : lieu déduit de la langue, du domaine ou du sujet du site. Repère invisible pour le
+// visiteur (choix de Karl, 23 décembre 2026), gardé dans le code de la page pour compléter un jour.
+export function repereLieu(u) {
+  return u.lieu && u.lieu.suppose ? ' data-lieu="suppose"' : '';
 }
 export function credit(p) {
   return 'Photo : Karl Forterre · <a href="' + p.site + '" target="_blank" rel="noopener noreferrer">Voir la photo dans les galeries</a> · <a href="' + p.pexels + '" target="_blank" rel="noopener noreferrer">L’original sur Pexels</a>';

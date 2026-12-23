@@ -8,8 +8,8 @@ Usage, depuis la racine du dépôt : python3 -I vitrine/rubrique-monde/sources/o
 Deux sortes de lieux :
 - ETABLIS : le site dit lui-même où il est (mentions légales, page de contact ou « À propos », lues le
   23 décembre 2026). On ne garde que la ville, jamais l'adresse ni le nom d'un particulier ;
-- DEDUITS : langue, domaine ou sujet du site. Ils portent « suppose » : la carte de la parution écrit
-  « lieu supposé », et ils ne comptent pas dans le « dans N pays » de karlforterre.fr.
+- DEDUITS : langue, domaine ou sujet du site. Ils portent « suppose », un repère que
+  le visiteur ne voit pas, et ils ne comptent pas dans le « dans N pays » de karlforterre.fr.
 Un média absent des deux tables garde son lieu. Le programme se relance sans effet."""
 import csv, io, json
 from pathlib import Path

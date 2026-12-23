@@ -1,5 +1,5 @@
 // Pièces de l'affiche communes aux deux versions : titre « <lieu>, une photographie qui voyage », regards, couleurs.
-import { esc, lieuMedia, lienNotice } from './coquille.js';
+import { esc, lieuMedia, repereLieu, lienNotice } from './coquille.js';
 
 const NOMBRES = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'];
 export const nombre = (n) => NOMBRES[n] || String(n);
@@ -29,7 +29,7 @@ export function regardHTML(u, k, signe) {
   return '<article class="notice regard" id="' + u.id + '" data-usage="' + u.id + '" style="--c:' + c + ';--s:' + s + '">' +
     '<p class="regard-tete"><span class="regard-num">' + deux(k + 1) + '</span> / ' + esc(u.support) + '</p>' +
     '<h3 class="notice-nom">' + esc(u.nom) + '</h3>' +
-    '<p class="notice-lieu">' + signe(u.lieu ? 'plein' : 'couronne') + esc(lieuMedia(u)) + '</p>' +
+    '<p class="notice-lieu"' + repereLieu(u) + '>' + signe(u.lieu ? 'plein' : 'couronne') + esc(lieuMedia(u)) + '</p>' +
     '<p class="notice-texte">' + esc(u.texte) + '</p>' +
     (u.titre ? '<p class="notice-titre"><span lang="' + u.langue + '">« ' + esc(u.titre) + ' »</span>' + (u.date ? ' <span class="date">· ' + esc(u.date) + '</span>' : '') + '</p>' : '') +
     (u.raconte ? '<p class="notice-raconte">' + signe('carre') + 'Raconte : ' + esc(u.raconte.nom) + '</p>' : '') +

@@ -113,11 +113,15 @@ avec celles du dépôt et n'écrit rien en cas d'écart.
 **Lieux des parutions** (demande de Karl, 23 décembre), `sources/outils/lieux-2026-12-23.py` :
 - d'abord ce que le site dit de lui-même (mentions légales, contact, « À propos ») : la ville
   seulement, jamais une adresse ni le nom d'un particulier ;
-- sinon la langue, le domaine ou le sujet du site : le lieu porte `"suppose": true`, la carte écrit
-  « lieu supposé » ;
+- sinon la langue, le domaine ou le sujet du site : le lieu porte `"suppose": true`. **Rien ne le dit
+  au visiteur** (choix de Karl, 23 décembre 2026) : c'est un repère caché, dans les données et dans
+  le code de la page (`data-lieu="suppose"`), pour compléter un jour ;
 - 99 parutions placées ou précisées, dont 46 lieux supposés ; 21 pays sur le globe, dont 18
   certains (le « dans 18 pays » de karlforterre.fr ne compte que ceux-là) ; 15 parutions restent en
   ligne, faute d'indice (Mapcarta, Via Nostalgia et cinq autres médias).
 
 Pour une parution nouvelle : ajouter son média à `ETABLIS` ou à `DEDUITS`, avec la preuve, et
-relancer ce programme après l'ajout.
+relancer ce programme après l'ajout. Pour compléter un lieu supposé : trouver la preuve, passer le média
+de `DEDUITS` à `ETABLIS`, relancer. La liste de ce qui reste supposé :
+
+    grep "(déduit" vitrine/rubrique-monde/donnees/travail-par-parution.csv
