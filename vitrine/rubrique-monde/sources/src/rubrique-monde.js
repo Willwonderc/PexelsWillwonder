@@ -5,7 +5,7 @@
 import './dialogue.js';
 import * as THREE from 'three';
 import { animate, stagger } from 'motion';
-import { demarrer, M, css, $, $$, esc, pluriel, calme, tactile, lieuMedia, credit, lienNotice, son } from './coquille.js';
+import { demarrer, M, css, $, $$, esc, pluriel, calme, tactile, lieuMedia, repereLieu, credit, lienNotice, son } from './coquille.js';
 import { eclatSVG, jouerEclat, graineDe } from './eclat.js';
 import { couleurs, titreAffiche, compteur, regardsTitre, regardHTML } from './affiche.js';
 
@@ -338,7 +338,7 @@ function phraseTrajet(p) {
 }
 function noticeHTML(u) {
   return '<article class="notice" id="' + u.id + '" data-usage="' + u.id + '">' +
-    '<p class="notice-lieu">' + signe(u.lieu ? 'plein' : 'couronne') + esc(lieuMedia(u)) + '</p>' +
+    '<p class="notice-lieu"' + repereLieu(u) + '>' + signe(u.lieu ? 'plein' : 'couronne') + esc(lieuMedia(u)) + '</p>' +
     '<h2 class="notice-nom">' + esc(u.nom) + '</h2><p class="notice-support">' + esc(u.support) + '</p>' +
     '<p class="notice-texte">' + esc(u.texte) + '</p>' +
     (u.titre ? '<p class="notice-titre"><span lang="' + u.langue + '">« ' + esc(u.titre) + ' »</span>' + (u.date ? ' <span class="date">· ' + esc(u.date) + '</span>' : '') + '</p>' : '') +
