@@ -273,4 +273,5 @@ incontournable, en disant pourquoi :
   prises de vue, reprise de Darshan, dépôt du mémoire dans une archive ouverte.
 
 Acceptées : les trois exemples d'« Utiliser mes photos », la phrase de karlforterre.fr sur les
-parutions, et le dossier d'exposition « Niort sous le givre et la neige ».
+parutions. Gardée comme idée, pour plus tard : l'exposition « Niort sous le givre et la neige »
+([exposition-niort.md](exposition-niort.md)).
