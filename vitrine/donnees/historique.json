@@ -299,7 +299,7 @@
     "2026-12-21": {
      "clics": 0,
      "complete": false,
-     "impressions": 0,
+     "impressions": 1,
      "position": null
     }
    }
@@ -870,8 +870,8 @@
      "2026-12-21": {
       "clics": 0,
       "complete": false,
-      "impressions": 31,
-      "position": 7.1
+      "impressions": 32,
+      "position": 7.2
      }
     }
    },
@@ -1564,8 +1564,8 @@
      "2026-12-21": {
       "clics": 0,
       "complete": false,
-      "impressions": 0,
-      "position": null
+      "impressions": 1,
+      "position": 6.0
      }
     }
    }
@@ -1574,81 +1574,81 @@
    "https://karlforterre.fr/": {
     "canonique": "https://karlforterre.fr/",
     "couverture": "Envoyée et indexée",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "depuis": "2026-12-05",
     "exploration": "2026-12-23T14:05:30Z",
     "indexee": true,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=j08DeASwcasMGmP1ElpOgg&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=3vwp4EkMKp_BtG91dkz8Yg&utm_medium=link&utm_source=api",
     "verdict": "PASS"
    },
    "https://karlforterre.fr/en/memoire/": {
     "canonique": "https://karlforterre.fr/en/memoire/",
     "couverture": "Envoyée et indexée",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "depuis": "2026-12-05",
     "exploration": "2026-12-11T08:48:31Z",
     "indexee": true,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=l5e8AFkP6FAUDFt8J2DoQw&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=dHY-bOgUeDjITo5_h5z7QQ&utm_medium=link&utm_source=api",
     "verdict": "PASS"
    },
    "https://karlforterre.fr/memoire/": {
     "canonique": "https://karlforterre.fr/memoire/",
     "couverture": "Envoyée et indexée",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "depuis": "2026-12-05",
     "exploration": "2026-12-22T22:25:07Z",
     "indexee": true,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=yz_E1yBTahPoKadWbYfgCQ&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=-ImFVSlS9EyQb9oPfy6S0w&utm_medium=link&utm_source=api",
     "verdict": "PASS"
    },
    "https://photos.karlforterre.fr/": {
     "canonique": "https://photos.karlforterre.fr/",
     "couverture": "Explorée, actuellement non indexée",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "depuis": "2026-12-05",
     "exploration": "2026-12-18T06:54:56Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=-YlPt3N6T7Rv1IaCd7c3GQ&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=FKqr7SBk95MGrctToDi6Kg&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/galeries/": {
     "canonique": "https://photos.karlforterre.fr/galeries/",
     "couverture": "Explorée, actuellement non indexée",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "depuis": "2026-12-05",
     "exploration": "2026-11-10T03:56:43Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=GZCjDZrbn_LX2I7dIgD3PA&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=RkTaCz6shJSKjLhIe53xwg&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/galeries/niort/": {
     "canonique": "https://photos.karlforterre.fr/galeries/niort/",
     "couverture": "Explorée, actuellement non indexée",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "depuis": "2026-12-05",
     "exploration": "2026-11-10T21:22:31Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=b37e0vs4T-8F2UrRb-oTDQ&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=GjIgbzFS5gkzv9jjDcm9YA&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/photo/39423921/": {
     "canonique": "https://photos.karlforterre.fr/photo/39423921/",
     "couverture": "Explorée, actuellement non indexée",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "depuis": "2026-12-05",
     "exploration": "2026-10-25T20:55:14Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=7qCVkVXgxjuPmZ--Yxpfxw&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=Sl4TaDn0R269gvkXLQcNUQ&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/series/jardins-villandry/": {
     "canonique": "https://photos.karlforterre.fr/series/jardins-villandry/",
     "couverture": "Explorée, actuellement non indexée",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "depuis": "2026-12-05",
     "exploration": "2026-11-11T20:59:43Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=qMIZobxTIFVnDtDgvLD46w&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=pO3HQl09fatHG0xpWN_z1w&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    }
   }
