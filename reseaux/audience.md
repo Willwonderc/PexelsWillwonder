@@ -20,6 +20,183 @@ Méthode, en lecture seule et sans compte :
 
 Ne jamais aimer, suivre ni répondre par programme : on mesure, on ne touche à rien.
 
+## 26 décembre 2026
+
+Bilan du mois écoulé depuis celui du 26 novembre : messages de Karl du 25 novembre au
+24 décembre, sur les deux réseaux (ceux du 25 et du 26, trop récents, sont écartés).
+
+### Bluesky : les messages de Karl, du 25 novembre au 24 décembre
+
+30 messages en français, 31 abonnés (21 le 26 novembre). « J'aime » : médiane 9, moyenne
+10,7, 322 en tout ; 6 partages ; 2 vraies réponses, du même compte, sur « Dalle » et
+« Contrastes ».
+
+| | Messages | « J'aime » (médiane) | Écart |
+|---|---:|---:|---|
+| Tous | 30 | 9 | 3 à 25 |
+| Jours de défi #Photovember (25 au 30 novembre) | 6 | 14,5 | 5 à 25 |
+| Jours de défi #Photocember | 22 | 9 | 4 à 20 |
+| Hors défi (fleurs, 8 ; charolaise, 3) | 2 | 5,5 | 3 à 8 |
+| Intérieur (couloir bleu de Gijón, « Défaut ») | 1 | 20 | |
+| Ville la nuit, pluie | 3 | 18 | 9 à 25 |
+| Chats | 2 | 13 | 12 à 14 |
+| Ciel | 3 | 12 | 7 à 18 |
+| Niort | 1 | 12 | |
+| Fleurs | 2 | 10 | 8 à 12 |
+| Noir et blanc | 3 | 9 | 8 à 21 |
+| Cuisine | 3 | 9 | 4 à 9 |
+| Objets | 7 | 8 | 7 à 16 |
+| Oiseaux | 1 | 8 | |
+| Autre animal | 2 | 5,5 | 3 à 8 |
+| Portrait, scène | 1 | 5 | |
+| Ville le jour | 1 | 4 | |
+
+Par jour : de 8 (jeudi) à 11,5 (samedi), sans écart net. Retard médian 2 h 08 sur 6 h 47 UTC
+(jusqu'à 10 h 39 le 1er décembre) ; presque à l'heure depuis le 15 décembre.
+
+### Bluesky : la communauté #UnJourUnePhoto, du 24 novembre au 24 décembre
+
+1 567 messages avec image de 122 auteurs : 16 « j'aime » en médiane. Les 1 417 messages des
+65 auteurs réguliers, comparés chacun à la médiane de leur auteur, ne montrent aucun effet
+de l'heure (rapport de 0,9 à 1,06 entre 2 h et 18 h UTC), du jour (1 à 1,05) ni de la
+longueur du texte. Décembre a baissé pour tout le monde : 19 en novembre, 16 en décembre.
+
+### Bluesky : les hashtags (100 derniers messages de chacun, 26 décembre)
+
+| Hashtag | Messages par jour | « J'aime » (médiane) | En français |
+|---|---:|---:|---:|
+| #UnJourUnePhoto | 36 | 9 | 94 % |
+| #Photocember (défi de décembre) | 27 | 11 | 94 % |
+| #PhotoJanuary (défi de janvier 2026) | 9,8 | 15 | 85 % |
+| #LundiSoleil (une couleur par mois, le lundi) | 1,2 | 18 | 77 % |
+| #FleurisTonFil | 6,7 | 18 | 97 % |
+| #ChallengePhotoADay | 12,8 | 13 | 96 % |
+| #NoirEtBlanc | 14,5 | 6 | 33 % |
+| #Photographie | 37 | 7 | 76 % |
+| #Photography | 3 331 | 1 | 7 % |
+| #PhotoOfTheDay | 61 | 5 | 14 % |
+| #MonochromeMonday | 22 | 2 | 0 % |
+| #Oiseaux | 4,7 | 4,5 | 78 % |
+| #SilentSunday | 33 | 4 | 3 % |
+| #Hiver | 4,8 | 1 | 49 % |
+| #Neige | 7,4 | 1 | 64 % |
+
+La liste des défis de janvier n'a pas encore paru le 26 décembre à 8 h 36 UTC (celle de
+novembre était sortie le 20 octobre, celle de décembre le 19 novembre). #LundiSoleil est
+tenu par @bernieshoot.bsky.social : à partir du 4 janvier 2027, une couleur par mois et un
+angle au choix ; janvier, turquoise et les reflets ; février, corail et le point de vue bas.
+
+### Mastodon : les messages de Karl, du 25 novembre au 24 décembre
+
+22 messages en anglais, 6 abonnés, tous avec un texte alternatif. Favoris : médiane 3,
+moyenne 5,3, 116 en tout ; 13 partages ; 1 réponse. Huit jours sans message (le 1er, le 7 et
+du 9 au 14 décembre) : GitHub lançait le passage après minuit, et il s'arrêtait ; corrigé le
+16 décembre, plus aucun jour manqué depuis. Le compte est désormais proposé et ses messages
+cherchables (réglages activés par Karl).
+
+| | Messages | Favoris (médiane) | Écart |
+|---|---:|---:|---|
+| Chats (#Caturday) | 3 | 10 | 4 à 36 |
+| Fenêtres, vitraux (#FensterFreitag) | 3 | 10 | 6 à 10 |
+| Noir et blanc (#MonochromeMonday) | 1 | 4 | |
+| Oiseaux | 6 | 2,5 | 1 à 7 |
+| Ciel | 3 | 2 | 1 à 3 |
+| Paysage, eau | 1 | 2 | |
+| Fleurs | 2 | 1,5 | 1 à 2 |
+| Arbres, plantes | 3 | 1 | 1 à 4 |
+
+Le chaton roux du 19 décembre a fait 36 favoris et 11 partages : le record du compte. Les
+trois #SilentSunday ont fait 3, 5 et 2 (médiane 3), contre 0,5 pour les dimanches d'octobre :
+l'essai continue.
+
+### Mastodon : ce que gagnent les petits comptes, par hashtag
+
+Messages de plus de 24 heures des comptes de mastodon.social (médiane des médianes de chaque
+auteur), relevé du 26 décembre. Tous hashtags confondus : 2 favoris sous 50 abonnés, 9 de 50
+à 200, 15 de 200 à 1 000, 18 au-delà. Avec 6 abonnés, le choix de la communauté compte donc
+plus que tout le reste.
+
+| Hashtag | Moins de 50 abonnés | Moins de 200 |
+|---|---:|---:|
+| #DogsOfMastodon | 15,8 | 17 |
+| #Mosstodon (mousses) | 10,5 | 11 |
+| #Caturday | 9 | 10 |
+| #FensterFreitag | 6,5 | 13,5 |
+| #BirdsOfMastodon | 6,2 | 8 |
+| #SilentSunday | 6 | 9 |
+| #Bloomscrolling (fleurs) | 6 | 10 |
+| #MonochromeMonday | 5 | 8 |
+| #WindowFriday | 3,5 | 8 |
+| #CatsOfMastodon | 3 | 4,2 |
+| #Trees | 3 | 3,8 |
+| #ThickTrunkTuesday (gros troncs) | 2,5 | 6 |
+| #Flowers | 2 | 5 |
+| #BlackAndWhite | 1,5 | 5,5 |
+| #Landscape, #Sunset, #Nature, #Snow, #Architecture | 1 | |
+| #Sky, #Moon, #Wildlife, #Winter | 0 à 0,8 | |
+
+### Mastodon : les hashtags (mastodon.social, moyenne sur 6 jours, du 20 au 25 décembre, sans samedi)
+
+| Hashtag | Usages par jour | Comptes par jour |
+|---|---:|---:|
+| #photography | 928 | 579 |
+| #nature | 373 | 202 |
+| #catsofmastodon | 182 | 125 |
+| #cats | 182 | 105 |
+| #winter | 145 | 119 |
+| #silentsunday (764 le dimanche) | 141 | 125 |
+| #birds | 131 | 92 |
+| #blackandwhite | 126 | 92 |
+| #naturephotography | 107 | 83 |
+| #dogsofmastodon | 103 | 82 |
+| #architecture | 101 | 64 |
+| #monochrome | 87 | 66 |
+| #animals | 84 | 43 |
+| #snow | 74 | 60 |
+| #landscape | 69 | 52 |
+| #caturday (hors samedi) | 44 | 38 |
+| #trees | 43 | 36 |
+| #birdsofmastodon | 37 | 19 |
+| #flowers | 33 | 29 |
+| #bloomscrolling | 33 | 28 |
+| #macro | 31 | 23 |
+| #fensterfreitag (145 le vendredi) | 26 | 23 |
+| #monochromemonday (106 le lundi) | 20 | 18 |
+| #minimalism | 18 | 14 |
+| #windowfriday (69 le vendredi) | 13 | 10 |
+| #mosstodon | 12 | 11 |
+| #thicktrunktuesday (45 le mardi) | 8 | 8 |
+
+### Leçons
+
+- **Bluesky** : dix abonnés de plus, mais 9 « j'aime » en médiane contre 12 : décembre a
+  baissé dans toute la communauté. La ville la nuit ou sous la pluie est le sujet le plus sûr
+  deux mois de suite (17, puis 18), devant les chats et le ciel ; la ville le jour, les
+  portraits et les vaches restent en bas. Le défi du mois garde l'avantage.
+- **Mastodon** : le vendredi (fenêtres) et le samedi (chats) font 10 en médiane, les autres
+  jours 1 à 3. Le sujet seul n'explique pas l'écart : ces deux jours ont chacun une
+  communauté fidèle, qui regarde aussi les petits comptes. D'où l'idée de janvier : une
+  communauté pour chaque jour, plutôt que des hashtags larges où un compte de 6 abonnés ne
+  se voit pas.
+- **Heures** : aucun effet mesuré ; rien à changer.
+
+### Choix pour janvier 2027 (et du 1er au 7 février)
+
+- **Bluesky : français.** Hors défi tant que la liste de janvier n'a pas paru ; les jours où
+  une photo répond au thème seront alors à reprendre. En attendant, #LundiSoleil chaque lundi
+  (turquoise quatre fois, corail le 1er février), #NoirEtBlanc quatre fois, #FleurisTonFil
+  quatre fois, des chats et d'autres animaux onze fois, Niort neuf fois, dont une sous la
+  pluie (12), la lune entre deux lampadaires pour la pleine lune (22, 12 h 17 UTC), et les
+  rendez-vous du mois : Épiphanie, 26 ans de Wikipédia (15), Journée mondiale de la neige
+  (17), Nuits de la lecture (20), zones humides (2 février), éclipse annulaire du 6 février.
+- **Mastodon : anglais.** Lundi #MonochromeMonday, mardi #ThickTrunkTuesday, vendredi
+  #FensterFreitag et #WindowFriday, samedi #Caturday, dimanche #SilentSunday (avec
+  #Bloomscrolling pour les fleurs) ; mercredi des oiseaux, jeudi #Mosstodon ou un animal. Un
+  border collie le 7 janvier (#DogsOfMastodon) à la place de la montagne prévue. Les quatre
+  photos de décembre restées en attente sont replacées (8, 11, 23 et 25 janvier).
+- **Instagram : français.** 35 légendes ajoutées : les 52 prochaines photos ont la leur.
+- **Heures** : inchangées (Bluesky et Instagram à 6 h 47 UTC, Mastodon à 15 h 47 UTC).
+
 ## 26 novembre 2026
 
 Bilan du mois écoulé depuis celui du 26 octobre : messages de Karl du 27 octobre au
