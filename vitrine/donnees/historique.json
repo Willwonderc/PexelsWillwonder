@@ -162,6 +162,12 @@
      "complete": true,
      "impressions": 0,
      "position": null
+    },
+    "2026-12-21": {
+     "clics": 0,
+     "complete": true,
+     "impressions": 0,
+     "position": null
     }
    },
    "photos.karlforterre.fr": {
@@ -301,8 +307,10 @@
      "complete": false,
      "hors_marque": [1, 1],
      "impressions": 1,
-     "pages": [],
-     "position": null,
+     "pages": [
+      ["/series/cote-des-cathedrales-ribadeo/", 0, 1, 1.0]
+     ],
+     "position": 1.0,
      "recherches": [
       ["les cathedrale ribadeo photos", 0, 1, 1.0]
      ]
@@ -875,7 +883,7 @@
      "2026-12-21": {
       "clics": 0,
       "complete": false,
-      "impressions": 52,
+      "impressions": 55,
       "position": 7.8
      }
     }
@@ -1583,7 +1591,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-12-27T03:38:26Z",
     "indexee": true,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=Cy0CJpCDRXE0gCmN9cIWkg&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=fKyCA9-NUSeIoDi6mqeHOw&utm_medium=link&utm_source=api",
     "verdict": "PASS"
    },
    "https://karlforterre.fr/en/memoire/": {
@@ -1593,7 +1601,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-12-11T08:48:31Z",
     "indexee": true,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=jRBF6tiQ9FTnGfTa12SxmA&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=HMuqNkagJZ0NqM9MYrW7Xg&utm_medium=link&utm_source=api",
     "verdict": "PASS"
    },
    "https://karlforterre.fr/memoire/": {
@@ -1603,7 +1611,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-12-22T22:25:07Z",
     "indexee": true,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=MkmP-R5CXoFGZ-4GLNcRVA&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=39tgclhCS9vflkO84xIb4A&utm_medium=link&utm_source=api",
     "verdict": "PASS"
    },
    "https://photos.karlforterre.fr/": {
@@ -1613,7 +1621,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-12-18T06:54:56Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=oR6hEsKcWTpYa0zeQeMZCQ&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=4Wl91VRTe331RHa9kh_dzQ&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/galeries/": {
@@ -1623,7 +1631,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-10T03:56:43Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=Nx_a7rpenphc-mfQcma5uQ&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=YOin34oOceSJcFUthdAptg&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/galeries/niort/": {
@@ -1633,7 +1641,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-10T21:22:31Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=cub4RRc4NW8HnAvf-fS8Nw&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=EW7_zIsh2VTuR28SE-rydg&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/photo/39423921/": {
@@ -1643,7 +1651,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-10-25T20:55:14Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=oLlYy-nDULzWEonITB5lJQ&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=7dO4UEOwwL9qJuu7_Pa7Lg&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/series/jardins-villandry/": {
@@ -1653,7 +1661,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-11T20:59:43Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=WCeMTErPCMsOag_b1RBpGw&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=StqmSQX7kLOHC2BcModgjQ&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    }
   }
