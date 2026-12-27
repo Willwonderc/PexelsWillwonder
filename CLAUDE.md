@@ -150,6 +150,11 @@ GitHub. Plan complet : `docs/plan.md` ; feuille de route du site et de la promot
   chaque lundi par `.github/workflows/jeton-instagram.yml`, qui réécrit le secret
   `INSTAGRAM_JETON` grâce au jeton GitHub du secret `JETON_GITHUB` ; ne jamais lancer
   `--renouveler-jeton` en session.
+- Affiches (une photo et un titre composés, modèles validés par Karl le 28 décembre 2026) :
+  certains jours, une ligne de `reseaux/affiches.csv` remplace la photo du jour sur Bluesky,
+  Mastodon et Instagram ; images en 4:5 dans `vitrine/statique/affiches/`, composées par
+  `reseaux/affiches/composer.py` (aussi en A3). Une idée par affiche, peu de photos ; jamais
+  sur Pexels. Mode d'emploi : `reseaux/README.md`, « Certains jours, une affiche ».
 - RedNote (小红书) : carrousels préparés en session, envoyés par courriel et déposés dans
   `reseaux/publications/` pour Telepex (voir plus bas), publiés à la main par Karl sur le
   compte « Soviet Croissant » (rednote ID 26225410141) ; récit de photographe français,

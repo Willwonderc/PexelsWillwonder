@@ -10,6 +10,8 @@ long délai (réglage rediffusion_jours de site.ini).
 
 Les textes sont écrits à l'avance, dans le style de Karl (reseaux/style-karl.md), par la
 session programmée du 26 de chaque mois (skill .claude/skills/messages-du-mois/) :
+  - reseaux/affiches.csv, pour les trois réseaux : certains jours, une affiche (photo et
+    titre composés) à la place de la photo, avec son texte ;
   - reseaux/calendrier.csv, pour Bluesky et Mastodon : chaque jour, la photo, la langue
     choisie selon l'audience (français ou anglais) et le texte. Sur Bluesky, le lien part
     en réponse sous la photo, à la manière de la communauté #UnJourUnePhoto ; sur
@@ -96,6 +98,12 @@ COMMUNAUTES_BLUESKY = (
 # Calendrier : jour et réseau → photo, langue et texte, écrit chaque mois en session.
 CALENDRIER = ICI / "calendrier.csv"
 RESEAUX_CALENDRIER = ("bluesky", "mastodon")
+# Affiches (photo et titre composés) : jour et réseau → image servie par le site
+# (vitrine/statique/affiches/, JPEG en 4:5), avec son texte. Une ligne prend la place de celle
+# du calendrier ce jour-là, qui revient si on la retire ; le lien mène toujours à la page de
+# la photo. Instagram, sans calendrier, a ici ses lignes aussi.
+AFFICHES_CSV = ICI / "affiches.csv"
+AFFICHES = ICI.parent / "vitrine" / "statique" / "affiches"
 # Délai avant qu'une photo revienne sur un même réseau, si site.ini ne dit rien.
 REDIFFUSION_JOURS = 180
 
@@ -103,6 +111,13 @@ TEXTES = {
     "fr": "Libre de droits, à télécharger gratuitement sur Pexels :",
     "en": "Royalty-free, free to download on Pexels:",
     "zh": "免版税，可在 Pexels 免费下载：",
+}
+
+# La même phrase sous une affiche : seule la photo, sans le titre, est sur Pexels.
+TEXTES_AFFICHE = {
+    "fr": "La photo, sans le titre, est libre de droits et gratuite sur Pexels :",
+    "en": "The photo, without the title, is royalty-free on Pexels:",
+    "zh": "不带标题的原图免版税，可在 Pexels 免费下载：",
 }
 
 # Instagram (API avec connexion Instagram, documentation de Meta vérifiée le 28 septembre
@@ -189,6 +204,46 @@ def publication(photo, langue, adr, longueur=None):
     return texte, lien, tags
 
 
+def dimensions_jpeg(octets):
+    """Largeur et hauteur d'une image JPEG, lues dans son en-tête."""
+    i = 2
+    while octets[:2] == b"\xff\xd8" and i + 9 < len(octets) and octets[i] == 0xFF:
+        marque, taille = octets[i + 1], int.from_bytes(octets[i + 2:i + 4], "big")
+        if 0xC0 <= marque <= 0xCF and marque not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(octets[i + 7:i + 9], "big"), int.from_bytes(octets[i + 5:i + 7], "big")
+        i += 2 + taille
+    raise ValueError("image JPEG illisible")
+
+
+def avec_affiche(photo, entree):
+    """La photo telle quelle ou, si la ligne du jour nomme une affiche, une copie qui
+    porte cette image. L'affiche a sa propre clé dans le journal : la photo, elle, garde son
+    tour dans la file. Erreur si le fichier manque, est trop lourd ou hors format."""
+    nom = (entree or {}).get("affiche")
+    if not nom:
+        return photo
+    fichier = AFFICHES / nom
+    if Path(nom).name != nom or not fichier.is_file():
+        raise ValueError(f"affiche « {nom} » absente de vitrine/statique/affiches/")
+    image = fichier.read_bytes()
+    largeur, hauteur = dimensions_jpeg(image)
+    if len(image) > POIDS_MAX:
+        raise ValueError(f"affiche « {nom} » trop lourde : {len(image)} octets, {POIDS_MAX} au plus")
+    if not INSTAGRAM_RAPPORT_MIN <= largeur / hauteur <= INSTAGRAM_RAPPORT_MAX or largeur > INSTAGRAM_LARGEUR:
+        raise ValueError(f"affiche « {nom} » hors format : {largeur} × {hauteur}, 1440 × 1800 conseillé")
+    return {**photo, "affiche": nom, "octets": image, "largeur": largeur, "hauteur": hauteur}
+
+
+def cle_journal(photo):
+    """Clé de la publication dans le journal : le numéro de la photo, ou le nom de l'affiche."""
+    return "affiche-" + Path(photo["affiche"]).stem if photo.get("affiche") else str(photo["id"])
+
+
+def invitation(photo, langue):
+    """Phrase qui précède le lien : la photo seule est sur Pexels, pas l'affiche."""
+    return (TEXTES_AFFICHE if photo.get("affiche") else TEXTES)[langue]
+
+
 def jours_entre(debut, fin):
     return (datetime.fromisoformat(fin).date() - datetime.fromisoformat(debut).date()).days
 
@@ -223,12 +278,19 @@ def noter_publication(journal, cle, photo_id, lien):
 
 
 def lignes_calendrier():
-    """Lignes du calendrier : date (AAAA-MM-JJ), reseau, photo, langue, theme, texte."""
-    if not CALENDRIER.exists():
-        return []
-    with CALENDRIER.open(encoding="utf-8", newline="") as fichier:
-        return [{cle: (valeur or "").strip() for cle, valeur in ligne.items() if cle}
-                for ligne in csv.DictReader(fichier) if (ligne.get("date") or "").strip()]
+    """Lignes du calendrier : date (AAAA-MM-JJ), reseau, photo, langue, theme, texte, alt ;
+    celles des affiches (colonne affiche en plus) remplacent celles du même jour."""
+    def lignes(chemin):
+        if not chemin.exists():
+            return []
+        with chemin.open(encoding="utf-8", newline="") as fichier:
+            return [{cle: (valeur or "").strip() for cle, valeur in ligne.items() if cle}
+                    for ligne in csv.DictReader(fichier) if (ligne.get("date") or "").strip()]
+
+    affiches = lignes(AFFICHES_CSV)
+    prises = {(ligne["date"], ligne.get("reseau")) for ligne in affiches}
+    return [ligne for ligne in lignes(CALENDRIER)
+            if (ligne["date"], ligne.get("reseau") or "bluesky") not in prises] + affiches
 
 
 def lire_calendrier():
@@ -263,11 +325,20 @@ def textes_bluesky(photo, langue, adr, entree=None):
     calendrier, son texte remplace le texte automatique."""
     lien = adr.absolue(adr.chemin(langue, "photo", photo["id"]))
     if texte_ecrit(entree):
-        return texte_ecrit(entree), f"{TEXTES[langue]} {lien}"
+        return texte_ecrit(entree), f"{invitation(photo, langue)} {lien}"
     if langue != "fr":
         return publication(photo, langue, adr, BLUESKY_LONGUEUR)[0], None
     texte = " ".join("#" + t for t in hashtags_communaute(photo)) + "\n\n" + photo["titre"]["fr"]
     return texte, f"{TEXTES['fr']} {lien}"
+
+
+def avant_hashtags(texte, ligne):
+    """Le texte, avec cette ligne avant son paragraphe final de hashtags, s'il en a un."""
+    blocs = texte.split("\n\n")
+    fin = blocs[-1].split()
+    blocs.insert(len(blocs) - 1 if len(blocs) > 1 and fin and all(mot.startswith("#") for mot in fin)
+                 else len(blocs), ligne)
+    return "\n\n".join(blocs)
 
 
 def texte_mastodon(photo, langue, adr, entree=None):
@@ -275,14 +346,8 @@ def texte_mastodon(photo, langue, adr, entree=None):
     avant le paragraphe final de hashtags s'il y en a un ; sinon, le texte automatique."""
     if not texte_ecrit(entree):
         return publication(photo, langue, adr)[0]
-    lien = f'{TEXTES[langue]} {adr.absolue(adr.chemin(langue, "photo", photo["id"]))}'
-    blocs = texte_ecrit(entree).split("\n\n")
-    fin = blocs[-1].split()
-    if len(blocs) > 1 and fin and all(mot.startswith("#") for mot in fin):
-        blocs.insert(len(blocs) - 1, lien)
-    else:
-        blocs.append(lien)
-    return "\n\n".join(blocs)
+    lien = f'{invitation(photo, langue)} {adr.absolue(adr.chemin(langue, "photo", photo["id"]))}'
+    return avant_hashtags(texte_ecrit(entree), lien)
 
 
 def longueur_mastodon(texte):
@@ -316,7 +381,10 @@ IMAGES = {}  # images téléchargées, une seule fois par photo pour Bluesky et 
 
 
 def telecharger_image(photo):
-    """Image JPEG de la photo, servie par Pexels, sous la limite de poids de Bluesky."""
+    """Image JPEG de la photo, servie par Pexels, sous la limite de poids de Bluesky ; ou
+    l'affiche, déjà lue."""
+    if photo.get("affiche"):
+        return photo["octets"]
     if photo["id"] in IMAGES:
         return IMAGES[photo["id"]]
     for largeur in LARGEURS:
@@ -436,11 +504,14 @@ def publier_mastodon(photo, langue, adr, acces, entree=None):
 # ---------------------------------------------------------------- Instagram
 
 
-def image_instagram(photo):
+def image_instagram(photo, adr):
     """Adresse de l'image qu'Instagram télécharge chez Pexels : JPEG imposé par fm=jpg
     (images.pexels.com sert sinon de l'AVIF ou du WebP aux clients qui les acceptent),
     1440 pixels de large, recadrée au centre quand elle sort des proportions permises :
-    en 4:5 pour les photos en hauteur, en 1,91:1 pour les panoramas."""
+    en 4:5 pour les photos en hauteur, en 1,91:1 pour les panoramas. Une affiche est
+    servie telle quelle par le site."""
+    if photo.get("affiche"):
+        return adr.absolue(f'{adr.base}/statique/affiches/{photo["affiche"]}')
     largeur = min(INSTAGRAM_LARGEUR, photo["largeur"])
     adresse = f'{photo["image"]}?auto=compress&cs=tinysrgb&fm=jpg&w={largeur}'
     rapport = photo["largeur"] / photo["hauteur"]
@@ -462,9 +533,12 @@ def lire_legendes():
                 for ligne in csv.DictReader(fichier) if (ligne.get("legende") or "").strip()}
 
 
-def legende_instagram(photo, langue):
+def legende_instagram(photo, langue, entree=None):
     """Légende écrite à l'avance (en français) ou titre, renvoi vers le lien du site dans
-    la biographie, et hashtags."""
+    la biographie, et hashtags. Sous une affiche, le texte de sa ligne d'affiches.csv."""
+    if texte_ecrit(entree):
+        return avant_hashtags(texte_ecrit(entree), f"{invitation(photo, langue)} "
+                              + {"fr": "lien dans la bio.", "en": "link in bio.", "zh": "链接见主页简介。"}[langue])
     texte, tags = (lire_legendes().get(str(photo["id"])) if langue == "fr" else None) or (None, None)
     tags = (tags or hashtags(photo, langue))[:INSTAGRAM_HASHTAGS]
     return f'{texte or photo["titre"][langue]}\n\n{TEXTES_INSTAGRAM[langue]}\n\n' + " ".join("#" + t for t in tags)
@@ -484,9 +558,9 @@ def publier_instagram(photo, langue, adr, acces, entree=None):
     # 1. Le conteneur : Instagram télécharge l'image et la prépare. La documentation
     # conseille d'interroger son état une fois par minute, cinq minutes au plus.
     conteneur = api_instagram("POST", f'{compte["user_id"]}/media', jeton, {
-        "image_url": image_instagram(photo),
-        "caption": legende_instagram(photo, langue),
-        "alt_text": photo["titre"][langue],
+        "image_url": image_instagram(photo, adr),
+        "caption": legende_instagram(photo, langue, entree),
+        "alt_text": texte_alternatif(photo, langue, entree),
     })["id"]
     etat = None
     for attente in (5, 60, 60, 60, 60):
@@ -570,7 +644,7 @@ RESEAUX = {
                 texte_bluesky_essai),
     "mastodon": ("Mastodon", ("MASTODON_INSTANCE", "MASTODON_JETON"), publier_mastodon, texte_mastodon),
     "instagram": ("Instagram", ("INSTAGRAM_JETON",), publier_instagram,
-                  lambda photo, langue, adr, entree=None: legende_instagram(photo, langue)),
+                  lambda photo, langue, adr, entree=None: legende_instagram(photo, langue, entree)),
 }
 
 
@@ -592,15 +666,19 @@ def verifier_calendrier(lignes, photos, journal, jour, delai, adr):
         parues = dict(journal.get(reseau, {}))
         for entree in en_attente:
             if entree["date"] < jour and entree.get("photo") in par_id:
-                parues[entree["photo"]] = {"date": entree["date"]}
+                parues[cle_journal(entree) if entree.get("affiche") else entree["photo"]] = {"date": entree["date"]}
         vues = set()
         for entree in a_venir:
             date, langue = entree["date"], entree.get("langue") or ""
             photo = par_id.get(entree.get("photo", ""))
             texte = texte_ecrit(entree)
             alertes = []
-            if reseau not in RESEAUX_CALENDRIER:
-                alertes.append(f"réseau « {reseau} » inconnu (bluesky ou mastodon)")
+            if reseau not in RESEAUX_CALENDRIER and not (reseau == "instagram" and entree.get("affiche")):
+                alertes.append(f"réseau « {reseau} » inconnu (bluesky ou mastodon, ou instagram pour une affiche)")
+            try:
+                photo = avec_affiche(photo, entree) if photo else None
+            except ValueError as erreur:
+                alertes.append(str(erreur))
             if date in vues:
                 alertes.append("deux lignes pour ce jour")
             vues.add(date)
@@ -608,8 +686,8 @@ def verifier_calendrier(lignes, photos, journal, jour, delai, adr):
                 alertes.append(f"langue « {langue} » inconnue (fr ou en)")
             if not photo:
                 alertes.append(f"photo {entree.get('photo') or '?'} absente du site")
-            elif not rediffusable(parues, photo["id"], date, delai):
-                alertes.append(f"déjà parue le {parues[str(photo['id'])]['date']}, moins de {delai} jours avant")
+            elif not rediffusable(parues, cle_journal(photo), date, delai):
+                alertes.append(f"déjà parue le {parues[cle_journal(photo)]['date']}, moins de {delai} jours avant")
             if not texte:
                 alertes.append("texte vide")
             if len(entree.get("alt", "")) > ALT_LONGUEUR:
@@ -621,12 +699,17 @@ def verifier_calendrier(lignes, photos, journal, jour, delai, adr):
                 longueur = longueur_mastodon(texte_mastodon(photo, langue, adr, entree))
                 if longueur > MASTODON_LONGUEUR:
                     alertes.append(f"message de {longueur} caractères avec le lien, {MASTODON_LONGUEUR} au plus")
+            if reseau == "instagram" and len(re.findall(r"#\w+", texte)) > INSTAGRAM_HASHTAGS:
+                alertes.append(f"plus de {INSTAGRAM_HASHTAGS} hashtags")
             if photo:
-                parues[str(photo["id"])] = {"date": date}
+                parues[cle_journal(photo)] = {"date": date}
             problemes += bool(alertes)
-            titre = photo["titre"]["fr"] if photo else ""
+            titre = (f'affiche {photo["affiche"]}, ' if photo and photo.get("affiche") else "") + (
+                photo["titre"]["fr"] if photo else "")
             print(f"{date}  {langue:2}  {entree.get('photo', ''):>9}  {longueur:>3} car.  {titre[:55]}"
                   + (f"\n                ⚠ {' ; '.join(alertes)}" if alertes else ""))
+        if reseau not in RESEAUX_CALENDRIER:
+            continue  # Instagram : une ligne les jours d'affiche seulement, la file les autres jours
         # Jours oubliés entre le premier et le dernier jour prévus : la file ordinaire et
         # son texte automatique partiraient.
         premier = datetime.fromisoformat(a_venir[0]["date"]).date()
@@ -686,7 +769,7 @@ def main():
     # les laisse de côté jusqu'à leur jour.
     reservees = {}
     for (date, reseau), entree in calendrier.items():
-        if date > jour:
+        if date > jour and not entree.get("affiche"):
             reservees.setdefault(reseau, set()).add(entree.get("photo"))
     echecs = 0
     if args.a_venir:
@@ -732,8 +815,14 @@ def main():
         elif entree and (entree.get("langue") not in build.LANGUES or not texte_ecrit(entree)):
             print(f"{nom} : ligne du calendrier sans langue connue ou sans texte ; file ordinaire.")
             entree, photo = None, None
-        elif entree and not rediffusable(parues, photo["id"], jour, delai):
-            print(f"{nom} : photo {photo['id']} du calendrier déjà parue il y a moins de {delai} jours ; "
+        if entree:
+            try:
+                photo = avec_affiche(photo, entree)
+            except (ValueError, OSError) as erreur:
+                print(f"{nom} : {erreur} ; file ordinaire.")
+                entree, photo = None, None
+        if entree and not rediffusable(parues, cle_journal(photo), jour, delai):
+            print(f"{nom} : {cle_journal(photo)} du calendrier, déjà parue il y a moins de {delai} jours ; "
                   "file ordinaire.")
             entree, photo = None, None
         if entree:
@@ -744,12 +833,12 @@ def main():
             continue
         if args.essai:
             texte = texte_publie(photo, langue_reseau, adr, entree)
-            origine = "calendrier" if entree else ("rediffusion" if str(photo["id"]) in parues else "file ordinaire")
+            origine = ("affiche " + photo["affiche"] if photo.get("affiche") else "calendrier") if entree else ("rediffusion" if str(photo["id"]) in parues else "file ordinaire")
             print(f"--- {nom} ({jour}) : photo {photo['id']} ({photo['vues']} vues, {origine})\n{texte}\n")
-            if cle in RESEAUX_CALENDRIER:
+            if cle in RESEAUX_CALENDRIER or entree:
                 print(f"Texte alternatif de l'image : {texte_alternatif(photo, langue_reseau, entree)}\n")
             if cle == "instagram":
-                print(f"Image téléchargée par Instagram : {image_instagram(photo)}\n")
+                print(f"Image téléchargée par Instagram : {image_instagram(photo, adr)}\n")
             continue
         try:
             lien = publier(photo, langue_reseau, adr, acces, entree)
@@ -757,7 +846,7 @@ def main():
             echecs += 1
             print(f"{nom} : échec de la publication de la photo {photo['id']} : {erreur}")
             continue
-        noter_publication(journal, cle, photo["id"], lien)
+        noter_publication(journal, cle, cle_journal(photo), lien)
         enregistrer_journal(journal)
         print(f"{nom} : photo {photo['id']} publiée, {lien}")
 
