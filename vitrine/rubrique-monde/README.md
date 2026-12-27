@@ -125,3 +125,19 @@ relancer ce programme après l'ajout. Pour compléter un lieu supposé : trouver
 de `DEDUITS` à `ETABLIS`, relancer. La liste de ce qui reste supposé :
 
     grep "(déduit" vitrine/rubrique-monde/donnees/travail-par-parution.csv
+
+## Parutions ajoutées une par une, depuis le 27 décembre 2026
+
+Quand Karl envoie le lien d'un usage : lire la page (crédit, photo, date, sujet), chercher le lieu du
+média (mentions légales, contact, « À propos »), écrire un `ajout.json` au format décrit en tête de
+`sources/outils/ajouter-parution.py`, puis, depuis la racine du dépôt :
+
+    python3 -I vitrine/rubrique-monde/sources/outils/ajouter-parution.py ajout.json
+
+Ajouter le média à `ETABLIS` ou à `DEDUITS` (`lieux-2026-12-23.py`), construire comme plus haut,
+lancer le scénario et montrer l'aperçu à Karl. Le programme donne le numéro USE suivant : le dire à
+Karl, dont le registre tient aussi ces numéros.
+
+- USE-169 (27 décembre 2026) : HTT News, site d'information en anglais ; le banc enneigé de Niort
+  (41205971, photo nouvelle) illustre une neige de Noël dans les Snowy Mountains, en Australie (lieu
+  raconté). La rubrique passe à 64 photos, 164 parutions et 106 médias.

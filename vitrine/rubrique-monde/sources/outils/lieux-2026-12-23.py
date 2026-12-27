@@ -61,6 +61,7 @@ DEDUITS = {
     'Vivre en Géorgie': ('Tbilissi', 'Géorgie', 41.716, 44.783, 'sujet du site'), 'Vivre en Tunisie': ('Tunis', 'Tunisie', 36.806, 10.182, 'sujet du site'),
     'SkyLand': ('Slovénie', 'Slovénie', 46.1, 14.8, 'domaine .si'), 'Yeppa': ('Pays-Bas', 'Pays-Bas', 52.2, 5.3, 'adresse de page en néerlandais (« privacybeleid »)'),
     'Vesper': ('Turquie', 'Turquie', 39.0, 35.2, 'édition turque par défaut'), 'Campervan Atlas': ('Royaume-Uni', 'Royaume-Uni', 52.6, -1.5, 'anglais britannique, Royaume-Uni en tête'),
+    'HTT News': (*US, 'société LLC, publicités et liens marchands américains'),
     'NexaCurrent': (*US, 'anglais américain, entreprises et prix américains'), 'YardUtopia': (*US, 'anglais américain'), 'Yard Utopia': (*US, 'anglais américain'),
     'DualAirFryers': (*US, 'anglais américain, mesures américaines'), 'Solar Post Cap Lights': (*US, 'anglais américain, droit américain cité'),
     'Plutonic Planes': (*US, 'anglais américain, formateurs américains'),

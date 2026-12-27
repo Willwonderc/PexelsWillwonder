@@ -1,7 +1,7 @@
 {
- "_note": "Rubrique « Mes photos utilisées dans le monde », version 4A, mise à jour du 22 décembre 2026. Parutions confirmées (tiers) du registre de traçabilité de Karl : session S36 (paquet du 5 décembre 2026), puis sessions S37 à S55 (classeur du 7 décembre 2026), ajoutées par lots (lots faits : 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 sur 10), puis sessions S56 à S61 (22 décembre 2026), regroupées par photo Pexels. Lieux des médias et titres courts : voir A-VERIFIER.md. « villes » rattache un lieu à son pays ; « positions_pays » place l’étiquette de chaque pays sur le globe. Les images sont servies par Pexels. Lieux précisés le 23 décembre 2026 (lieux-2026-12-23.py) ; « suppose » : lieu déduit de la langue, du domaine ou du sujet du site.",
- "date": "22 décembre 2026",
- "total": 163,
+ "_note": "Rubrique « Mes photos utilisées dans le monde », version 4A, mise à jour du 22 décembre 2026. Parutions confirmées (tiers) du registre de traçabilité de Karl : session S36 (paquet du 5 décembre 2026), puis sessions S37 à S55 (classeur du 7 décembre 2026), ajoutées par lots (lots faits : 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 sur 10), puis sessions S56 à S61 (22 décembre 2026), regroupées par photo Pexels. Lieux des médias et titres courts : voir A-VERIFIER.md. « villes » rattache un lieu à son pays ; « positions_pays » place l’étiquette de chaque pays sur le globe. Les images sont servies par Pexels. Lieux précisés le 23 décembre 2026 (lieux-2026-12-23.py) ; « suppose » : lieu déduit de la langue, du domaine ou du sujet du site. Dernier ajout le 27 décembre 2026 (ajouter-parution.py).",
+ "date": "27 décembre 2026",
+ "total": 164,
  "pays": [
   "Allemagne",
   "Belgique",
@@ -599,6 +599,17 @@
     {
      "usage": "USE-049",
      "photo": "40970962"
+    }
+   ],
+   "lettre": "H"
+  },
+  {
+   "nom": "HTT News",
+   "support": "Site d’information",
+   "parutions": [
+    {
+     "usage": "USE-169",
+     "photo": "41205971"
     }
    ],
    "lettre": "H"
@@ -7171,6 +7182,71 @@
      },
      "raconte": null,
      "langue": "fr"
+    }
+   ]
+  },
+  {
+   "id": "41205971",
+   "libelle": "Banc de bois sous une épaisse couche de neige devant une haie, à Niort",
+   "titre": "Niort",
+   "ratio": 1.5,
+   "vignette": "https://images.pexels.com/photos/41205971/pexels-photo-41205971.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "grande": "https://images.pexels.com/photos/41205971/pexels-photo-41205971.jpeg?auto=compress&cs=tinysrgb&w=1300",
+   "pexels": "https://www.pexels.com/photo/41205971/",
+   "site": "https://photos.karlforterre.fr/photo/41205971/",
+   "origine": {
+    "nom": "Niort",
+    "lat": 46.323,
+    "lon": -0.464,
+    "indice": "titre de la photo"
+   },
+   "palette": [
+    {
+     "c": "#3b81f7",
+     "sur": "#121212",
+     "contraste": 5.06
+    },
+    {
+     "c": "#247a99",
+     "sur": "#ffffff",
+     "contraste": 4.86
+    },
+    {
+     "c": "#4f27a5",
+     "sur": "#ffffff",
+     "contraste": 9.7
+    },
+    {
+     "c": "#76a7f9",
+     "sur": "#121212",
+     "contraste": 7.73
+    }
+   ],
+   "usages": [
+    {
+     "id": "USE-169",
+     "nom": "HTT News",
+     "support": "Site d’information",
+     "texte": "Site d’actualité en anglais. Le banc enneigé de Niort illustre une rare chute de neige en plein été, la veille de Noël, dans les Snowy Mountains, en Australie.",
+     "titre": "Rare Christmas Eve Snow Blankets Australia’s Snowy Mountains",
+     "date": "24 décembre 2026",
+     "url": "https://httnews.com/2026/12/24/rare-christmas-eve-snow-blankets-australia-s-snowy-mountains/",
+     "hote": "httnews.com",
+     "lien": "Lire l’article de HTT News",
+     "lieu": {
+      "nom": "États-Unis",
+      "lat": 39.8,
+      "lon": -98.6,
+      "indice": "société LLC, publicités et liens marchands américains",
+      "suppose": true
+     },
+     "raconte": {
+      "nom": "Snowy Mountains, Australie",
+      "lat": -36.43,
+      "lon": 148.33,
+      "indice": "sujet de l’article"
+     },
+     "langue": "en"
     }
    ]
   }
