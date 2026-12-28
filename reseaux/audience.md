@@ -86,6 +86,11 @@ novembre était sortie le 20 octobre, celle de décembre le 19 novembre). #Lundi
 tenu par @bernieshoot.bsky.social : à partir du 4 janvier 2027, une couleur par mois et un
 angle au choix ; janvier, turquoise et les reflets ; février, corail et le point de vue bas.
 
+**La liste a paru le 27 décembre** (hashtag #Photonuary) : le 28, les 31 messages Bluesky de
+janvier ont été repris, chacun avec une photo qui répond à son thème. Le 4 janvier sert aussi
+#LundiSoleil (turquoise) ; trois affiches changent de jour sur Bluesky seulement, pour tomber
+sur leur thème : Alphabet (11), Lumière du matin (26) et Insolite (28).
+
 ### Mastodon : les messages de Karl, du 25 novembre au 24 décembre
 
 22 messages en anglais, 6 abonnés, tous avec un texte alternatif. Favoris : médiane 3,
