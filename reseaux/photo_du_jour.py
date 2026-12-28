@@ -100,8 +100,9 @@ CALENDRIER = ICI / "calendrier.csv"
 RESEAUX_CALENDRIER = ("bluesky", "mastodon")
 # Affiches (photo et titre composés) : jour et réseau → image servie par le site
 # (vitrine/statique/affiches/, JPEG en 4:5), avec son texte. Une ligne prend la place de celle
-# du calendrier ce jour-là, qui revient si on la retire ; le lien mène toujours à la page de
-# la photo. Instagram, sans calendrier, a ici ses lignes aussi.
+# du calendrier ce jour-là, qui revient si on la retire ; le lien mène à la page de la photo
+# ou, si l'affiche en réunit plusieurs, à la galerie de la colonne « galerie ». Instagram,
+# sans calendrier, a ici ses lignes aussi.
 AFFICHES_CSV = ICI / "affiches.csv"
 AFFICHES = ICI.parent / "vitrine" / "statique" / "affiches"
 # Délai avant qu'une photo revienne sur un même réseau, si site.ini ne dit rien.
@@ -118,6 +119,12 @@ TEXTES_AFFICHE = {
     "fr": "La photo, sans le titre, est libre de droits et gratuite sur Pexels :",
     "en": "The photo, without the title, is royalty-free on Pexels:",
     "zh": "不带标题的原图免版税，可在 Pexels 免费下载：",
+}
+# Et sous une affiche faite de plusieurs photos, dont le lien mène à leur galerie.
+TEXTES_AFFICHE_GALERIE = {
+    "fr": "Les photos, sans le titre, sont libres de droits et gratuites sur Pexels :",
+    "en": "The photos, without the title, are royalty-free on Pexels:",
+    "zh": "不带标题的原图均免版税，可在 Pexels 免费下载：",
 }
 
 # Instagram (API avec connexion Instagram, documentation de Meta vérifiée le 28 septembre
@@ -218,7 +225,8 @@ def dimensions_jpeg(octets):
 def avec_affiche(photo, entree):
     """La photo telle quelle ou, si la ligne du jour nomme une affiche, une copie qui
     porte cette image. L'affiche a sa propre clé dans le journal : la photo, elle, garde son
-    tour dans la file. Erreur si le fichier manque, est trop lourd ou hors format."""
+    tour dans la file. Erreur si le fichier manque, est trop lourd ou hors format, ou si la
+    ligne nomme une galerie que le site n'a pas."""
     nom = (entree or {}).get("affiche")
     if not nom:
         return photo
@@ -231,7 +239,10 @@ def avec_affiche(photo, entree):
         raise ValueError(f"affiche « {nom} » trop lourde : {len(image)} octets, {POIDS_MAX} au plus")
     if not INSTAGRAM_RAPPORT_MIN <= largeur / hauteur <= INSTAGRAM_RAPPORT_MAX or largeur > INSTAGRAM_LARGEUR:
         raise ValueError(f"affiche « {nom} » hors format : {largeur} × {hauteur}, 1440 × 1800 conseillé")
-    return {**photo, "affiche": nom, "octets": image, "largeur": largeur, "hauteur": hauteur}
+    galerie = entree.get("galerie") or None
+    if galerie and not build.lire_ini("galeries.ini").has_section(galerie):
+        raise ValueError(f"galerie « {galerie} » absente de vitrine/galeries.ini")
+    return {**photo, "affiche": nom, "galerie": galerie, "octets": image, "largeur": largeur, "hauteur": hauteur}
 
 
 def cle_journal(photo):
@@ -241,7 +252,14 @@ def cle_journal(photo):
 
 def invitation(photo, langue):
     """Phrase qui précède le lien : la photo seule est sur Pexels, pas l'affiche."""
-    return (TEXTES_AFFICHE if photo.get("affiche") else TEXTES)[langue]
+    return (TEXTES_AFFICHE_GALERIE if photo.get("galerie") else TEXTES_AFFICHE if photo.get("affiche") else TEXTES)[langue]
+
+
+def lien_du_site(photo, langue, adr):
+    """Page où mène la publication : celle de la photo, ou la galerie que nomme l'affiche."""
+    if photo.get("galerie"):
+        return adr.absolue(adr.chemin(langue, "galerie", photo["galerie"]))
+    return adr.absolue(adr.chemin(langue, "photo", photo["id"]))
 
 
 def jours_entre(debut, fin):
@@ -323,7 +341,7 @@ def textes_bluesky(photo, langue, adr, entree=None):
     """Texte de la publication Bluesky et texte de la réponse qui porte le lien : la
     publication elle-même reste celle d'un membre de la communauté, sans lien. Un jour du
     calendrier, son texte remplace le texte automatique."""
-    lien = adr.absolue(adr.chemin(langue, "photo", photo["id"]))
+    lien = lien_du_site(photo, langue, adr)
     if texte_ecrit(entree):
         return texte_ecrit(entree), f"{invitation(photo, langue)} {lien}"
     if langue != "fr":
@@ -346,7 +364,7 @@ def texte_mastodon(photo, langue, adr, entree=None):
     avant le paragraphe final de hashtags s'il y en a un ; sinon, le texte automatique."""
     if not texte_ecrit(entree):
         return publication(photo, langue, adr)[0]
-    lien = f'{invitation(photo, langue)} {adr.absolue(adr.chemin(langue, "photo", photo["id"]))}'
+    lien = f"{invitation(photo, langue)} {lien_du_site(photo, langue, adr)}"
     return avant_hashtags(texte_ecrit(entree), lien)
 
 
@@ -711,9 +729,10 @@ def verifier_calendrier(lignes, photos, journal, jour, delai, adr):
         if reseau not in RESEAUX_CALENDRIER:
             continue  # Instagram : une ligne les jours d'affiche seulement, la file les autres jours
         # Jours oubliés entre le premier et le dernier jour prévus : la file ordinaire et
-        # son texte automatique partiraient.
-        premier = datetime.fromisoformat(a_venir[0]["date"]).date()
-        dernier = datetime.fromisoformat(a_venir[-1]["date"]).date()
+        # son texte automatique partiraient. Une affiche peut être prévue plus loin que le
+        # calendrier, écrit un mois à la fois : elle ne compte pas dans ces bornes.
+        bornes = [entree["date"] for entree in a_venir if not entree.get("affiche")] or [a_venir[0]["date"]]
+        premier, dernier = (datetime.fromisoformat(date).date() for date in (bornes[0], bornes[-1]))
         oublies = [(premier + timedelta(days=n)).isoformat() for n in range((dernier - premier).days + 1)
                    if (premier + timedelta(days=n)).isoformat() not in vues]
         if oublies:
