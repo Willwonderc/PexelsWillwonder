@@ -426,22 +426,27 @@ prendre la place de la photo du jour sur Bluesky, Mastodon et Instagram. Une lig
 `reseaux/affiches.csv` suffit : `date`, `reseau` (`bluesky`, `mastodon` ou `instagram`),
 `photo` (numéro Pexels, pour le lien), `affiche` (nom du fichier), `langue`, `texte`
 (`\n` pour aller à la ligne, hashtags en dernier paragraphe pour Mastodon et Instagram,
-cinq au plus) et `alt`.
+cinq au plus), `alt` et, pour une affiche faite de plusieurs photos, `galerie`.
 
 - L'image est dans `vitrine/statique/affiches/` : JPEG en 4:5 (1440 × 1800), 950 000 octets
   au plus. Le site doit être en ligne avec elle avant le jour prévu : Instagram la
   télécharge à cette adresse.
 - La ligne remplace celle du calendrier ce jour-là ; la supprimer fait revenir la photo
-  prévue. Si l'image manque, la photo ordinaire part à sa place.
+  prévue. Si l'image manque, la photo ordinaire part à sa place. Une affiche peut être
+  prévue plus loin que le calendrier, pour une fête par exemple.
 - Le lien mène à la page de la photo, avec la phrase « La photo, sans le titre, est libre de
-  droits et gratuite sur Pexels ». Une affiche ne va jamais sur Pexels.
+  droits et gratuite sur Pexels ». Si `galerie` nomme une galerie de `vitrine/galeries.ini`
+  (`chats`, `bancs-publics`…), il mène à cette galerie, et la phrase parle « des photos ».
+  Une affiche ne va jamais sur Pexels.
 - Dans le journal, l'affiche a sa propre clé (`affiche-chut`) : la photo garde son tour.
 - Mastodon garde ses règles : ni ville ni monument, donc les chats, le samedi.
 - `python3 reseaux/photo_du_jour.py --calendrier` contrôle aussi les affiches, et
   `--essai --jour 2027-01-16` montre ce qui partirait.
 
 Composer une affiche, ou refaire celles-ci (4:5, A3, ou A3 avec fond perdu pour un
-imprimeur) : `reseaux/affiches/composer.py`, programme de session ; mode d'emploi en tête.
+imprimeur) : `reseaux/affiches/composer.py` pour une photo et un titre, et
+`reseaux/affiches/riso.py` pour les affiches façon impression riso (« Douze chats »,
+« Bancs publics »). Programmes de session ; mode d'emploi en tête.
 
 ### Ce que le programme ne fait jamais
 
@@ -771,7 +776,7 @@ Premières publications : les cinq carrousels RedNote prévus du 28 septembre au
     calendrier.csv       photo, langue et texte de chaque jour sur Bluesky et Mastodon,
                          écrits chaque mois par la skill messages-du-mois
     affiches.csv         jours où une affiche remplace la photo, avec ses textes
-    affiches/            programme qui compose les affiches
+    affiches/            programmes qui composent les affiches
     legendes-instagram.csv
                          légendes Instagram, une par photo, en français
     audience.md          mesures d'audience qui décident de la langue de chaque message
