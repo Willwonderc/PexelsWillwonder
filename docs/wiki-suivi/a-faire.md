@@ -169,6 +169,12 @@ Commons) : rien n'a changé depuis le 16. 36 fichiers, 26 avec leur dossier, les
 attente, aucun fichier menacé ; les 56 placements toujours en ligne (l'image de l'infobox
 « Hôtel de ville de Niort » vient de Wikidata, d'où son absence du texte de l'article).
 
+Point de veille du 28 décembre (neuf pages relues à part, plus lentement, après des refus
+429) : 36 fichiers, 35 avec leur dossier, plus aucun en attente, aucun menacé ; la façade de
+l'hôtel de ville de Niort, publiée seulement sur Commons, reste sans objet. Les 56 placements
+de `vitrine/wikipedia.csv` sont tous toujours en ligne. Aucun courriel de l'équipe depuis
+celui du 22 décembre, qui accordait les quatre dernières photos.
+
 ### 5.1 Dossier 2026092910011941 : réglé
 
 Autorisation du 29 septembre. Les 18 fichiers versés ce jour-là portent
