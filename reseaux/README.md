@@ -439,7 +439,12 @@ cinq au plus), `alt` et, pour une affiche faite de plusieurs photos, `galerie`.
   (`chats`, `bancs-publics`…), il mène à cette galerie, et la phrase parle « des photos ».
   Une affiche ne va jamais sur Pexels.
 - Dans le journal, l'affiche a sa propre clé (`affiche-chut`) : la photo garde son tour.
-- Mastodon garde ses règles : ni ville ni monument, donc les chats, le samedi.
+- Mastodon garde ses règles : ni ville, ni monument, ni phare ; donc les chats, le samedi,
+  la mer et le ciel.
+- Affiches programmées jusqu'en août 2027, chacune à sa date : l'hiver à Niort (Chandeleur),
+  « Estran » (grandes marées de mars), « Il fait sa ronde » (Fête des voisins), « Chausey »
+  (journée de l'océan), « Nocturnes républicains » (14 Juillet), « 12 août 2026 »
+  (l'éclipse, un an après).
 - `python3 reseaux/photo_du_jour.py --calendrier` contrôle aussi les affiches, et
   `--essai --jour 2027-01-16` montre ce qui partirait.
 

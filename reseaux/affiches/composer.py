@@ -18,8 +18,9 @@ from PIL import Image, ImageChops, ImageCms, ImageDraw, ImageFilter
 from playwright.sync_api import sync_playwright
 
 Image.MAX_IMAGE_PIXELS = None
+CHROMIUM = '/opt/pw-browsers/chromium'  # celui des sessions ; ailleurs, celui de Playwright
 DEPOT = Path(__file__).resolve().parents[2]
-KF = 'Photographie de Karl Forterre'
+KF, KFS = 'Photographie de Karl Forterre', 'Photographies de Karl Forterre'
 
 
 class Page:
@@ -31,11 +32,32 @@ class Page:
     def f(self, a3, reseaux):
         return reseaux if self.reseaux else a3
 
-    def photo(self, numero, largeur, fx, fy, y=0, masque='', fichier=None):
-        """Photo de « largeur » mm, de y jusqu'au bas ; (fx, fy) : son point placé au centre du cadre."""
+    def source(self, numero):
+        """La photo d'origine, téléchargée la première fois."""
         source = self.t / f'{numero}.jpg'
         if not source.exists():
             subprocess.run(['curl', '-sf', '-m', '120', '-o', source, f'https://images.pexels.com/photos/{numero}/pexels-photo-{numero}.jpeg'], check=True)
+        return source
+
+    def pose(self, numero, x, y, largeur, cadre=None, fichier=None):
+        """Photo de « largeur » mm, son coin en (x, y), vue dans le cadre (x, y, l, h) ou entière.
+        Un cadre qui touche le bord de la page va jusqu'au fond perdu, la photo un peu agrandie s'il le faut."""
+        source, F = self.source(numero), self.F
+        a, b = Image.open(source).size
+        h = largeur * b / a
+        cx, cy, cl, ch = cadre or (x, y, largeur, h)
+        x0, y0 = cx - F * (cx <= 0), cy - F * (cy <= 0)
+        x1, y1 = cx + cl + F * (cx + cl >= self.L), cy + ch + F * (cy + ch >= self.H)
+        if cadre:
+            mx, my = cx + cl / 2, cy + ch / 2
+            k = max(1, (mx - x0) / (mx - x), (x1 - mx) / (x + largeur - mx), (my - y0) / (my - y), (y1 - my) / (y + h - my))
+            x, y, largeur, h = mx - (mx - x) * k, my - (my - y) * k, largeur * k, h * k
+        return (f'<div class="a" style="left:{x0:.3f}mm;top:{y0:.3f}mm;width:{x1 - x0:.3f}mm;height:{y1 - y0:.3f}mm;overflow:hidden">'
+                f'<img class="a" src="{fichier or source.name}" style="left:{x - x0:.3f}mm;top:{y - y0:.3f}mm;width:{largeur:.3f}mm;height:{h:.3f}mm"></div>')
+
+    def photo(self, numero, largeur, fx, fy, y=0, masque='', fichier=None):
+        """Photo de « largeur » mm, de y jusqu'au bas ; (fx, fy) : son point placé au centre du cadre."""
+        source = self.source(numero)
         a, b = Image.open(source).size
         F, haut, h = self.F, 0 if y else self.F, self.H - y
         w2, h2 = self.L + 2 * F, h + haut + F
@@ -124,7 +146,97 @@ def chut(p):
             f'p{{right:16mm;bottom:{p.f(13, 11)}mm}}h1,p{{color:#2a1d14}}')
 
 
-MODELES = {'niort-brume': niort_brume, 'niort-fleche': niort_fleche, 'les-chiens-aboient': les_chiens_aboient, 'chut': chut}
+def voile(p, corps, degrade):
+    """Un calque de la page entière, fond perdu compris, qui s'efface selon un dégradé."""
+    return (f'<div class="a" style="inset:{-p.F}mm;-webkit-mask-image:{degrade};mask-image:{degrade}">'
+            f'<div class="a" style="left:{p.F}mm;top:{p.F}mm;width:{p.L}mm;height:{p.H}mm">{corps}</div></div>')
+
+
+def niort_hiver(p):
+    """Huit photos de Niort sous le givre et la neige, autour du nom de la ville."""
+    y1, l1, y2, h2, y3 = p.f((7.9, 203.2, 200.1, 88.6, 290.8), (7.5, 172, 177, 78.5, 257.6))
+    corps = p.pose('41023511', (297 - l1) / 2, y1, l1)
+    for y, h, numeros in ((y2, h2, ('41490532', '40970964', '41076613', '41342596')), (y3, 76.65, ('41205971', '40970963', '41345614'))):
+        largeurs = [h * a / b for a, b in (Image.open(p.source(n)).size for n in numeros)]
+        x = (297 - sum(largeurs) - 1.8 * (len(numeros) - 1)) / 2
+        for n, l in zip(numeros, largeurs):
+            corps += p.pose(n, x, y, l)
+            x += l + 1.8
+    return (corps + f'<h1 class="a b">Niort</h1><p class="a l" style="left:8mm">Sous le givre et la neige</p><p class="a l" style="right:8mm">{KFS}</p>',
+            f'body{{background:#fff}}h1{{left:0;width:297mm;top:{p.f(138.8, 117.5)}mm;text-align:center;font-size:{p.f(60.5, 55)}mm;line-height:1.1}}'
+            f'p{{bottom:{p.f(17.7, 10)}mm}}h1,p{{color:#3e4a62}}')
+
+
+def eclipse(p):
+    """Trois phases, la totalité, la date."""
+    def rond(numero, x, y, largeur, cx, cy, plein, bord):
+        return voile(p, p.pose(numero, x, y, largeur), f'radial-gradient(circle at {cx + p.F}mm {cy + p.F}mm,#000 {plein}mm,transparent {bord}mm)')
+    k, d = p.f(1, .86), p.f(0, -14)
+    corps = rond('38995522', 148.5 - 173.6 * k, p.f(205.5, 181.5) - 200.5 * k, 323.9 * k, 148.5, p.f(205.5, 181.5), 76 * k, 137 * k)
+    for numero, x, y, largeur, cx in (('38993391', -8.6, -2.2, 104, 51.5), ('38993497', 95.9, 13.8, 106, 148), ('38993636', 185.8, -4.1, 106, 244.3)):
+        corps += rond(numero, x, y + d, largeur, cx, 61.5 + d, 20, 35.5)
+    return (corps + '<h1 class="a b">12 août 2026</h1><p class="a l" style="left:18mm">Éclipse totale de Soleil,<br>vue de Galice</p>'
+            '<p class="a l" style="right:18mm;text-align:right">Photographies<br>de Karl Forterre</p>',
+            f'body{{background:#0a0906}}h1{{left:0;width:297mm;top:{p.f(335.6, 295)}mm;text-align:center;font-size:34.9mm;line-height:1.2;color:#f8d18e}}'
+            f'p{{bottom:{p.f(17, 11)}mm;color:#c9a565}}')
+
+
+def estran(p):
+    """Une silhouette au milieu du vide."""
+    return (p.pose('34762321', 0, p.f(-25.4, -48), 297, (0, 0, 297, p.H)) + '<h1 class="a k">Estran</h1>'
+            '<p class="a k" style="left:17.5mm">Une personne seule, pieds nus, à marée basse</p><p class="a k" style="right:17.5mm">Karl Forterre</p>',
+            f'h1{{left:15.4mm;top:{p.f(14, 10)}mm;font-size:47mm;font-weight:300;font-stretch:125%;line-height:1;letter-spacing:-.058em}}'
+            f'p{{top:{p.f(66.5, 60)}mm;font-size:{p.f(4.6, 5.4)}mm;font-weight:500;font-stretch:110%}}h1,p{{color:#262d47}}')
+
+
+def chausey(p):
+    """La tour du Loup, seule en mer ; sous la photo, l'eau du premier plan est prolongée, puis s'assombrit."""
+    l, x = p.f(297, 330), p.f(0, -24)
+    h, e = l * 2 / 3, l * .087  # hauteur de la photo, et de la bande d'eau sans la tour ni son reflet
+    source, d = p.source('34894953').name, 'linear-gradient(#000,rgba(0,0,0,.75) 28%,rgba(0,0,0,.3) 65%,transparent)'
+    mer = f'<div class="a" style="left:{-p.F}mm;right:{-p.F}mm;top:{h - .2:.2f}mm;height:{4 * e:.2f}mm;-webkit-mask-image:{d};mask-image:{d}">'
+    for i, (sens, dx, plus) in enumerate((('top:0;transform:scaleY(-1)', 0, 0), ('bottom:0', -40, 60), ('top:0;transform:scaleY(-1)', -40, 60), ('bottom:0', -15, 40))):
+        mer += (f'<div class="a" style="left:0;right:0;top:{i * (e - .05):.2f}mm;height:{e:.2f}mm;overflow:hidden">'
+                f'<img class="a" src="{source}" style="{sens};left:{x + dx}mm;width:{l + plus + 2 * p.F}mm;height:{h}mm"></div>')
+    return (mer + '</div>' + p.pose('34894953', x, 0, l, (0, 0, 297, h)) + '<h1 class="a k">Chausey</h1>'
+            f'<p class="a k" style="left:17.5mm">Le phare du Loup, dans la brume</p><p class="a k" style="right:17.5mm">{KF}</p>',
+            f'body{{background:linear-gradient(#6f8c99 {h + p.F:.1f}mm,#2c4654)}}h1{{left:126.7mm;top:{p.f(29.6, 31)}mm;font-size:32.1mm;font-weight:480;'
+            f'font-stretch:125%;line-height:1;letter-spacing:-.055em;color:#263849}}p{{bottom:{p.f(16, 12)}mm;font-size:{p.f(4.6, 5.4)}mm;font-weight:500;font-stretch:110%;color:#e6edf0}}')
+
+
+def nocturnes(p):
+    """Le ciel rouge d'un 14 Juillet, puis la nuit."""
+    d, F = p.f(0, -32), p.F
+    return (voile(p, p.pose('12956180', -92.2, 16.9 + d, 559.9), f'linear-gradient(transparent {50 + d + F}mm,#000 {p.f(116, 84) + F}mm,#000 {235 + d + F}mm,transparent {268 + d + F}mm)')
+            + '<h1 class="a b">Nocturnes<br>républicains</h1><p class="a l" style="left:18mm">Niort, un soir<br>de 14 Juillet</p>'
+            '<p class="a l" style="right:18mm;text-align:right">Photographie<br>de Karl Forterre</p>',
+            f'body{{background:#030303}}h1{{left:0;width:297mm;top:{p.f(268, 232)}mm;text-align:center;font-size:40mm;line-height:1.035;color:#ee5b3d}}'
+            f'p{{bottom:{p.f(16.5, 11)}mm;color:#c25b45}}')
+
+
+def il_fait_sa_ronde(p):
+    """Le chat géant du quartier ; les plaques des voitures sont floutées."""
+    flou = p.t / 'ronde-plaques.jpg'
+    if not flou.exists():
+        im = Image.open(p.source('10368253')).convert('RGB')
+        for coins in (((1152, 2290), (1238, 2282), (1240, 2302), (1154, 2307)), ((2641, 2127), (2723, 2129), (2726, 2156), (2643, 2156))):
+            z = (min(x for x, _ in coins), min(y for _, y in coins), max(x for x, _ in coins), max(y for _, y in coins))
+            plaque = Image.new('L', im.size, 0)
+            ImageDraw.Draw(plaque).polygon(coins, fill=255)
+            lisse = im.crop(z).resize((3, 1), Image.BOX).resize((z[2] - z[0], z[3] - z[1]), Image.BICUBIC)  # trois taches de couleur
+            im.paste(lisse, z, plaque.crop(z).filter(ImageFilter.GaussianBlur(1)))
+        im.save(flou, quality=95)
+    bas = p.f(351.6, 304)
+    k = bas / 351.6
+    return (p.pose('10368253', p.f(-145.4, -115.4), -3.9 * k, 489.8 * k, (0, 0, 297, bas), flou.name)
+            + f'<div class="a" style="left:{-p.F}mm;right:{-p.F}mm;top:{bas}mm;bottom:{-p.F}mm;background:#14181d"></div><h1 class="a k">IL FAIT SA RONDE</h1>'
+            f'<p class="a k" style="left:15mm">Vu au ras du bitume</p><p class="a k" style="right:15mm">{KF}</p>',
+            f'h1{{left:0;width:297mm;top:{bas + p.f(5, 3)}mm;text-align:center;white-space:nowrap;font-size:47mm;font-weight:800;font-stretch:62%;line-height:1;'
+            f'letter-spacing:-.012em;color:#f5efe8}}p{{bottom:{p.f(10, 8)}mm;font-size:{p.f(4.8, 5.6)}mm;font-weight:450;font-stretch:108%;color:#b0b5bb}}')
+
+
+MODELES = {'niort-brume': niort_brume, 'niort-fleche': niort_fleche, 'les-chiens-aboient': les_chiens_aboient, 'chut': chut,
+           'niort-hiver': niort_hiver, 'eclipse': eclipse, 'estran': estran, 'chausey': chausey, 'nocturnes': nocturnes, 'il-fait-sa-ronde': il_fait_sa_ronde}
 
 
 def main(travail, format_='reseaux', seule=None):
@@ -132,7 +244,7 @@ def main(travail, format_='reseaux', seule=None):
     t.mkdir(parents=True, exist_ok=True)
     srgb = ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()
     with sync_playwright() as pw:
-        navigateur = pw.chromium.launch()
+        navigateur = pw.chromium.launch(executable_path=CHROMIUM if Path(CHROMIUM).exists() else None)
         for nom, modele in MODELES.items():
             if seule and nom != seule:
                 continue
