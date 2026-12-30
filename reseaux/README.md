@@ -311,7 +311,7 @@ Ouvrez la tâche, puis l'étape en rouge : le message indique le réseau et l'er
 |---|---|
 | `erreur 400` et `"code": 190` (*Invalid OAuth access token*, *Session has expired*) | Jeton expiré ou révoqué : refaites l'étape 5.6 et remplacez le secret `INSTAGRAM_JETON` (**Update secret**). |
 | `"code": 10` ou `permission` | L'autorisation de publier manque : refaites l'étape 5.4, puis 5.6 (nouveau jeton). |
-| `image non préparée par Instagram` (*Media download has failed*, 2207052, 9004) | Instagram n'a pas pu télécharger l'image chez Pexels : la même photo sera retentée le lendemain. Si cela se répète, signalez-le dans une session Claude. |
+| `image non préparée par Instagram` (*Media download has failed*, 2207052, 9004) | Instagram n'a pas pu télécharger l'image, même après trois nouveaux essais à une minute d'écart : la même photo sera retentée au passage suivant, le jour même ou le lendemain. Si cela se répète deux jours de suite, signalez-le dans une session Claude. |
 | `secret JETON_GITHUB absent` ou `ne donne pas accès aux secrets` | Refaites l'étape 5.7 : dépôt PexelsWillwonder, droit **Secrets** en **Read and write**. |
 | `jeton non renouvelé` | Jeton créé depuis moins de 24 heures (réessayez le lendemain) ou déjà expiré (étape 5.6). |
 
