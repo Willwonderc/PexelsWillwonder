@@ -335,15 +335,15 @@
     "depuis": "2026-12-05",
     "etat": "visible",
     "impressions": 58,
-    "moyenne": 25.8,
-    "semaine": "2026-12-14"
+    "moyenne": 37.2,
+    "semaine": "2026-12-21"
    },
    "photos.karlforterre.fr": {
-    "depuis": "2026-12-16",
-    "etat": "absent",
-    "impressions": 0,
+    "depuis": "2026-12-30",
+    "etat": "visible",
+    "impressions": 1,
     "moyenne": 0.2,
-    "semaine": "2026-12-14"
+    "semaine": "2026-12-21"
    }
   },
   "google": {
@@ -583,9 +583,14 @@
      },
      "2026-12-21": {
       "clics": 0,
-      "complete": false,
+      "complete": true,
+      "hors_marque": [0, 0],
       "impressions": 2,
-      "position": 11.0
+      "pages": [
+       ["/zh/", 0, 2, 11]
+      ],
+      "position": 11.0,
+      "recherches": []
      },
      "2026-12-28": {
       "clics": 0,
@@ -901,15 +906,35 @@
      },
      "2026-12-21": {
       "clics": 0,
-      "complete": false,
+      "complete": true,
+      "hors_marque": [6, 6],
       "impressions": 58,
-      "position": 7.7
+      "pages": [
+       ["/livres/histoire-du-petit-theo.pdf", 0, 25, 7.8],
+       ["/memoire/metaphores/", 0, 18, 6.9],
+       ["/memoire/", 0, 4, 11.2],
+       ["/en/", 0, 3, 10],
+       ["/memoire/bibliographie/", 0, 2, 5.5],
+       ["/", 0, 1, 1],
+       ["/livres/darshan.epub", 0, 1, 10],
+       ["/memoire/introduction/", 0, 1, 7],
+       ["/memoire/remerciements/", 0, 1, 6],
+       ["/memoire/sitographie/", 0, 1, 8],
+       ["/zh/", 0, 1, 8]
+      ],
+      "position": 7.7,
+      "recherches": [
+       ["métaphores exemple", 0, 3, 6],
+       ["auctorial", 0, 1, 28],
+       ["métaphore connue", 0, 1, 22],
+       ["métaphore célèbre", 0, 1, 7]
+      ]
      },
      "2026-12-28": {
       "clics": 0,
       "complete": false,
-      "impressions": 18,
-      "position": 11.6
+      "impressions": 20,
+      "position": 11.2
      }
     }
    },
@@ -1233,7 +1258,7 @@
      },
      "2026-12-21": {
       "clics": 0,
-      "complete": false,
+      "complete": true,
       "impressions": 0,
       "position": null
      },
@@ -1607,9 +1632,14 @@
      },
      "2026-12-21": {
       "clics": 0,
-      "complete": false,
+      "complete": true,
+      "hors_marque": [0, 0],
       "impressions": 1,
-      "position": 6.0
+      "pages": [
+       ["/en/photo/34894968/", 0, 1, 6]
+      ],
+      "position": 6.0,
+      "recherches": []
      },
      "2026-12-28": {
       "clics": 0,
@@ -1628,7 +1658,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-12-27T03:38:26Z",
     "indexee": true,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=UPLJsn9ex6p0C_lfxP0KaA&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=7cXGtI-Cp8EtxWxLhJZKtw&utm_medium=link&utm_source=api",
     "verdict": "PASS"
    },
    "https://karlforterre.fr/en/memoire/": {
@@ -1638,7 +1668,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-12-11T08:48:31Z",
     "indexee": true,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=2sWgOMia6vlJYHfjGs3l0w&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=8ot8y3SEme0tUoUR9qjAMg&utm_medium=link&utm_source=api",
     "verdict": "PASS"
    },
    "https://karlforterre.fr/memoire/": {
@@ -1648,7 +1678,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-12-22T22:25:07Z",
     "indexee": true,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=Dvcv30Iq2H0DowZQc1Zxsw&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=IBb_XkqehkOiBEqNCyDUyw&utm_medium=link&utm_source=api",
     "verdict": "PASS"
    },
    "https://photos.karlforterre.fr/": {
@@ -1658,7 +1688,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-12-29T04:53:37Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=kj1iPQ-mhNd4nCswNFvgKA&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=9vHhG2Hy1PXi-BsBFFAYFQ&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/galeries/": {
@@ -1668,7 +1698,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-10T03:56:43Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=Fy9DUfwmwgxKrew4rrHiPg&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=Hrx2SxVx9qZ_33FXOoTiIQ&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/galeries/niort/": {
@@ -1678,7 +1708,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-10T21:22:31Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=m46QID2thJY4xIyUAtwNKw&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=Duc0dsq_30w3Twc1ZubNeQ&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/photo/39423921/": {
@@ -1688,7 +1718,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-10-25T20:55:14Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=1dN0fYh5xDdtZGTKXSJrfA&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=g7kCgEzt5CTxGuOCe3B49g&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    },
    "https://photos.karlforterre.fr/series/jardins-villandry/": {
@@ -1698,7 +1728,7 @@
     "depuis": "2026-12-05",
     "exploration": "2026-11-11T20:59:43Z",
     "indexee": false,
-    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=VJfq_pcy7aCsYO7jOCXgtw&utm_medium=link&utm_source=api",
+    "lien": "https://search.google.com/search-console/inspect?resource_id=sc-domain:karlforterre.fr&id=tvf3UaKvM3jKA6kloXKRjg&utm_medium=link&utm_source=api",
     "verdict": "NEUTRAL"
    }
   }
