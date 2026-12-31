@@ -428,6 +428,11 @@ prendre la place de la photo du jour sur Bluesky, Mastodon et Instagram. Une lig
 (`\n` pour aller à la ligne, hashtags en dernier paragraphe pour Mastodon et Instagram,
 cinq au plus), `alt` et, pour une affiche faite de plusieurs photos, `galerie`.
 
+- **Rien ne part sans validation** (règle de Karl, 31 décembre 2026) : chaque affiche passe
+  d'abord par un cycle d'amélioration avec ALFRED en poste, puis Karl la valide. Une ligne
+  de `reseaux/affiches-validees.csv` l'atteste : `affiche` (nom du fichier), `validee_le`
+  (AAAA-MM-JJ) et `note`. Sans elle, l'affiche attend, et la publication ordinaire part à
+  sa place. Marche à suivre : `reseaux/affiches/cycle-amelioration.md`.
 - L'image est dans `vitrine/statique/affiches/` : JPEG en 4:5 (1440 × 1800), 950 000 octets
   au plus. Le site doit être en ligne avec elle avant le jour prévu : Instagram la
   télécharge à cette adresse.
@@ -445,8 +450,8 @@ cinq au plus), `alt` et, pour une affiche faite de plusieurs photos, `galerie`.
   « Estran » (grandes marées de mars), « Il fait sa ronde » (Fête des voisins), « Chausey »
   (journée de l'océan), « Nocturnes républicains » (14 Juillet), « 12 août 2026 »
   (l'éclipse, un an après).
-- `python3 reseaux/photo_du_jour.py --calendrier` contrôle aussi les affiches, et
-  `--essai --jour 2027-01-16` montre ce qui partirait.
+- `python3 reseaux/photo_du_jour.py --calendrier` contrôle aussi les affiches et liste
+  celles qui attendent ; `--essai --jour 2027-01-16` montre ce qui partirait.
 
 Composer une affiche, ou refaire celles-ci (4:5, A3, ou A3 avec fond perdu pour un
 imprimeur) : `reseaux/affiches/composer.py` pour une photo et un titre, et

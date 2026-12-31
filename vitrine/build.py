@@ -154,11 +154,13 @@ TEXTES = {
         "distinction": "Distinction",
         "usages_galerie": "Utilisées dans des projets",
         "usages_ligne": "Utilisées sur {sites}",
-        "usages_intro": "Pexels m'a signalé ces usages de mes photos. Ce n'est qu'une petite partie : "
-                        "Pexels ne signale pas chaque téléchargement.",
+        "usages_intro": "Quelques-uns des sites qui ont utilisé mes photos, signalés par Pexels ou "
+                        "retrouvés en ligne.",
+        "usages_autres": "Voir tous les autres usages",
         "usage_par": "Utilisée par {qui}{date}.",
         "campagne": "la campagne « {nom} »",
         "usage_photo": "Utilisée sur {sites}, d'après Pexels{date}.",
+        "usage_site": "Utilisée sur {sites}{date}.",
         "reprises_peu": "Reprise par {qui}.",
         "reprises_fois": "Reprise {p}\u00a0fois, par {qui}.",
         "reprises_beaucoup": "Reprise {p}\u00a0fois par {n}\u00a0médias, dont {qui}.",
@@ -276,11 +278,13 @@ TEXTES = {
         "distinction": "Distinction",
         "usages_galerie": "Used in projects",
         "usages_ligne": "Used on {sites}",
-        "usages_intro": "Pexels notified me of these uses of my photos. This is only a small part: "
-                        "Pexels does not report every download.",
+        "usages_intro": "Some of the websites that have used my photos, reported by Pexels or found "
+                        "online.",
+        "usages_autres": "See all the other uses (in French)",
         "usage_par": "Used by {qui}{date}.",
         "campagne": "the “{nom}” campaign",
         "usage_photo": "Used on {sites}, according to Pexels{date}.",
+        "usage_site": "Used on {sites}{date}.",
         "reprises_peu": "Republished by {qui}.",
         "reprises_fois": "Republished {p}\u00a0times, by {qui}.",
         "reprises_beaucoup": "Republished {p}\u00a0times by {n}\u00a0media outlets, including {qui}.",
@@ -394,10 +398,12 @@ TEXTES = {
         "distinction": "荣誉",
         "usages_galerie": "项目中使用的照片",
         "usages_ligne": "曾被 {sites} 使用",
-        "usages_intro": "Pexels 通知了我以下这些照片的使用情况。这只是其中一小部分：Pexels 并不通报每一次下载。",
+        "usages_intro": "使用过我照片的部分网站：有的由 Pexels 通知，有的是在网上找到的。",
+        "usages_autres": "查看其他所有使用情况（法语）",
         "usage_par": "这张照片曾被{qui}使用{date}。",
         "campagne": "“{nom}”竞选活动",
         "usage_photo": "据 Pexels 通知，这张照片曾被 {sites} 使用{date}。",
+        "usage_site": "这张照片曾被 {sites} 使用{date}。",
         "reprises_peu": "这张照片曾被 {qui} 转载。",
         "reprises_fois": "这张照片曾被 {qui} 转载 {p} 次。",
         "reprises_beaucoup": "这张照片曾被 {n} 家媒体转载 {p} 次，包括 {qui}。",
@@ -569,11 +575,13 @@ def lire_ini(nom):
     return conf
 
 
-def lire_usages():
+def lire_usages(fichier="usages.csv"):
     """Usages de photos par d'autres sites (usages.csv), tels que Pexels les signale :
-    {numéro: [{"site", "type", "page", "date"}]}, dans l'ordre du fichier. Type « site » : un
-    site web (« utilisée sur … ») ; « campagne » : une campagne (« utilisée par … »)."""
-    chemin = ICI / "usages.csv"
+    {numéro: [{"site", "type", "page", "date", "pexels"}]}, dans l'ordre du fichier. Type
+    « site » : un site web (« utilisée sur … ») ; « campagne » : une campagne (« utilisée
+    par … »). « pexels » : signalé par Pexels, et non retrouvé en ligne. Même format pour
+    usages-en-avant.csv, le choix que montre la page des photos utilisées."""
+    chemin = ICI / fichier
     usages = {}
     for ligne in lire_csv(chemin) if chemin.exists() else []:
         numero, site = (ligne.get("photo") or "").strip(), (ligne.get("site") or "").strip()
@@ -581,7 +589,8 @@ def lire_usages():
             usages.setdefault(int(numero), []).append({
                 "site": site, "type": (ligne.get("type") or "").strip().lower() or "site",
                 "page": (ligne.get("page") or "").strip(),
-                "date": (ligne.get("signale_le") or "").strip()})
+                "date": (ligne.get("signale_le") or "").strip(),
+                "pexels": "Pexels" in (ligne.get("source") or "")})
     return usages
 
 
@@ -1428,12 +1437,13 @@ def designation(usage, langue):
 def phrases_usages(usages, langue):
     """« Utilisée sur CNN.com …, d'après Pexels (janvier 2026). » et « Utilisée par … »."""
     t = TEXTES[langue]
-    sites = [u for u in usages if u["type"] == "site"]
     autres = [u for u in usages if u["type"] != "site"]
     phrases = []
-    if sites:
-        phrases.append(t["usage_photo"].format(sites=enumeration([designation(u, langue) for u in sites], langue),
-                                               date=date_usages(sites, langue)))
+    for cle, pexels in (("usage_photo", True), ("usage_site", False)):
+        sites = [u for u in usages if u["type"] == "site" and u["pexels"] == pexels]
+        if sites:
+            phrases.append(t[cle].format(sites=enumeration([designation(u, langue) for u in sites], langue),
+                                         date=date_usages(sites, langue)))
     if autres:
         phrases.append(t["usage_par"].format(qui=enumeration([designation(u, langue) for u in autres], langue),
                                              date=date_usages(autres, langue)))
@@ -2349,7 +2359,8 @@ def index_usages(g, par_id, langue):
             + "</span></a></li>"
         )
     n = len(utilisees)
-    suite = t["voir_usages"].format(n=n) if n > 1 else t["voir_usage"]
+    choix = len([i for i in g.usages_en_avant if i in par_id])
+    suite = t["voir_usages"].format(n=choix) if choix > 1 else t["voir_usage"]
     return (
         '<section class="index-usages" aria-labelledby="titre-usages"><div class="enveloppe">'
         f'<div class="index-tete"><h2 class="surtitre" id="titre-usages">{e(t["usages_galerie"])}</h2>'
@@ -2404,13 +2415,24 @@ def accrochee(p, usages, rang, langue):
     )
 
 
+def bouton_autres_usages(g, langue):
+    """« Voir tous les autres usages » : ouvre la rubrique « Mes photos utilisées dans le
+    monde » (#monde), sur la page française des galeries, la seule à l'avoir."""
+    if not rubrique_monde("fr"):
+        return ""
+    ailleurs = "" if langue == "fr" else ' hreflang="fr"'
+    return (f'<p class="salle-suite"><a class="bouton" href="{g.adr.chemin("fr", "galeries")}#monde"{ailleurs}>'
+            f'{e(TEXTES[langue]["usages_autres"])}</a></p>')
+
+
 def page_usages(g, par_id, series, langue):
     """Page des photos utilisées dans des projets, présentée comme une exposition : à
     l'ouverture, les photos accrochées côte à côte sur un mur noir, chacune menant à sa
-    salle ; puis une photo par écran, entière, avec son cartel."""
+    salle ; puis une photo par écran, entière, avec son cartel. Les photos et leur ordre
+    viennent de usages-en-avant.csv ; un bouton mène à toutes les autres parutions."""
     adr = g.adr
     t = TEXTES[langue]
-    utilisees = [(par_id[i], u) for i, u in g.usages.items() if i in par_id]
+    utilisees = [(par_id[i], u) for i, u in g.usages_en_avant.items() if i in par_id]
     if not utilisees:
         return
     chemins = {l: adr.chemin(l, "galerie", CLE_USAGES) for l in LANGUES}
@@ -2423,9 +2445,10 @@ def page_usages(g, par_id, series, langue):
         f'<section class="salle-ouverture">{ariane}<h1>{e(titre)}</h1>'
         f'<div class="accrochage">{mur}</div>'
         f'<p class="accroche">{e(t["usages_intro"])} <span class="nombre">{nombre_photos(len(photos), langue)}</span></p>'
-        "</section>"
+        + bouton_autres_usages(g, langue)
+        + "</section>"
         + "".join(salle(p, u, rang, len(utilisees), langue, adr) for rang, (p, u) in enumerate(utilisees, 1))
-        + f'<div class="enveloppe">{rappel(g, langue, usages=False)}</div>'
+        + f'<div class="enveloppe">{bouton_autres_usages(g, langue)}{rappel(g, langue, usages=False)}</div>'
     )
     auteur = personne(g, langue)
     reference = {"@id": auteur["@id"]} if "@id" in auteur else auteur
@@ -5861,6 +5884,7 @@ def main():
     g.image_partage = (selection or photos or [None])[0]
     publiees = {p["id"] for p in photos}
     g.usages = {i: u for i, u in lire_usages().items() if i in publiees}
+    g.usages_en_avant = {i: u for i, u in lire_usages("usages-en-avant.csv").items() if i in publiees} or g.usages
     g.reprises = {i: r for i, r in lire_reprises().items() if i in publiees}
     wikipedia = lire_wikipedia()
     for w in wikipedia:

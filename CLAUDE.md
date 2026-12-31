@@ -154,7 +154,10 @@ GitHub. Plan complet : `docs/plan.md` ; feuille de route du site et de la promot
   certains jours, une ligne de `reseaux/affiches.csv` remplace la photo du jour sur Bluesky,
   Mastodon et Instagram ; images en 4:5 dans `vitrine/statique/affiches/`, composées par
   `reseaux/affiches/composer.py` et, façon impression riso, `riso.py` (aussi en A3). Une idée
-  par affiche, peu de photos ; jamais sur Pexels. Mode d'emploi : `reseaux/README.md`, « Certains jours, une affiche ».
+  par affiche, peu de photos ; jamais sur Pexels. Règle de Karl (31 décembre 2026) : aucune affiche n'est
+  diffusée (réseaux, site) avant son cycle d'amélioration avec ALFRED en poste et la validation de Karl,
+  notée dans `reseaux/affiches-validees.csv` ; sans cette ligne, la photo du jour ordinaire part à sa place
+  (`reseaux/affiches/cycle-amelioration.md`). Mode d'emploi : `reseaux/README.md`, « Certains jours, une affiche ».
 - RedNote (小红书) : carrousels préparés en session, envoyés par courriel et déposés dans
   `reseaux/publications/` pour Telepex (voir plus bas), publiés à la main par Karl sur le
   compte « Soviet Croissant » (rednote ID 26225410141) ; récit de photographe français,
@@ -243,7 +246,9 @@ GitHub. Plan complet : `docs/plan.md` ; feuille de route du site et de la promot
 - Usages par des tiers : `vitrine/usages.csv` (sites signalés par Pexels : CNN.com,
   NYTimes.com, Cambridge.org, Dictionary.com, TheFreeDictionary.com ; et la campagne
   « Niort à Gauche », type `campagne`) : page dédiée « Utilisées dans des projets »
-  (`/galeries/photos-utilisees/`), présentée comme une exposition (les photos accrochées
+  (`/galeries/photos-utilisees/`), dont les photos et l'ordre viennent de
+  `vitrine/usages-en-avant.csv` (les usages les plus marquants, choix validé par Karl le
+  31 décembre 2026 ; un bouton mène au globe, `/galeries/#monde`, pour tous les autres), présentée comme une exposition (les photos accrochées
   côte à côte à l'ouverture, puis une photo par écran, avec son cartel), et annoncée en
   tête de la page des galeries par un index des noms en très grand, une bande par photo
   où défilent comme au générique les sites qui l'ont utilisée (la photo au survol) ;

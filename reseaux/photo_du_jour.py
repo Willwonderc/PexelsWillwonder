@@ -10,7 +10,7 @@ long délai (réglage rediffusion_jours de site.ini).
 
 Les textes sont écrits à l'avance, dans le style de Karl (reseaux/style-karl.md), par la
 session programmée du 26 de chaque mois (skill .claude/skills/messages-du-mois/) :
-  - reseaux/affiches.csv, pour les trois réseaux : certains jours, une affiche (photo et
+  - reseaux/affiches.csv, pour les trois réseaux : certains jours, une affiche validée (photo et
     titre composés) à la place de la photo, avec son texte ;
   - reseaux/calendrier.csv, pour Bluesky et Mastodon : chaque jour, la photo, la langue
     choisie selon l'audience (français ou anglais) et le texte. Sur Bluesky, le lien part
@@ -105,6 +105,10 @@ RESEAUX_CALENDRIER = ("bluesky", "mastodon")
 # sans calendrier, a ici ses lignes aussi.
 AFFICHES_CSV = ICI / "affiches.csv"
 AFFICHES = ICI.parent / "vitrine" / "statique" / "affiches"
+# Règle de Karl (31 décembre 2026) : aucune affiche ne part avant son cycle d'amélioration et sa
+# validation. Celles qu'il a validées sont ici, une par ligne ; sans ligne, l'affiche attend et la
+# publication ordinaire part à sa place (reseaux/affiches/cycle-amelioration.md).
+AFFICHES_VALIDEES = ICI / "affiches-validees.csv"
 # Délai avant qu'une photo revienne sur un même réseau, si site.ini ne dit rien.
 REDIFFUSION_JOURS = 180
 
@@ -300,19 +304,31 @@ def noter_publication(journal, cle, photo_id, lien):
     reseau[str(photo_id)] = entree
 
 
+def lire_lignes(chemin, cle_utile="date"):
+    """Lignes d'un tableau CSV dont la colonne « cle_utile » est remplie."""
+    if not chemin.exists():
+        return []
+    with chemin.open(encoding="utf-8", newline="") as fichier:
+        return [{cle: (valeur or "").strip() for cle, valeur in ligne.items() if cle}
+                for ligne in csv.DictReader(fichier) if (ligne.get(cle_utile) or "").strip()]
+
+
+def lignes_affiches():
+    """Lignes d'affiches.csv, en deux listes : les affiches que Karl a validées, qui peuvent
+    partir, et celles qui attendent encore sa validation, datée dans affiches-validees.csv."""
+    validees = {ligne["affiche"] for ligne in lire_lignes(AFFICHES_VALIDEES, "affiche") if ligne.get("validee_le")}
+    pretes, attente = [], []
+    for ligne in lire_lignes(AFFICHES_CSV):
+        (pretes if ligne.get("affiche") in validees else attente).append(ligne)
+    return pretes, attente
+
+
 def lignes_calendrier():
     """Lignes du calendrier : date (AAAA-MM-JJ), reseau, photo, langue, theme, texte, alt ;
-    celles des affiches (colonne affiche en plus) remplacent celles du même jour."""
-    def lignes(chemin):
-        if not chemin.exists():
-            return []
-        with chemin.open(encoding="utf-8", newline="") as fichier:
-            return [{cle: (valeur or "").strip() for cle, valeur in ligne.items() if cle}
-                    for ligne in csv.DictReader(fichier) if (ligne.get("date") or "").strip()]
-
-    affiches = lignes(AFFICHES_CSV)
+    celles des affiches validées (colonne affiche en plus) remplacent celles du même jour."""
+    affiches, _ = lignes_affiches()
     prises = {(ligne["date"], ligne.get("reseau")) for ligne in affiches}
-    return [ligne for ligne in lignes(CALENDRIER)
+    return [ligne for ligne in lire_lignes(CALENDRIER)
             if (ligne["date"], ligne.get("reseau") or "bluesky") not in prises] + affiches
 
 
@@ -805,6 +821,12 @@ def main():
     journal = charger_journal()
     calendrier = lire_calendrier()
     if args.calendrier:
+        attente = [ligne for ligne in lignes_affiches()[1] if ligne["date"] >= jour]
+        if attente:
+            print(f"--- {len(attente)} publication(s) d'affiches en attente de la validation de Karl ; "
+                  "la publication ordinaire part à leur place")
+            for ligne in sorted(attente, key=lambda ligne: ligne["date"]):
+                print(f'{ligne["date"]}  {ligne.get("reseau", ""):9}  {ligne.get("affiche", "")}')
         sys.exit(1 if verifier_calendrier(lignes_calendrier(), photos, journal, jour, delai, adr) else 0)
     # Photos que le calendrier réserve pour plus tard, réseau par réseau : la file ordinaire
     # les laisse de côté jusqu'à leur jour.
