@@ -332,11 +332,21 @@ courriel ou sur votre page de statistiques
 - `signale_le` : date du signalement (AAAA-MM-JJ) ;
 - `source` : d'où vient l'information.
 
+`usages-en-avant.csv`, aux mêmes colonnes, choisit les photos de la page « Utilisées dans
+des projets » et leur ordre : les usages les plus marquants, signalés par Pexels ou retrouvés
+en ligne (registre de `rubrique-monde/`). Pour en ajouter un, en retirer un ou changer
+l'ordre, modifiez ses lignes : l'ordre du fichier est celui de la page. La mention « d'après
+Pexels » n'apparaît que si la colonne `source` contient le mot « Pexels » ; pour les autres,
+`page` donne le lien de l'article. Un nombre pair de photos remplit bien le mur au
+téléphone. Le bouton « Voir tous les autres usages » ouvre le globe « Mes photos utilisées
+dans le monde » (`/galeries/#monde`), qui les montre tous. Si ce fichier manque, la page
+reprend `usages.csv`.
+
 Ces photos ont leur page, « Utilisées dans des projets » (`/galeries/photos-utilisees/`),
 présentée comme une exposition sur fond noir : à l'ouverture, les photos accrochées côte
 à côte, chacune avec son petit cartel ; puis une photo par écran, entière, avec son
-cartel (les noms des sites en grand, le titre de la photo, ses usages d'après Pexels et
-le mois du signalement). La page des galeries s'ouvre sur l'index de ces usages : une
+cartel (les noms des sites en grand, le titre de la photo, ses usages et le mois du
+signalement ou de la parution). La page des galeries s'ouvre sur l'index de ces usages : une
 bande par photo, avec le nom du site ou de la campagne en très grand. Quand plusieurs ont
 utilisé la même photo, leurs noms défilent sur sa bande comme au générique : le nom sort
 par le haut de sa ligne, puis le suivant y monte (sans JavaScript, ou si l'appareil
@@ -415,7 +425,8 @@ de nuit le complète et l'enregistre, comme les fiches Pexels. Règles et régla
 - `donnees/fiches.json` : les fiches lues sur Pexels, tenues à jour automatiquement.
 - `questions.ini` : les questions fréquentes, en trois langues.
 - `usages.csv` et `wikipedia.csv` : les usages de vos photos signalés par Pexels, et vos
-  photos dans Wikipédia.
+  photos dans Wikipédia ; `usages-en-avant.csv` : les usages montrés sur la page
+  « Utilisées dans des projets ».
 - `donnees/parutions.json` : le journal des parutions Pinterest, tenu par la tâche de nuit
   (`build.py --enregistrer-parutions`). Un essai de `build.py` sans cette option ne le
   modifie pas.

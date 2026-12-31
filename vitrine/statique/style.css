@@ -877,6 +877,13 @@ html.v-ouverte { overflow: hidden; }
   text-decoration: none;
   animation: accrochage .9s cubic-bezier(.2, .7, .2, 1) calc(.15s + var(--i, 0) * .1s) backwards;
 }
+/* Au-delà de six photos, deux rangées, toutes les photos à la même hauteur. */
+@media (min-width: 641px) {
+  .accrochage:has(> :nth-child(7)) { --h: min(17vh, 13vw); gap: clamp(16px, 2.6vh, 28px) 22px; width: auto; max-width: calc(var(--h) * 6.3 + 66px); }
+  .accrochage:has(> :nth-child(7)) .accrochee { flex: 0 0 auto; width: calc(var(--r) * var(--h)); }
+  .salle-ouverture:has(.accrochee:nth-child(7)) { padding: clamp(84px, 11vh, 130px) var(--marge) clamp(24px, 3.4vh, 60px); }
+  .salle-ouverture:has(.accrochee:nth-child(7)) .accroche { max-width: 56rem; margin-top: clamp(18px, 3.4vh, 40px); }
+}
 .accrochee img {
   width: 100%;
   height: auto;
@@ -892,6 +899,8 @@ html.v-ouverte { overflow: hidden; }
 .accrochee-date { color: var(--doux); }
 .accrochee:hover .accrochee-noms { color: #fff; }
 .salle-ouverture .accroche { margin: clamp(26px, 4.4vh, 44px) auto 0; max-width: 40rem; font-size: clamp(15px, 1.3vw, 17px); color: rgba(242, 242, 242, .7); }
+.salle-suite { margin: clamp(22px, 3.6vh, 36px) 0 0; text-align: center; }
+.enveloppe > .salle-suite { margin: clamp(56px, 10vh, 110px) 0; }
 @keyframes accrochage { from { opacity: 0; transform: translateY(18px); } }
 
 .salle {
