@@ -137,6 +137,11 @@ INSTAGRAM_LARGEUR = 1440
 INSTAGRAM_RAPPORT_MIN = 4 / 5
 INSTAGRAM_RAPPORT_MAX = 1.91
 INSTAGRAM_HASHTAGS = 5
+# Il arrive qu'Instagram ne parvienne pas à télécharger une image pourtant bonne (erreur
+# 9004, sous-code 2207052 ; le 30 décembre 2026, par exemple) : attendre une minute, puis
+# redemander, trois fois au plus.
+INSTAGRAM_NOUVEAUX_ESSAIS = (60, 60, 60)
+INSTAGRAM_TELECHARGEMENT = re.compile(r"\b(9004|2207052)\b")
 TEXTES_INSTAGRAM = {
     "fr": "Libre de droits, à télécharger gratuitement sur Pexels : lien dans la bio.",
     "en": "Royalty-free, free to download on Pexels: link in bio.",
@@ -568,18 +573,11 @@ def api_instagram(methode, chemin, jeton, donnees=None):
     return reponse if isinstance(reponse, dict) else json.loads(reponse or b"{}")
 
 
-def publier_instagram(photo, langue, adr, acces, entree=None):
-    jeton = acces[0]
-    compte = api_instagram("GET", "me?fields=user_id,username", jeton)
-    compte = (compte.get("data") or [compte])[0]
-    profil = f'https://www.instagram.com/{compte.get("username", "")}/'
-    # 1. Le conteneur : Instagram télécharge l'image et la prépare. La documentation
-    # conseille d'interroger son état une fois par minute, cinq minutes au plus.
-    conteneur = api_instagram("POST", f'{compte["user_id"]}/media', jeton, {
-        "image_url": image_instagram(photo, adr),
-        "caption": legende_instagram(photo, langue, entree),
-        "alt_text": texte_alternatif(photo, langue, entree),
-    })["id"]
+def conteneur_instagram(utilisateur, jeton, publication):
+    """Conteneur prêt à publier : Instagram télécharge l'image et la prépare. La
+    documentation conseille d'interroger son état une fois par minute, cinq minutes au
+    plus. Rien ne paraît tant que le conteneur n'est pas publié."""
+    conteneur = api_instagram("POST", f"{utilisateur}/media", jeton, publication)["id"]
     etat = None
     for attente in (5, 60, 60, 60, 60):
         time.sleep(attente)
@@ -592,6 +590,30 @@ def publier_instagram(photo, langue, adr, acces, entree=None):
         except (RuntimeError, OSError, ValueError):
             detail = ""
         raise RuntimeError(f"image non préparée par Instagram : {etat} {detail}".strip())
+    return conteneur
+
+
+def publier_instagram(photo, langue, adr, acces, entree=None):
+    jeton = acces[0]
+    compte = api_instagram("GET", "me?fields=user_id,username", jeton)
+    compte = (compte.get("data") or [compte])[0]
+    profil = f'https://www.instagram.com/{compte.get("username", "")}/'
+    # 1. Le conteneur. Seul un téléchargement raté se retente : les autres erreurs (jeton,
+    # droits, légende) reviendraient à l'identique.
+    publication = {
+        "image_url": image_instagram(photo, adr),
+        "caption": legende_instagram(photo, langue, entree),
+        "alt_text": texte_alternatif(photo, langue, entree),
+    }
+    for attente in (*INSTAGRAM_NOUVEAUX_ESSAIS, None):
+        try:
+            conteneur = conteneur_instagram(compte["user_id"], jeton, publication)
+            break
+        except RuntimeError as erreur:
+            if attente is None or not INSTAGRAM_TELECHARGEMENT.search(str(erreur)):
+                raise
+            print(f"Instagram : image non téléchargée, nouvel essai dans {attente} secondes.", flush=True)
+            time.sleep(attente)
     # 2. La publication.
     try:
         media = api_instagram("POST", f'{compte["user_id"]}/media_publish', jeton, {"creation_id": conteneur})
