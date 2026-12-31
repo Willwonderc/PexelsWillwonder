@@ -47,3 +47,20 @@ corrige par une entrée nouvelle).
 - Lot 2 : garder les recherches, alerte de chute (ticket GitHub, donc courriel), Bing séparé par
   site, compteur GoatCounter sur karlforterre.fr.
 - Lot 3 : à montrer avant mise en ligne (captures avant et après des couleurs).
+
+## 2026-12-31 — Demandes d'indexation et premier relevé des assistants IA
+
+- Mission de Karl (30 décembre) : évaluer le référencement du site photo dans Google et chez les
+  assistants IA. Chiffres et limites dans `reference.md`, « Relevé du 31 décembre 2026 ».
+- GPT, sur l'ordinateur de Karl, a demandé l'indexation de huit pages du site photo dans Search
+  Console : accueil, galeries, Niort, Chausey, photos utilisées, éclipse, Villandry, Niort sous le
+  givre. Huit demandes acceptées ; ce n'est pas encore une indexation.
+- Premier relevé des assistants : sept réponses obtenues sur douze (Copilot et une partie de
+  Perplexity exigent une connexion). Aucune ne cite le site photo ; karlforterre.fr est cité trois
+  fois, pour la question sur le nom, et les photos de Karl sur Pexels une fois.
+- Rectification : le compte rendu de GPT disait d'abord la propriété inaccessible ; c'était une erreur.
+- Les quatre pages demandées qui n'étaient pas suivies rejoignent l'inspection de chaque nuit
+  (ligne `inspecter` de `vitrine/site.ini`) : douze pages au lieu de huit.
+- La page « Utilisées dans des projets » a changé le même jour, après la demande (huit usages au
+  lieu de cinq, pull request 191) : comparer la date de lecture par Google à la mise en ligne, le
+  31 décembre vers 18 h 45 UTC, pour savoir quelle version il a vue.

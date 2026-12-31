@@ -13,7 +13,7 @@ se met à jour chaque nuit, et quelques minutes après chaque relevé enregistr�
   vues et clics vers Pexels, d'après GoatCounter ;
 - **Site d'auteur** : les visites de karlforterre.fr, comptées à part sur le même compte
   GoatCounter, semaine après semaine, avec leur provenance et les pages les plus vues ;
-- **Moteurs de recherche** : en tête, l'état dans Google de huit pages inspectées chaque nuit
+- **Moteurs de recherche** : en tête, l'état dans Google de douze pages inspectées chaque nuit
   (voir « Alertes de référencement ») ; puis, pour photos.karlforterre.fr et pour
   karlforterre.fr, Google (recherche web et Google Images à part) et Bing côte à côte : clics,
   impressions, taux de clic et position moyenne sur 28 jours et semaine après semaine, les dix
@@ -225,9 +225,10 @@ Pour chaque site, Google et Bing côte à côte :
 
 ### Alertes de référencement
 
-Chaque nuit, la tâche inspecte huit pages avec l'API d'inspection d'URL de Search Console
+Chaque nuit, la tâche inspecte douze pages avec l'API d'inspection d'URL de Search Console
 (ligne `inspecter` de la rubrique `[moteurs]` de `vitrine/site.ini` : les deux accueils, les
-galeries, Niort, Villandry, une photo, le mémoire en français et en anglais). Elle ouvre un
+galeries, Niort, Chausey, les photos utilisées, Villandry, l'éclipse, Niort sous le givre, une
+photo, le mémoire en français et en anglais). Elle ouvre un
 ticket GitHub, avec l'étiquette `alerte-referencement`, quand :
 
 - une de ces pages sort de l'index de Google (et un message « bonne nouvelle » ferme le
@@ -299,7 +300,8 @@ le site photo, karlforterre.fr ou Pexels. Une ligne par question et par assistan
 - `assistant` : ChatGPT, Copilot, Perplexity, Gemini, Claude… ;
 - `question` : la question posée, telle quelle ;
 - `cite` : `oui` si la réponse ou ses sources mentionnent le site, karlforterre.fr ou
-  Pexels, `non` sinon ;
+  la page ou les photos de Karl sur Pexels, `non` sinon (Pexels proposé en général ne compte
+  pas) ;
 - `source` : l'adresse citée, s'il y en a une ;
 - `remarque` : une erreur à corriger, un détail notable.
 
