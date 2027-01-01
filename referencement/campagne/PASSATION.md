@@ -4,7 +4,7 @@
 référencement de https://karlforterre.fr et https://photos.karlforterre.fr. Ce fichier suffit à
 reprendre sans les conversations passées ; le détail est dans les fichiers voisins.
 
-Tenu à jour à la fin de chaque lot. Dernière mise à jour : 5 décembre 2026.
+Tenu à jour à la fin de chaque lot. Dernière mise à jour : 31 décembre 2026.
 
 ## Les fichiers
 
@@ -36,6 +36,17 @@ Le guide de référence reste `../README.md` : ce dossier n'en recopie rien, il 
     à Karl avant mise en ligne.
 - **Site d'auteur** : indexé, stable, très peu vu (156 impressions et 7 clics en trois mois).
   « authorial mediation » place la page anglaise du mémoire en 2e position.
+
+## Point du 31 décembre 2026
+
+- Le site photo reste hors de l'index, accueil compris : 2 impressions sur les quatre semaines
+  closes le 27 décembre. Quelques-unes réapparaissent depuis le 28 (12, chiffre provisoire).
+- Huit demandes d'indexation acceptées le 31 décembre ; Google a relu quatre de ces pages la même
+  nuit. Leur état se lit chaque matin sur le tableau de bord : douze pages y sont suivies.
+- Aucun assistant IA interrogé ne cite le site photo ; ils connaissent Karl par karlforterre.fr et
+  Pexels.
+- Prochain relevé quand la semaine du 28 décembre est complète, puis fin janvier, en tenant compte
+  de la mise à jour de Google annoncée pour janvier. Détail : `reference.md`.
 
 ## Décisions prises (ne pas rouvrir sans Karl)
 

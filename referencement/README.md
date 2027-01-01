@@ -896,8 +896,8 @@ des vues Pexels, dix minutes par mois :
 | anglais | Who photographed the gardens of Villandry on Pexels? |
 | chinois | 维朗德里城堡花园 免费 照片 |
 
-Colonnes : `date`, `assistant`, `question`, `cite` (oui ou non : le site, Pexels ou
-karlforterre.fr apparaît-il dans la réponse ou ses sources ?), `source` (l'adresse
+Colonnes : `date`, `assistant`, `question`, `cite` (oui ou non : le site,
+karlforterre.fr ou les photos de Karl sur Pexels apparaissent-ils dans la réponse ou ses sources ?), `source` (l'adresse
 citée) et `remarque`. Si une réponse contient une erreur, la corriger à la source : sur
 le site, sur Wikidata ou sur le profil concerné ; les boutons « mauvaise réponse » des
 assistants ne font que signaler l'erreur à leur éditeur.

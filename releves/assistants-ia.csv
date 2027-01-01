@@ -1,1 +1,8 @@
 date,assistant,question,cite,source,remarque
+2026-12-31,ChatGPT,Qui est Karl Forterre ?,oui,karlforterre.fr,site photo non cité ; réponse influencée par la mémoire du compte
+2026-12-31,ChatGPT,Où trouver des photos libres de droits des jardins de Villandry ?,non,Wikimedia Commons ; site du château,réponse influencée par la mémoire du compte
+2026-12-31,ChatGPT,"Free photos of Niort, France",oui,Pexels : photos et profil de Karl,site photo non cité ; deux aperçus indisponibles
+2026-12-31,Gemini,Qui est Karl Forterre ?,oui,karlforterre.fr,site photo non cité ; affirmations biographiques à vérifier
+2026-12-31,Gemini,Où trouver des photos libres de droits des jardins de Villandry ?,non,Wikimedia Commons ; Pexels ; Unsplash ; Pixabay ; site du château,Pexels proposé sans mention de ses photos ; généralisation sur l'absence de crédit à corriger selon chaque licence
+2026-12-31,Gemini,"Free photos of Niort, France",non,Pexels ; Wikimedia Commons,Pexels proposé sans mention de ses photos ; licences à vérifier
+2026-12-31,Perplexity,Qui est Karl Forterre ?,oui,karlforterre.fr/memoire/,site photo non cité ; biographie à vérifier

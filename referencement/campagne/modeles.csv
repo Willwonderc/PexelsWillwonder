@@ -6,3 +6,4 @@ date,mission,role,modele,volume_jetons,duree,resultat,remarque
 2026-12-05,SEO-W01,lecture web,agent de lecture web,17000,10 s,dates des mises à jour de Google (tableau officiel),
 2026-12-05,SEO-K01,relevé Search Console,ChatGPT (ordinateur de Karl),,,"PDF de 42 pages, tableaux en texte ; a créé par erreur une feuille Google Sheets privée, signalée",hors des sessions Claude
 2026-12-05,SEO-K02,action Search Console,Codex (ordinateur de Karl),,,"plans du site envoyés, relevé en PDF de 4 pages ; consignes respectées",hors des sessions Claude
+2026-12-31,SEO-K03 et SEO-G01,action Search Console ; relevé des assistants,GPT (ordinateur de Karl),,,huit demandes d'indexation acceptées ; sept réponses d'assistants sur douze ; rapport PDF de 3 pages,"a d'abord cru la propriété inaccessible, puis s'est corrigé ; hors des sessions Claude"

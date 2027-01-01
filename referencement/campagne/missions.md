@@ -24,8 +24,16 @@ fichier.
   (pull requests 163 et 164).
 - **SEO-D03 — Retour du site photo dans Google, étape 1** (direction ; décision de Karl). Lot 12 en
   ligne le 5 décembre (pull request 165) ; plans du site envoyés par Codex (SEO-K02).
+- **SEO-K03 — Demander l'indexation de huit pages du site photo** (GPT sur l'ordinateur de Karl).
+  Huit demandes acceptées le 31 décembre. Suite : lire l'état de ces pages, inspectées chaque nuit.
 
 ## En cours
+
+- **SEO-G01 — Premier relevé des assistants IA** (GPT sur l'ordinateur de Karl ; noté par la
+  direction). Trois des sept questions de `../README.md`, partie 5, posées le 31 décembre à ChatGPT
+  et Gemini, une à Perplexity. Reprise : Copilot (trois questions) et Perplexity (Villandry, Niort),
+  qui exigent une connexion de Karl ; les quatre autres questions ; si possible, ChatGPT sans la
+  mémoire du compte.
 
 - **SEO-C05a — Textes des douze galeries de lieu** (Opus ; vérifiés par la direction, puis Karl).
   Entrées : photos de chaque galerie, leurs titres, textes, séries, parutions, Wikipédia. Périmètre :
@@ -60,10 +68,10 @@ fichier.
 - **SEO-A05 — Section Photographie lisible sans script** (lot 6). Après le lot 3.
 - **SEO-A07 — Vitesse** (lot 9). Trois mesures d'abord.
 - **SEO-D02 — Rythme** (lot 10) : bilan mensuel le 5 par une tâche programmée. Après le lot 2.
-- **SEO-K03 — Demander l'indexation** de l'accueil du site photo et de cinq galeries ou séries,
-  par Codex ou ChatGPT sur l'ordinateur de Karl. Après SEO-C05a.
-- **SEO-G01 — Premier relevé des assistants IA** (sept questions de `../README.md`, partie 5). En
-  janvier.
+- **SEO-B02 — Liens venus de sites connus** : messages à la Ville de Niort, à l'office de tourisme
+  et au parc du Marais poitevin, préparés en session et envoyés par Karl. Attend son accord.
+- **SEO-D04 — Resserrer le plan du site** (864 adresses au 30 décembre). Seulement après avoir mesuré
+  l'effet des demandes d'indexation. Attend l'accord de Karl.
 
 ## Abandonnées
 

@@ -89,3 +89,90 @@ Le 79 du site photo vient d'un cookie posé par le serveur d'images de Pexels.
 Recherches et pages semaine par semaine, part hors marque, état d'indexation suivi chaque nuit,
 visites du site d'auteur, Bing par site : objet du lot 2. Volumes de recherche : aucun outil.
 Données de vitesse réelles : trafic trop faible.
+
+## Relevé du 31 décembre 2026
+
+### Impressions et clics par semaine
+
+Source : `vitrine/donnees/historique.json` (relevé du 31 décembre, 18 h 46 UTC). Impressions /
+clics. La semaine du 28 décembre est en cours : ses chiffres sont provisoires.
+
+| Semaine du | Photo, web | Photo, images | Auteur, web | Auteur, images | Bing (photo) | GoatCounter (photo) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-30 | 1 / 0 | 0 / 0 | 13 / 0 | 2 / 0 | 1 / 0 | 28 |
+| 2026-12-07 | 0 / 0 | 0 / 0 | 65 / 1 | 4 / 0 | 2 / 0 | 7 |
+| 2026-12-14 | 0 / 0 | 0 / 0 | 58 / 0 | 27 / 0 | 4 / 0 | 16 |
+| 2026-12-21 | 1 / 0 | 0 / 0 | 58 / 0 | 2 / 0 | 1 / 0 | 283 |
+| 2026-12-28 (en cours) | 12 / 0 | 5 / 0 | 41 / 0 | 2 / 0 | 0 / 0 | 64 |
+
+Quatre semaines à quatre semaines (30 novembre au 27 décembre, contre 2 au 29 novembre) :
+
+| Vue | Impressions / clics | Quatre semaines d'avant |
+| --- | --- | --- |
+| Site photo, web | 2 / 0 | 183 / 0 |
+| Site photo, images | 0 / 0 | 170 / 1 |
+| Site d'auteur, web | 194 / 1 | 72 / 1 |
+| Site d'auteur, images | 35 / 0 | 15 / 0 |
+
+- Fait : la hausse du site d'auteur vient surtout du PDF `/livres/histoire-du-petit-theo.pdf`
+  (96 impressions) et de `/memoire/metaphores/` (36), d'après le tableau de bord du 30 décembre.
+- Fait : le site photo a déjà 12 impressions dans la recherche web en début de semaine du
+  28 décembre, contre 2 sur les quatre semaines d'avant. Chiffre provisoire, trop petit pour parler
+  de retour ; à relire une fois la semaine complète.
+
+### État dans Google
+
+Source : inspection de chaque nuit (31 décembre) pour les pages suivies ; pour les quatre autres,
+Search Console lue par GPT sur l'ordinateur de Karl le 31 décembre, avant ses demandes.
+Heures en UTC.
+
+| Page | État | Dernière lecture par Google | Demande d'indexation |
+| --- | --- | --- | --- |
+| photos.karlforterre.fr/ | Explorée, actuellement non indexée | 31 décembre, 1 h 10 | Acceptée |
+| /galeries/ | Explorée, actuellement non indexée | 31 décembre, 1 h 12 | Acceptée |
+| /galeries/niort/ | Explorée, actuellement non indexée | 31 décembre, 1 h 16 | Acceptée |
+| /series/jardins-villandry/ | Explorée, actuellement non indexée | 31 décembre, 1 h 15 | Acceptée |
+| /galeries/iles-chausey/ | Inconnue de Google | — | Acceptée |
+| /galeries/photos-utilisees/ | Explorée, actuellement non indexée | non relevée | Acceptée |
+| /series/eclipse-galice-2026/ | Explorée, actuellement non indexée | non relevée | Acceptée |
+| /series/niort-givre-et-neige/ | Inconnue de Google | — | Acceptée |
+| /photo/39423921/ | Explorée, actuellement non indexée | 25 octobre | — |
+| karlforterre.fr/ | Envoyée et indexée | 31 décembre, 11 h 22 | — |
+| karlforterre.fr/memoire/ | Envoyée et indexée | 22 décembre | — |
+| karlforterre.fr/en/memoire/ | Envoyée et indexée | 11 décembre | — |
+
+- Une demande acceptée met la page dans une file de lecture prioritaire ; elle ne l'indexe pas.
+- Fait : `/galeries/`, Niort et Villandry, qui n'avaient pas été relues depuis les 10 et 11 novembre,
+  l'ont été dans la nuit du 30 au 31 décembre, donc dans leur version de décembre. Hypothèse : grâce
+  aux demandes.
+- Plan du site : 864 adresses (681 le 5 décembre), dont 206 photos par langue (149) : chaque
+  parution ou article de Wikipédia ajouté fait entrer sa photo.
+
+### Assistants IA
+
+Source : GPT, sur l'ordinateur de Karl, 31 décembre ; une conversation neuve par question. Détail
+des réponses obtenues : `releves/assistants-ia.csv`. **Le site photo n'est cité dans aucune des sept.**
+
+| Assistant | « Qui est Karl Forterre ? » | Villandry, photos libres de droits | « Free photos of Niort, France » |
+| --- | --- | --- | --- |
+| ChatGPT | karlforterre.fr | Commons, site du château | photos et profil de Karl sur Pexels |
+| Gemini | karlforterre.fr | Commons, Pexels, Unsplash, Pixabay, château | Pexels, Commons |
+| Perplexity | karlforterre.fr/memoire/ | connexion exigée avant la réponse | non testé, connexion exigée |
+| Copilot | non testé, connexion exigée | non testé, connexion exigée | non testé, connexion exigée |
+
+- Limite : ChatGPT s'est servi de la mémoire du compte malgré les conversations neuves ; ses
+  réponses ne sont pas celles d'un inconnu.
+- Recherche en ligne de Claude, dans une session (30 décembre) : aucune des sept questions de
+  `../README.md`, partie 5, ne fait apparaître un site de Karl ; trois étaient un peu reformulées
+  (Villandry en français, Niort, éclipse). À « Qui est Karl Forterre ? », la réponse décrit un
+  microbiologiste, probablement par confusion avec Patrick Forterre. Le nom entre guillemets, en
+  recherche approfondie, fait trouver Pexels, karlforterre.fr et photos.karlforterre.fr.
+- L'accueil du site photo répond 200 aux demandes faites sous le nom des robots de Google, Bing,
+  OpenAI, Perplexity, Anthropic et Common Crawl (30 décembre).
+
+### Mises à jour de Google à garder en tête
+
+D'après son tableau officiel (https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history) :
+mise à jour générale de décembre, lancée le 2, terminée le 18 ; la suivante est annoncée pour
+janvier 2027, sans date, et vise notamment la fraîcheur des contenus. Le lot 12 (5 décembre) est
+tombé pendant la première : aucun effet ne peut être attribué à l'un ou à l'autre.
